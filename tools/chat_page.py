@@ -372,10 +372,26 @@ def vote40_section(P, D):
     out = [f"### 🆕 NEW FINAL 4 + VOTE 40 + FINAL 2 OPEN / CLOSE: {hd}", "",
            f"**1. NEW FINAL 4** (live; slot 4 = EP repeat only when the chart repeats ≥ 1%, else vote #4; "
            f"24 sets: 2,416 of 54,709 = 4.42% vs 4% chance)", ""]
+    # ★ STAR (user 2026-11-29: 'only one strong number, marked * in NEW FINAL 4 only when confident'):
+    # lights only when the EP repeat is in NEW FINAL 4, its tens is in FINAL 2 OPEN and its units = CLOSE #1.
+    # tools/star_confidence_study.py + star_confidence_rules.py, 24 sets: learn 20/931 = 2.15%, prove 32/1355 = 2.36%
+    # vs 1% for one number (about 1 in 42); best of every 1-4 signal combination.  NOT a guarantee.
+    oc = (D or {}).get('oc_final2') or {}
+    try:
+        epn = int(ep)
+    except (TypeError, ValueError):
+        epn = None
+    star = (epn if epn in f4 and oc.get('open') and oc.get('close')
+            and epn // 10 in oc['open'][:2] and epn % 10 == oc['close'][0] else None)
     rows = [['#', 'Number', f'Op on EP {ep}', f'Op on ROOT {root}']]
     for k, v in enumerate(f4, 1):
-        rows.append([str(k), f'**{v:02d}**', op_on(ep, v), op_on(root, v)])
+        rows.append([str(k), (f'★**{v:02d}**' if v == star else f'**{v:02d}**'), op_on(ep, v), op_on(root, v)])
     out += [mk(rows), "",
+            (f"**★ STAR this round: {star:02d}** (EP repeat in NEW FINAL 4 + tens in OPEN 2 + units = CLOSE #1). "
+             f"24 sets: hit 2.36% when lit (about 1 in 42) vs 1% for one number - the strongest condition found, "
+             f"but NOT a guarantee." if star is not None else
+             "**★ STAR:** not lit this round (lights only when the EP repeat is in NEW FINAL 4, its tens is in OPEN 2 "
+             "and its units = CLOSE #1; 24 sets: 2.36% when lit, about 1 in 42, no guarantee). NEW FINAL 4 as it is."), "",
             f"**2. VOTE 40** (top 40 of the vote ranking; ⭕ = also in NEW FINAL 4; each cell = number "
             f"(op on EP {ep} · op on ROOT {root}); 24 sets: 41.4% of rounds vs 40% chance, "
             f"rows with 4+ of 7: 30.6% vs 29.0%)", ""]

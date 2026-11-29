@@ -381,6 +381,24 @@ def fill_builder_families(md):
     return re.sub(r'⟪B60(N?):([^⟫]*)⟫', cell, md)
 
 
+def sharp_line(f4, epn, P):
+    """🎯 SHARP PICK = the one NEW FINAL 4 number to back (user 2026-11-29 'continuously work on sharp pick
+    found from new final 4').  tools/sharp_pick_study.py, every round of the 24 sets: the EP repeat (slot 4,
+    on when the chart repeats >= 1%) holds 1.44% of those rounds vs 1.04% for NEW FINAL 4 #1; overall
+    SHARP 737 = 1.35% vs #1 605 = 1.11% (chance 1%); learn 1.29% / prove 1.42%, all four quarters up,
+    paired z 4.6.  Chart not repeating -> NEW FINAL 4 #1.  Display only; it does not change NEW FINAL 4."""
+    if not f4:
+        return ''
+    src = ' '.join(str(x) for x in (P['f4'][3].values() if len(P.get('f4') or []) > 3 else []))
+    on = len(f4) == 4 and epn is not None and f4[3] == epn and 'EP repeat' in src
+    v = f4[3] if on else f4[0]
+    why = ("EP repeat, slot 4 - this chart repeats ≥ 1%" if on else
+           "NEW FINAL 4 #1 - this chart repeats < 1%, so no EP-repeat slot")
+    return (f"**🎯 SHARP PICK: {v:02d}** ({why}). 24 sets, every round: EP repeat on repeating charts "
+            f"1.44% vs 1.04% for #1; overall 1.35% vs 1.11% (chance 1%), both halves and all 4 quarters up. "
+            f"About 1 round in 74 - the sharpest single number found, NOT a guarantee.")
+
+
 def vote40_section(P, D):
     """NEW FINAL 4 + VOTE 40 in one table (user 2026-11-27: 'first New Final 4, under that Vote 40',
     same in local and chat, EP and ROOT with operations).  VOTE 40 = top 40 of the script's own
@@ -416,6 +434,7 @@ def vote40_section(P, D):
              f"but NOT a guarantee." if star is not None else
              "**★ STAR:** not lit this round (lights only when the EP repeat is in NEW FINAL 4, its tens is in OPEN 2 "
              "and its units = CLOSE #1; 24 sets: 2.36% when lit, about 1 in 42, no guarantee). NEW FINAL 4 as it is."), "",
+            sharp_line(f4, epn, P), "",
             f"**2. VOTE 40** (top 40 of the vote ranking; ⭕ = also in NEW FINAL 4; each cell = number "
             f"(op on EP {ep} · op on ROOT {root}); 24 sets: 40.45% of rounds (22,129 of 54,709) vs 40% chance, "
             f"rows with 4+ of 7: 30.6% vs 29.0%)", ""]

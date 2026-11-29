@@ -8067,6 +8067,7 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
             # Every round of the 24 sets: chosen on Sets 1-12 (4.35% -> 4.68%), proved on 13-24
             # (4.56% -> 4.81%, paired z 1.6); each quarter up: 4.26->4.78, 4.43->4.60, 4.58->4.97,
             # 4.53->4.60.  Small edge (4% = chance).  RRR3_F4_RERANK=0 turns it off; test dumps keep the old.
+            _RRR3_PREV['f4_rerank'] = None
             if (len(ocjp_final4) == 4 and os.environ.get('RRR3_F4_RERANK', '1') != '0'
                     and not os.environ.get('RRR3_F4DUMP')):
                 _va4 = sorted(o_uniq, key=lambda v: (
@@ -8089,6 +8090,7 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
                     _why = lambda v: (['EP repeat'] if v == grid_ep and v == _new4[-1] and not (_s4t and _rep < float(_s4t))
                                       else [n_ for n_, l_ in f4_lists.items() if v in l_] + ['OPEN/CLOSE re-rank'])
                     ocjp_final4 = [(v, _why(v)) for v in _new4]
+                    _RRR3_PREV['f4_rerank'] = list(_sc4)   # 🚀 NEW FINAL 10 = NEW FINAL 4 + next 6 places (tools/f4_widen_block.py)
             # ROOT AGAIN in slot 3 (2026-11-21, after AF29: ROOT repeated 6 rounds running
             # AF24-AF29 and the vote dropped the ROOT for AF30).  When the last result was
             # the ROOT repeat, the new ROOT goes to slot 3 if it is not in FINAL 4 already.
@@ -8309,6 +8311,7 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
                     _d_v40 = _json_v40.load(fh)
                 _d_v40['vote40'] = _vote40
                 _d_v40['oc_final2'] = _oc2
+                _d_v40['f4_rerank'] = _RRR3_PREV.get('f4_rerank')
                 _d_v40['rep_rate'] = _rep   # chart repeat rate, for the 🎯 SHARP PICK level (tools/sharp_level_study.py)
                 _d_v40['final4_new'] = [v for v, _ in ocjp_final4]
                 with open(os.environ['RRR3_DUMP2'], 'w') as fh:

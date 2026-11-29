@@ -417,6 +417,22 @@ def sharp_line(f4, epn, P, D=None):
             f"Sharpest single number found, NOT a guarantee.")
 
 
+def wide10_line(f4, D):
+    """🚀 NEW FINAL 10 (user 2026-11-29 'boost new final 4 ... gap fill ... at least 12 of 24 sets should pass').
+    tools/f4_miss_study.py: NEW FINAL 4 misses sit evenly over every re-rank place (about 1% each) and 59% are
+    outside vote 40, so no 4-number rule can reach 12 of 24 sets in a block.  tools/f4_widen_block.py: NEW FINAL 4
+    + the next 6 OPEN/CLOSE re-rank places = 10.97% of rounds (chance 10%); sets with 1+ pass in a 7-result
+    block: 13.8 of 24 on average over the last 20 blocks (chance 12.5), 12+ sets in 15 of 20 blocks, last block
+    17 of 24.  NEW FINAL 4 itself: 7.3 of 24 (chance 6.6).  A wider net, not a sharper one.  Display only."""
+    rr = (D or {}).get('f4_rerank') or []
+    if not f4 or not rr:
+        return ''
+    add = [v for v in rr if v not in f4][:6]
+    return (f"**🚀 NEW FINAL 10 (wide net):** {' '.join(f'**{v:02d}**' for v in f4)} + {' '.join(f'{v:02d}' for v in add)} "
+            f"(NEW FINAL 4 + next 6 re-rank places). 24 sets: 10.97% of rounds (chance 10%); sets with 1+ pass in a "
+            f"7-result block 13.8 of 24 on average (chance 12.5), 12+ sets in 15 of the last 20 blocks. Wider, not sharper.")
+
+
 def vote40_section(P, D):
     """NEW FINAL 4 + VOTE 40 in one table (user 2026-11-27: 'first New Final 4, under that Vote 40',
     same in local and chat, EP and ROOT with operations).  VOTE 40 = top 40 of the script's own
@@ -453,6 +469,7 @@ def vote40_section(P, D):
              "**★ STAR:** not lit this round (lights only when the EP repeat is in NEW FINAL 4, its tens is in OPEN 2 "
              "and its units = CLOSE #1; 24 sets: 2.36% when lit, about 1 in 42, no guarantee). NEW FINAL 4 as it is."), "",
             sharp_line(f4, epn, P, D), "",
+            wide10_line(f4, D), "",
             f"**2. VOTE 40** (top 40 of the vote ranking; ⭕ = also in NEW FINAL 4; each cell = number "
             f"(op on EP {ep} · op on ROOT {root}); 24 sets: 40.45% of rounds (22,129 of 54,709) vs 40% chance, "
             f"rows with 4+ of 7: 30.6% vs 29.0%)", ""]

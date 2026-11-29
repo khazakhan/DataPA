@@ -381,22 +381,40 @@ def fill_builder_families(md):
     return re.sub(r'⟪B60(N?):([^⟫]*)⟫', cell, md)
 
 
-def sharp_line(f4, epn, P):
+def sharp_line(f4, epn, P, D=None):
     """🎯 SHARP PICK = the one NEW FINAL 4 number to back (user 2026-11-29 'continuously work on sharp pick
-    found from new final 4').  tools/sharp_pick_study.py, every round of the 24 sets: the EP repeat (slot 4,
-    on when the chart repeats >= 1%) holds 1.44% of those rounds vs 1.04% for NEW FINAL 4 #1; overall
-    SHARP 737 = 1.35% vs #1 605 = 1.11% (chance 1%); learn 1.29% / prove 1.42%, all four quarters up,
-    paired z 4.6.  Chart not repeating -> NEW FINAL 4 #1.  Display only; it does not change NEW FINAL 4."""
+    found from new final 4'; 'by using all the methods and rules implement a sharp pick ... strong pick').
+    Pick: the EP repeat (slot 4, on when the chart repeats >= 1%), else NEW FINAL 4 #1.  tools/sharp2_study.py:
+    21 other single-number methods (slots, vote #1, EP / ROOT followers, hot 30 / 100, gap, STRONG 20, family,
+    OPEN x CLOSE best, best per repeat band) - none beat it on Sets 13-24.  tools/sharp_level_study.py grades it
+    (every round of the 24 sets, learn 1-12 / prove 13-24):
+      ★★★ STAR   tens in OPEN 2, units = CLOSE #1          2.15% / 2.38%  (4.1% of rounds, ~1 in 44)
+      ★★  STRONG tens OPEN 3 + units CLOSE 3, or repeats>=2% 1.52% / 1.87% (13.7%, ~1 in 58)
+      ★   SHARP  other EP-repeat rounds                     1.24% / 1.33% (42.4%, ~1 in 78)
+      ·   PLAIN  chart repeats < 1% -> NEW FINAL 4 #1        1.21% / 1.19% (39.9%, ~1 in 83)
+    Chance = 1%.  Display only; it does not change NEW FINAL 4."""
     if not f4:
         return ''
     src = ' '.join(str(x) for x in (P['f4'][3].values() if len(P.get('f4') or []) > 3 else []))
     on = len(f4) == 4 and epn is not None and f4[3] == epn and 'EP repeat' in src
     v = f4[3] if on else f4[0]
-    why = ("EP repeat, slot 4 - this chart repeats ≥ 1%" if on else
-           "NEW FINAL 4 #1 - this chart repeats < 1%, so no EP-repeat slot")
-    return (f"**🎯 SHARP PICK: {v:02d}** ({why}). 24 sets, every round: EP repeat on repeating charts "
-            f"1.44% vs 1.04% for #1; overall 1.35% vs 1.11% (chance 1%), both halves and all 4 quarters up. "
-            f"About 1 round in 74 - the sharpest single number found, NOT a guarantee.")
+    oc = (D or {}).get('oc_final2') or {}
+    rr = (D or {}).get('rep_rate')
+    lv = 'PLAIN'
+    if on and oc.get('open') and oc.get('close'):
+        o, c = oc['open'].index(v // 10), oc['close'].index(v % 10)
+        lv = ('STAR' if o <= 1 and c == 0 else
+              'STRONG' if (o <= 2 and c <= 2) or (rr is not None and rr >= 0.02) else 'SHARP')
+    elif on:
+        lv = 'SHARP'
+    tag = {'STAR': ('★★★ STAR level', 'EP repeat, tens in OPEN 2, units = CLOSE #1', '2.15% / 2.38%', 44),
+           'STRONG': ('★★ STRONG level', 'EP repeat, tens in OPEN 3 and units in CLOSE 3, or the chart repeats ≥ 2%', '1.52% / 1.87%', 58),
+           'SHARP': ('★ SHARP level', 'EP repeat, slot 4 - this chart repeats ≥ 1%', '1.24% / 1.33%', 78),
+           'PLAIN': ('· PLAIN level', 'NEW FINAL 4 #1 - this chart repeats < 1%, so no EP-repeat slot', '1.21% / 1.19%', 83)}[lv]
+    rtxt = f", chart repeat rate {100*rr:.2f}%" if rr is not None else ''
+    return (f"**🎯 SHARP PICK: {v:02d} - {tag[0]}** ({tag[1]}{rtxt}). 24 sets, this level: Sets 1-12 / 13-24 = {tag[2]} "
+            f"(about 1 round in {tag[3]}; chance 1%). Levels: ★★★ 2.3% · ★★ 1.7% · ★ 1.3% · PLAIN 1.2%. "
+            f"Sharpest single number found, NOT a guarantee.")
 
 
 def vote40_section(P, D):
@@ -434,7 +452,7 @@ def vote40_section(P, D):
              f"but NOT a guarantee." if star is not None else
              "**★ STAR:** not lit this round (lights only when the EP repeat is in NEW FINAL 4, its tens is in OPEN 2 "
              "and its units = CLOSE #1; 24 sets: 2.36% when lit, about 1 in 42, no guarantee). NEW FINAL 4 as it is."), "",
-            sharp_line(f4, epn, P), "",
+            sharp_line(f4, epn, P, D), "",
             f"**2. VOTE 40** (top 40 of the vote ranking; ⭕ = also in NEW FINAL 4; each cell = number "
             f"(op on EP {ep} · op on ROOT {root}); 24 sets: 40.45% of rounds (22,129 of 54,709) vs 40% chance, "
             f"rows with 4+ of 7: 30.6% vs 29.0%)", ""]

@@ -8309,6 +8309,7 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
                     _d_v40 = _json_v40.load(fh)
                 _d_v40['vote40'] = _vote40
                 _d_v40['oc_final2'] = _oc2
+                _d_v40['rep_rate'] = _rep   # chart repeat rate, for the 🎯 SHARP PICK level (tools/sharp_level_study.py)
                 _d_v40['final4_new'] = [v for v, _ in ocjp_final4]
                 with open(os.environ['RRR3_DUMP2'], 'w') as fh:
                     _json_v40.dump(_d_v40, fh)

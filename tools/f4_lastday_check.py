@@ -12,6 +12,8 @@ def new4(ra, o, c, ep, rate):
     op = {d: i for i, d in enumerate(o)}; cp = {d: i for i, d in enumerate(c)}; pool = ra[:40]
     s = sorted(pool, key=lambda v: (pool.index(v) / 39 * 10 + 2 * op[v // 10] + 2 * cp[v % 10], pool.index(v)))
     f4 = [x for x in s if x != ep][:3] + [ep] if rate >= 0.01 else s[:4]
+    if N == 10:   # live 🚀 NEW FINAL 10 = NEW FINAL 4 + OPEN 2 x CLOSE 5 grid (tools/f10_search.py)
+        return f4 + [x for x in (t * 10 + u for t in o[:2] for u in c[:5]) if x not in f4][:6]
     return (f4 + [x for x in s if x not in f4])[:N]
 N = int(sys.argv[sys.argv.index('--n') + 1]) if '--n' in sys.argv else 4
 rows = []; tot = [0, 0, 0]

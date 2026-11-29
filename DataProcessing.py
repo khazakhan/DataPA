@@ -8251,7 +8251,7 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
                                    v)),
                                'strong': list(strong)}, fh)
             # VOTE 40 (user 2026-11-27: page shows NEW FINAL 4 and under it VOTE 40, local + chat, with
-            # EP / ROOT ops): the top 40 of the same vote ranking as rank_all above.  24-set test: 41.4%
+            # EP / ROOT ops): the top 40 of the same vote ranking as rank_all above.  24-set test (all 54,709 rounds): 40.45%
             # of rounds vs 40% chance, 30.6% of 7-round rows reach 4 of 7 vs 29.0% (low-repeat charts 35%).
             _vote_all = sorted(o_uniq, key=lambda v: (
                 _tens_avoid() is not None and v // 10 == _tens_avoid(),

@@ -384,7 +384,7 @@ def fill_builder_families(md):
 def vote40_section(P, D):
     """NEW FINAL 4 + VOTE 40 in one table (user 2026-11-27: 'first New Final 4, under that Vote 40',
     same in local and chat, EP and ROOT with operations).  VOTE 40 = top 40 of the script's own
-    vote ranking (DataProcessing dump 'vote40').  24-set test: 41.4% of rounds vs 40% chance;
+    vote ranking (DataProcessing dump 'vote40').  24-set test (all 54,709 rounds): 40.45% vs 40% chance (earlier partial count said 41.4%);
     7-round rows with 4+ hits 30.6% vs 29.0% (low-repeat charts 35%)."""
     v40 = [int(v) for v in (D or {}).get('vote40') or []]
     if not v40 or os.environ.get('VOTE40_OFF'):
@@ -417,7 +417,7 @@ def vote40_section(P, D):
              "**★ STAR:** not lit this round (lights only when the EP repeat is in NEW FINAL 4, its tens is in OPEN 2 "
              "and its units = CLOSE #1; 24 sets: 2.36% when lit, about 1 in 42, no guarantee). NEW FINAL 4 as it is."), "",
             f"**2. VOTE 40** (top 40 of the vote ranking; ⭕ = also in NEW FINAL 4; each cell = number "
-            f"(op on EP {ep} · op on ROOT {root}); 24 sets: 41.4% of rounds vs 40% chance, "
+            f"(op on EP {ep} · op on ROOT {root}); 24 sets: 40.45% of rounds (22,129 of 54,709) vs 40% chance, "
             f"rows with 4+ of 7: 30.6% vs 29.0%)", ""]
     # families of the 4 NEW FINAL 4 numbers, one colour each (user 2026-11-27: 'families of new final 4
     # from vote 40 by marking with four different colour, ascending'); two FINAL 4 numbers of one family share

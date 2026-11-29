@@ -316,7 +316,7 @@ def oc_final2_section(P, D):
 
 
 def fireflame_section(P, D):
-    """🔥 FIRE-FLAME-FROM 20 (user 2026-11-29: '20 numbers ... below of all tables'): OPEN 4 x CLOSE 5 =
+    """🔥 FIRE-FLAME-FROM 30, was 20 (user 2026-11-29: '20 numbers ... below of all tables'): OPEN 4 x CLOSE 5 =
     the 4 strongest tens x the 5 strongest units of the FINAL 2 orders.  tools/fireflame20_study.py, every round of
     the 24 sets: learn 21.94%, prove 21.59% (5,432 of 25,160), above 20% on 12 of 12 proof sets; best of 50 ways
     (vote top 20 only 20.35%).  Chance 20%: about 1 round in 4.6 - NOT every round.  Display only."""
@@ -324,18 +324,19 @@ def fireflame_section(P, D):
     if not oc.get('open') or not oc.get('close'):
         return ''
     ep, root = P['ep'], P['root']
-    o4, c5 = oc['open'][:4], oc['close'][:5]
+    o4, c5 = oc['open'][:6], oc['close'][:5]   # FFF 30 = OPEN 6 x CLOSE 5 (user 2026-11-29)
     hd = f"EP {ep} ({P['epop']}), ROOT {root} ({P['rootop']})"
     rows = [['OPEN \\ CLOSE'] + [f'**{u}**' for u in c5]]
     for t in o4:
         rows.append([f'**{t}**'] + [f"🔥**{t * 10 + u:02d}** ({op_on(ep, t * 10 + u)} · {op_on(root, t * 10 + u)})" for u in c5])
     nums = sorted(t * 10 + u for t in o4 for u in c5)
-    return '\n'.join([f"\n### 🔥 FIRE-FLAME-FROM 20: {hd}", "",
-        f"OPEN 4 (**{' · '.join(map(str, o4))}**) × CLOSE 5 (**{' · '.join(map(str, c5))}**) = 20 numbers; each cell = number "
+    return '\n'.join([f"\n### 🔥 FIRE-FLAME-FROM 30: {hd}", "",
+        f"OPEN 6 (**{' · '.join(map(str, o4))}**) × CLOSE 5 (**{' · '.join(map(str, c5))}**) = 30 numbers; each cell = number "
         f"(op on EP {ep} · op on ROOT {root})", "", mk(rows), "",
-        f"**FIRE-FLAME-FROM 20 ascending:** {' '.join(f'{v:02d}' for v in nums)}", "",
-        "24 sets, every round (picked on Sets 1-12, proved on 13-24): **21.59%** vs 20% chance, above chance on 12 of 12 "
-        "proof sets - the best of 50 ways to pick 20 tested. About 1 round in 4.6; most rounds it misses. No hit is promised.", ""])
+        f"**FIRE-FLAME-FROM 30 ascending:** {' '.join(f'{v:02d}' for v in nums)}", "",
+        "24 sets, every round: Sets 1-12 32.15%, Sets 13-24 **31.94%** vs 30% chance (was 20 numbers = OPEN 4 x CLOSE 5, 21.59% vs 20%; "
+        "widened to 30 on 2026-11-29: OPEN 6 x CLOSE 5 beat OPEN 5 x CLOSE 6, and beats VOTE 40 per number). About 1 round in 3.1; "
+        "most rounds it still misses. No hit is promised.", ""])
 
 F4FAM_CTX = []      # [ep, root, vote40] of the families table, for the BHARAT BUILDER fill-in
 

@@ -417,6 +417,21 @@ def sharp_line(f4, epn, P, D=None):
             f"Sharpest single number found, NOT a guarantee.")
 
 
+def supreme10_line(f4, D):
+    """🏆 SUPREME 10 (user 2026-11-29 'target 12/24 sets pass, size 10, best of best supreme method').
+    tools/supreme10.py: gradient-boosted trees score all 100 numbers (vote / re-rank place, OPEN / CLOSE place,
+    gap, counts 10/30/100/300, EP / ROOT followers, EP / ROOT ops, cut / reverse, repeat rate).  Tested only on
+    sets the model never saw: train 1-12 -> 13-24 12.06% vs NEW FINAL 10 11.23% (z 3.5); train 13-24 -> 1-12
+    11.57% vs 11.30%; 4 quarter folds all up (11.97/11.57/12.41/11.67 vs 11.09/11.47/11.54/10.84); all 24 sets
+    11.91% vs 11.27% (chance 10%).  Best 10-number list found.  Display only; NEW FINAL 4 unchanged."""
+    sup = (D or {}).get('supreme10') or []
+    if not sup:
+        return ''
+    return (f"**🏆 SUPREME 10:** {' '.join((f'**{v:02d}**' if v in f4 else f'{v:02d}') for v in sup)} "
+            f"(machine-learned score of all 100 numbers; bold = also in NEW FINAL 4). 24 sets, every set tested unseen: "
+            f"11.91% of rounds vs NEW FINAL 10 11.27% (chance 10%), all 4 quarters up. Best 10 found; about 3 of 24 sets a day, NOT 12.")
+
+
 def wide10_line(f4, D):
     """🚀 NEW FINAL 10 (user 2026-11-29 'boost new final 4 ... gap fill ... at least 12 of 24 sets should pass';
     'best performance for new final 10').  NEW FINAL 4 + 6 numbers of the FINAL 2 OPEN 2 x CLOSE 5 grid (OPEN #1
@@ -470,6 +485,7 @@ def vote40_section(P, D):
              "**★ STAR:** not lit this round (lights only when the EP repeat is in NEW FINAL 4, its tens is in OPEN 2 "
              "and its units = CLOSE #1; 24 sets: 2.36% when lit, about 1 in 42, no guarantee). NEW FINAL 4 as it is."), "",
             sharp_line(f4, epn, P, D), "",
+            supreme10_line(f4, D), "",
             wide10_line(f4, D), "",
             f"**2. VOTE 40** (top 40 of the vote ranking; ⭕ = also in NEW FINAL 4; each cell = number "
             f"(op on EP {ep} · op on ROOT {root}); 24 sets: 40.45% of rounds (22,129 of 54,709) vs 40% chance, "

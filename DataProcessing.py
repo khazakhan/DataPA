@@ -8312,6 +8312,12 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
                 _d_v40['vote40'] = _vote40
                 _d_v40['oc_final2'] = _oc2
                 _d_v40['f4_rerank'] = _RRR3_PREV.get('f4_rerank')
+                try:   # 🏆 SUPREME 10 (tools/supreme10.py, gradient-boosted trees; 24 sets unseen folds 11.91% vs NEW FINAL 10 11.27%)
+                    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
+                    from supreme10 import top10 as _sup10
+                    _d_v40['supreme10'] = _sup10(_flat, list(_vote40), _oc2['open'], _oc2['close'], _rep)
+                except Exception as _e_sup:
+                    _d_v40['supreme10_err'] = str(_e_sup)
                 _d_v40['rep_rate'] = _rep   # chart repeat rate, for the 🎯 SHARP PICK level (tools/sharp_level_study.py)
                 _d_v40['final4_new'] = [v for v, _ in ocjp_final4]
                 with open(os.environ['RRR3_DUMP2'], 'w') as fh:

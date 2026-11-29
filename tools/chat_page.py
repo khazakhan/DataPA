@@ -417,6 +417,20 @@ def sharp_line(f4, epn, P, D=None):
             f"Sharpest single number found, NOT a guarantee.")
 
 
+def king20_line(f4, D):
+    """👑 SUPREME-KING-20 (user 2026-11-29 'yes pal make SUPREME-KING-20 for block'): the 20 best scores of the
+    SUPREME model (tools/supreme10.py).  Block target = 12+ of 24 sets with 1+ pass in a 7-result block.
+    tools/supreme10_days.py --n 20, every set predicted by a model that never saw it: 22.86% of rounds (chance
+    20%); 7-result blocks: 20.2 of 24 sets on average (chance 19.0), 12+ in 20 of the last 20 blocks, last block
+    21; one day: 5.64 of 24 on average, best 11, never 12.  Display only; NEW FINAL 4 unchanged."""
+    k20 = (D or {}).get('supreme20') or []
+    if not k20:
+        return ''
+    return (f"**👑 SUPREME-KING-20 (block target):** {' '.join((f'**{v:02d}**' if v in f4 else f'{v:02d}') for v in k20)} "
+            f"(bold = also in NEW FINAL 4; first 10 = 🏆 SUPREME 10). 24 sets, unseen-set test: 22.86% of rounds (chance 20%); "
+            f"7-result block: 20.2 of 24 sets pass on average, 12+ sets in 20 of the last 20 blocks (target met); one day: about 5.6 of 24.")
+
+
 def supreme10_line(f4, D):
     """🏆 SUPREME 10 (user 2026-11-29 'target 12/24 sets pass, size 10, best of best supreme method').
     tools/supreme10.py: gradient-boosted trees score all 100 numbers (vote / re-rank place, OPEN / CLOSE place,
@@ -486,6 +500,7 @@ def vote40_section(P, D):
              "and its units = CLOSE #1; 24 sets: 2.36% when lit, about 1 in 42, no guarantee). NEW FINAL 4 as it is."), "",
             sharp_line(f4, epn, P, D), "",
             supreme10_line(f4, D), "",
+            king20_line(f4, D), "",
             wide10_line(f4, D), "",
             f"**2. VOTE 40** (top 40 of the vote ranking; ⭕ = also in NEW FINAL 4; each cell = number "
             f"(op on EP {ep} · op on ROOT {root}); 24 sets: 40.45% of rounds (22,129 of 54,709) vs 40% chance, "

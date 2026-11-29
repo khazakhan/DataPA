@@ -1,7 +1,7 @@
 """🏆 SUPREME 10 (user 2026-11-29 'target 12/24 sets pass, size 10, best of best supreme method, use your IT
 knowledge and implement').  Gradient-boosted trees (sklearn HistGradientBoosting) score all 100 numbers from
 the chart history, the vote 40, the FINAL 2 OPEN / CLOSE orders and the repeat rate; the 10 best scores =
-SUPREME 10.  feats() is shared by the study (tools/supreme10_build.py / supreme10_study.py) and the live page,
+SUPREME 10; the 20 best = 👑 SUPREME-KING-20 (block target, user 2026-11-29).  feats() is shared by the study (tools/supreme10_build.py / supreme10_study.py) and the live page,
 so the live numbers come from exactly the tested code.  Model file: tools/supreme10_model.pkl (trained on all
 24 sets by tools/supreme10_study.py --save)."""
 import os, pickle, numpy as np
@@ -28,9 +28,9 @@ def feats(h, pool, o, c, rate):
                             fol, folr, (T - et) % 10, (U - eu) % 10, (T - rt) % 10, (U - ru) % 10, V == ep, V == root,
                             V == eu * 10 + et, V == (et + 5) % 10 * 10 + (eu + 5) % 10, np.full(100, rate), T == U]).astype(np.float32)
 _M = None
-def top10(h, pool, o, c, rate):
+def top10(h, pool, o, c, rate, n=10):
     global _M
     if _M is None:
         _M = pickle.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'supreme10_model.pkl'), 'rb'))
     p = _M.predict_proba(feats(h, pool, o, c, rate))[:, 1]
-    return [int(v) for v in np.argsort(-p, kind='stable')[:10]]
+    return [int(v) for v in np.argsort(-p, kind='stable')[:n]]

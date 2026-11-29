@@ -418,19 +418,20 @@ def sharp_line(f4, epn, P, D=None):
 
 
 def wide10_line(f4, D):
-    """🚀 NEW FINAL 10 (user 2026-11-29 'boost new final 4 ... gap fill ... at least 12 of 24 sets should pass').
-    tools/f4_miss_study.py: NEW FINAL 4 misses sit evenly over every re-rank place (about 1% each) and 59% are
-    outside vote 40, so no 4-number rule can reach 12 of 24 sets in a block.  tools/f4_widen_block.py: NEW FINAL 4
-    + the next 6 OPEN/CLOSE re-rank places = 10.97% of rounds (chance 10%); sets with 1+ pass in a 7-result
-    block: 13.8 of 24 on average over the last 20 blocks (chance 12.5), 12+ sets in 15 of 20 blocks, last block
-    17 of 24.  NEW FINAL 4 itself: 7.3 of 24 (chance 6.6).  A wider net, not a sharper one.  Display only."""
-    rr = (D or {}).get('f4_rerank') or []
-    if not f4 or not rr:
+    """🚀 NEW FINAL 10 (user 2026-11-29 'boost new final 4 ... gap fill ... at least 12 of 24 sets should pass';
+    'best performance for new final 10').  NEW FINAL 4 + 6 numbers of the FINAL 2 OPEN 2 x CLOSE 5 grid (OPEN #1
+    row first, CLOSE order).  tools/f10_search.py, 12 fills tried, chosen on Sets 1-12: grid 11.30% vs re-rank
+    10.91%; proved on 13-24: 11.23% vs 11.03% (z 1.06); all 4 quarters up (10.83->11.09, 10.98->11.47,
+    11.27->11.54, 10.72->10.84); sets with 1+ pass per 7-result block 14.5 of 24 (re-rank 13.8, chance 12.5).
+    Chance 10%.  tools/f4_miss_study.py: results land ~1% at every place, so a wider net, not a sharper one."""
+    oc = (D or {}).get('oc_final2') or {}
+    if not f4 or not oc.get('open') or not oc.get('close'):
         return ''
-    add = [v for v in rr if v not in f4][:6]
+    grid = [t * 10 + u for t in oc['open'][:2] for u in oc['close'][:5]]
+    add = [v for v in grid if v not in f4][:6]
     return (f"**🚀 NEW FINAL 10 (wide net):** {' '.join(f'**{v:02d}**' for v in f4)} + {' '.join(f'{v:02d}' for v in add)} "
-            f"(NEW FINAL 4 + next 6 re-rank places). 24 sets: 10.97% of rounds (chance 10%); sets with 1+ pass in a "
-            f"7-result block 13.8 of 24 on average (chance 12.5), 12+ sets in 15 of the last 20 blocks. Wider, not sharper.")
+            f"(NEW FINAL 4 + OPEN 2 x CLOSE 5 grid). 24 sets: 11.27% of rounds (chance 10%), Sets 1-12 / 13-24 = 11.30% / 11.23%; "
+            f"sets with 1+ pass in a 7-result block 14.5 of 24 on average (chance 12.5); one day: about 2.7 of 24. Wider, not sharper.")
 
 
 def vote40_section(P, D):

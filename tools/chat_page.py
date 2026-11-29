@@ -394,8 +394,8 @@ def vote40_section(P, D):
     hd = f"EP {ep} ({P['epop']}), ROOT {root} ({P['rootop']})"
     ops = lambda v: f"{op_on(ep, v)} · {op_on(root, v)}"
     out = [f"### 🆕 NEW FINAL 4 + VOTE 40 + FINAL 2 OPEN / CLOSE: {hd}", "",
-           f"**1. NEW FINAL 4** (live; slot 4 = EP repeat only when the chart repeats ≥ 1%, else vote #4; "
-           f"24 sets: 2,416 of 54,709 = 4.42% vs 4% chance)", ""]
+           f"**1. NEW FINAL 4** (live; vote top 40 re-ranked by OPEN / CLOSE order (2026-11-29), slot 4 = EP repeat only when the chart repeats ≥ 1%; "
+           f"24 sets: 2,592 of 54,709 = 4.74% vs 4% chance; before the re-rank 4.45%)", ""]
     # ★ STAR (user 2026-11-29: 'only one strong number, marked * in NEW FINAL 4 only when confident'):
     # lights only when the EP repeat is in NEW FINAL 4, its tens is in FINAL 2 OPEN and its units = CLOSE #1.
     # tools/star_confidence_study.py + star_confidence_rules.py, 24 sets: learn 20/931 = 2.15%, prove 32/1355 = 2.36%

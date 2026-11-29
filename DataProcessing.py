@@ -4188,6 +4188,44 @@ def _rrr_ocjp_samecut(ep, lab, place=0):
     return out
 
 
+def _oc_orders(fl2, vote_all):
+    """FINAL 2 OPEN / CLOSE orders (same logic as the oc_final2 block in the RRR3 section):
+    OPEN = Borda of tens steps, step after the same step, avoid the vote's bottom-30 tens;
+    CLOSE = Borda of units steps and avoid the vote's bottom-30 units."""
+    out = {}
+    if len(fl2) < 50:
+        return out
+    for side, dg in (('open', lambda v: v // 10), ('close', lambda v: v % 10)):
+        D = [dg(v) for v in fl2]
+        st = [0] * 10
+        for a_, b_ in zip(D, D[1:]):
+            st[(b_ - a_) % 10] += 1
+        so = sorted(range(10), key=lambda d: (-st[(d - D[-1]) % 10], d))
+        if side == 'open':
+            bd = lambda sc: {d: 10 - i for i, d in enumerate(sorted(range(10), key=lambda d: (-sc[d], d)))}
+            sa = [st[(d - D[-1]) % 10] for d in range(10)]
+            pst = (D[-1] - D[-2]) % 10
+            s2 = [0] * 10
+            for a_, b_, c_ in zip(D, D[1:], D[2:]):
+                if (b_ - a_) % 10 == pst:
+                    s2[(c_ - b_) % 10] += 1
+            sas = [s2[(d - D[-1]) % 10] + 0.01 * sa[d] for d in range(10)]
+            ob = [0] * 10
+            for v in vote_all[-30:]:
+                ob[dg(v)] += 1
+            B1, B2, B3 = bd(sa), bd(sas), bd([-ob[d] for d in range(10)])
+            tot = [B1[d] + B2[d] + B3[d] + 0.01 * B1[d] for d in range(10)] if len(vote_all) >= 30 else sa
+            out['open'] = sorted(range(10), key=lambda d: (-tot[d], d))
+        else:
+            cb = [0] * 10
+            for v in vote_all[-30:]:
+                cb[dg(v)] += 1
+            av = sorted(range(10), key=lambda d: (cb[d], d))
+            bs = {d: -(so.index(d) + av.index(d)) for d in range(10)}
+            out['close'] = sorted(range(10), key=lambda d: (-bs[d], d))
+    return out
+
+
 def _rrr_final4(cands, lists, tie_lists, place, root=None):
     """OCJP FINAL 4 (2026-10-15): among the OCJP numbers, the 4 that the
     most of the never-repaired lists also hold (RECOMMENDED, RRR table,
@@ -8023,6 +8061,34 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
             if (len(ocjp_final4) == 4 and grid_ep not in [v_ for v_, _ in ocjp_final4]
                     and not (_s4t and _rep < float(_s4t))):
                 ocjp_final4[3] = (grid_ep, ['EP repeat'])
+            # OPEN / CLOSE RE-RANK (2026-11-29, user 'New Final 4 is our target'; tools/f4_improve_study.py):
+            # the vote's top 40 re-ranked by  vote place (0-10) + 2 x OPEN place + 2 x CLOSE place  of the
+            # FINAL 2 orders; top 3 + the same slot-4 rule (EP repeat when the chart repeats >= 1%, else #4).
+            # Every round of the 24 sets: chosen on Sets 1-12 (4.35% -> 4.68%), proved on 13-24
+            # (4.56% -> 4.81%, paired z 1.6); each quarter up: 4.26->4.78, 4.43->4.60, 4.58->4.97,
+            # 4.53->4.60.  Small edge (4% = chance).  RRR3_F4_RERANK=0 turns it off; test dumps keep the old.
+            if (len(ocjp_final4) == 4 and os.environ.get('RRR3_F4_RERANK', '1') != '0'
+                    and not os.environ.get('RRR3_F4DUMP')):
+                _va4 = sorted(o_uniq, key=lambda v: (
+                    _tens_avoid() is not None and v // 10 == _tens_avoid(),
+                    -sum(v in l_ for l_ in f4_lists.values()),
+                    -sum(v in l_ for l_ in [strong, [v2 for v2, _ in fam_seats],
+                                             [v2 for _, _, l2 in nc_spec for v2, _ in l2]]),
+                    v))
+                _oc4 = _oc_orders([v for v in _flat if v is not None], _va4)
+                if _oc4.get('open') and _oc4.get('close') and len(_va4) >= 4:
+                    _op4 = {d: i for i, d in enumerate(_oc4['open'])}
+                    _cp4 = {d: i for i, d in enumerate(_oc4['close'])}
+                    _pool = _va4[:40]
+                    _sc4 = sorted(_pool, key=lambda v: (_pool.index(v) / max(len(_pool) - 1, 1) * 10
+                                                       + 2 * _op4[v // 10] + 2 * _cp4[v % 10], _pool.index(v)))
+                    if not (_s4t and _rep < float(_s4t)):
+                        _new4 = [x for x in _sc4 if x != grid_ep][:3] + [grid_ep]
+                    else:
+                        _new4 = _sc4[:4]
+                    _why = lambda v: (['EP repeat'] if v == grid_ep and v == _new4[-1] and not (_s4t and _rep < float(_s4t))
+                                      else [n_ for n_, l_ in f4_lists.items() if v in l_] + ['OPEN/CLOSE re-rank'])
+                    ocjp_final4 = [(v, _why(v)) for v in _new4]
             # ROOT AGAIN in slot 3 (2026-11-21, after AF29: ROOT repeated 6 rounds running
             # AF24-AF29 and the vote dropped the ROOT for AF30).  When the last result was
             # the ROOT repeat, the new ROOT goes to slot 3 if it is not in FINAL 4 already.

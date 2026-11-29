@@ -8315,7 +8315,8 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
                 try:   # 🏆 SUPREME 10 (tools/supreme10.py, gradient-boosted trees; 24 sets unseen folds 11.91% vs NEW FINAL 10 11.27%)
                     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
                     from supreme10 import top10 as _sup10
-                    _d_v40['supreme20'] = _sup10(_flat, list(_vote40), _oc2['open'], _oc2['close'], _rep, 20)   # 👑 SUPREME-KING-20
+                    _d_v40['supreme40'] = _sup10(_flat, list(_vote40), _oc2['open'], _oc2['close'], _rep, 40)   # 🏆 SUPREME-40 (tools/best40_compare.py)
+                    _d_v40['supreme20'] = _d_v40['supreme40'][:20]   # 👑 SUPREME-KING-20
                     _d_v40['supreme10'] = _d_v40['supreme20'][:10]
                 except Exception as _e_sup:
                     _d_v40['supreme10_err'] = str(_e_sup)

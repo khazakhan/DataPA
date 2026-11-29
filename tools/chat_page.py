@@ -363,6 +363,34 @@ def fff40_section(P, D):
         "(chance 13.9), last block 18. Most rounds of one set it still misses; no hit is promised.", ""])
 
 
+def supreme40_section(P, D):
+    """🏆 SUPREME-40 (user 2026-11-29 'yes pal add SUPREME-40 to the page next to FFF-40'): the 40 best scores of
+    the SUPREME model (tools/supreme10.py).  tools/best40_compare.py, every round of the 24 sets, each set scored by
+    a model that never saw it: 43.47% (FFF-40 42.02%, VOTE 40 40.45%, chance 40%); 10.57 sets a day of 24
+    (FFF-40 10.26, VOTE 40 9.97, chance 9.6); days 12+ 291 / 15+ 56 / 18+ 1 of 846; beats FFF-40 z +5.54 and
+    VOTE 40 z +10.41, and wins the last 30 / 100 / 200 / 846-day windows.  Best 40 found.  Display only."""
+    s40 = (D or {}).get('supreme40') or []
+    if len(s40) < 40:
+        return ''
+    ep, root = P['ep'], P['root']
+    oc = (D or {}).get('oc_final2') or {}
+    g = {t * 10 + u for t in (oc.get('open') or [])[:8] for u in (oc.get('close') or [])[:5]}
+    hd = f"EP {ep} ({P['epop']}), ROOT {root} ({P['rootop']})"
+    rows = [['Rank'] + [f'+{j}' for j in range(1, 6)]]
+    for r in range(8):
+        rows.append([f'**{5 * r + 1}-{5 * r + 5}**'] + [
+            f"{'🔥' if v in g else ''}**{v:02d}** ({op_on(ep, v)} · {op_on(root, v)})" for v in s40[5 * r:5 * r + 5]])
+    both = len(set(s40) & g)
+    return '\n'.join([f"\n### 🏆 SUPREME-40: {hd}", "",
+        f"Machine-learned score of all 100 numbers, best 40 in rank order (rank 1-10 = 🏆 SUPREME 10, 1-20 = 👑 SUPREME-KING-20); "
+        f"🔥 = also in FIRE-FLAME-FROM 40 ({both} of 40 shared); each cell = number (op on EP {ep} · op on ROOT {root})", "", mk(rows), "",
+        f"**SUPREME-40 ascending:** {' '.join(f'{v:02d}' for v in sorted(s40))}", "",
+        "24 sets, every round, each set tested by a model that never saw it: **43.47%** (🔥 FFF-40 42.02%, VOTE 40 40.45%, chance 40%). "
+        "Per day across 24 sets: **10.57** pass on average (FFF-40 10.26, VOTE 40 9.97, chance 9.6); 12+ on 291 of 846 days, "
+        "15+ on 56, 18+ on 1. Best of the three 40-number lists in every window from 30 to 846 days. "
+        "Most rounds of one set it still misses; no hit is promised.", ""])
+
+
 F4FAM_CTX = []      # [ep, root, vote40] of the families table, for the BHARAT BUILDER fill-in
 
 
@@ -1710,6 +1738,7 @@ def main():
     try:
         md = md.rstrip('\n') + '\n' + fireflame_section(curP, curD)      # FIRE-FLAME-FROM 20: very last table
         md = md.rstrip('\n') + '\n' + fff40_section(curP, curD)          # FIRE-FLAME-FROM 40 right after FFF 30
+        md = md.rstrip('\n') + '\n' + supreme40_section(curP, curD)      # 🏆 SUPREME-40 next to FFF-40
     except Exception:
         pass
     if md_out:

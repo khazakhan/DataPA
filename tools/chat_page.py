@@ -338,6 +338,31 @@ def fireflame_section(P, D):
         "widened to 30 on 2026-11-29: OPEN 6 x CLOSE 5 beat OPEN 5 x CLOSE 6, and beats VOTE 40 per number). About 1 round in 3.1; "
         "most rounds it still misses. No hit is promised.", ""])
 
+def fff40_section(P, D):
+    """🔥 FIRE-FLAME-FROM 40 (user 2026-11-29 'yes pal add FFF-40 to the page'; target 18+ of 24 sets a day):
+    FINAL 2 OPEN 8 x CLOSE 5 = 40 numbers, built like FFF 30.  tools/fff40_check.py, every round of the 24 sets:
+    42.02% vs 40% chance; last 3 days 12 / 13 / 13 of 24 sets; last 100 days 10.42 sets a day (chance 9.6), best
+    day 19, 18+ on 1 day, 12+ on 32 days; 3+ hits in a 7-result block: 15.3 of 24 sets (chance 13.9), last block
+    18.  Beat OPEN 5 x CLOSE 8 and OPEN 4 x CLOSE 10 on best days.  Display only."""
+    oc = (D or {}).get('oc_final2') or {}
+    if not oc.get('open') or not oc.get('close'):
+        return ''
+    ep, root = P['ep'], P['root']
+    o8, c5 = oc['open'][:8], oc['close'][:5]
+    hd = f"EP {ep} ({P['epop']}), ROOT {root} ({P['rootop']})"
+    rows = [['OPEN \\ CLOSE'] + [f'**{u}**' for u in c5]]
+    for t in o8:
+        rows.append([f'**{t}**'] + [f"🔥**{t * 10 + u:02d}** ({op_on(ep, t * 10 + u)} · {op_on(root, t * 10 + u)})" for u in c5])
+    nums = sorted(t * 10 + u for t in o8 for u in c5)
+    return '\n'.join([f"\n### 🔥 FIRE-FLAME-FROM 40: {hd}", "",
+        f"OPEN 8 (**{' · '.join(map(str, o8))}**) × CLOSE 5 (**{' · '.join(map(str, c5))}**) = 40 numbers; each cell = number "
+        f"(op on EP {ep} · op on ROOT {root})", "", mk(rows), "",
+        f"**FIRE-FLAME-FROM 40 ascending:** {' '.join(f'{v:02d}' for v in nums)}", "",
+        "24 sets, every round: **42.02%** vs 40% chance. Per day across 24 sets: about 10 pass on average (chance 9.6), "
+        "12+ on about 1 day in 3, best day 19, 18+ only 1 day in 100. Per 7-result block: 15.3 of 24 sets get 3+ hits "
+        "(chance 13.9), last block 18. Most rounds of one set it still misses; no hit is promised.", ""])
+
+
 F4FAM_CTX = []      # [ep, root, vote40] of the families table, for the BHARAT BUILDER fill-in
 
 
@@ -1684,6 +1709,7 @@ def main():
         md = re.sub(r'⟪(?:B60|L80)(N?:[^⟫]*|ALL)⟫', '-', md)
     try:
         md = md.rstrip('\n') + '\n' + fireflame_section(curP, curD)      # FIRE-FLAME-FROM 20: very last table
+        md = md.rstrip('\n') + '\n' + fff40_section(curP, curD)          # FIRE-FLAME-FROM 40 right after FFF 30
     except Exception:
         pass
     if md_out:

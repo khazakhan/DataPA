@@ -27,6 +27,52 @@ def feats(h, pool, o, c, rate):
     return np.column_stack([vp, rp, np.isin(V, f4), np.isin(V, grid), [op[t] for t in T], [cp[u] for u in U], gap, *cnt,
                             fol, folr, (T - et) % 10, (U - eu) % 10, (T - rt) % 10, (U - ru) % 10, V == ep, V == root,
                             V == eu * 10 + et, V == (et + 5) % 10 * 10 + (eu + 5) % 10, np.full(100, rate), T == U]).astype(np.float32)
+# ---- SUPREME-40 new operation features (user 2026-11-29/30 deep dive 'find the gaps in supreme-40 ...
+# find the cause and operations'); tools/sup40_gap_allfolds.py: 4 folds of the 24 sets, each unseen,
+# 43.47% -> 44.41% (z +4.13, all 4 folds up), 10.57 -> 10.81 sets a day.  Only SUPREME-40 uses them
+# (SUPREME 10 mixed on Sets 13-24, so SUPREME 10 / KING-20 keep the 23-feature model).
+ENAMES = ['opf all', 'opf 300', 'opf 100', 'tens opf 300', 'units opf 300', 'lag2 opf 300', 'lag2 follower',
+          'col count 20', 'col tens 20', 'col units 20', 'col opf 300', 'tens gap', 'units gap', 'tens cnt 30',
+          'units cnt 30', 'family cnt 30', 'family cnt 100']
+_fam = {}
+for _v in V:
+    _t, _u = _v // 10, _v % 10
+    _m = {a * 10 + b for a in (_t, (_t + 5) % 10) for b in (_u, (_u + 5) % 10)}; _m |= {(x % 10) * 10 + x // 10 for x in _m}
+    _fam[_v] = min(_m)
+FAM = np.array([_fam[v] for v in V])
+def _code(a, b): return ((b // 10 - a // 10) % 10) * 10 + (b % 10 - a % 10) % 10
+def efeats(S, pos):
+    """S = chart cells in order WITH blanks as None (7 per row), pos = index of the cell being predicted."""
+    h = np.array([v for v in S[:pos] if v is not None]); L = len(h); ep = h[-1]
+    c1 = _code(h[:-1], h[1:]); cv = _code(np.full(100, ep), V)
+    f_all = np.bincount(c1, minlength=100) / max(1, len(c1)); f300 = np.bincount(c1[-300:], minlength=100) / max(1, len(c1[-300:]))
+    f100 = np.bincount(c1[-100:], minlength=100) / max(1, len(c1[-100:]))
+    tt = np.bincount(c1[-300:] // 10, minlength=10) / max(1, len(c1[-300:])); uu = np.bincount(c1[-300:] % 10, minlength=10) / max(1, len(c1[-300:]))
+    c2 = _code(h[:-2], h[2:]); f2 = np.bincount(c2[-300:], minlength=100) / max(1, len(c2[-300:])); cv2 = _code(np.full(100, h[-2]), V)
+    fol2 = np.bincount(h[2:][h[:-2] == h[-2]], minlength=100)
+    col = [S[pos - 7 * k] for k in range(1, 21) if pos - 7 * k >= 0 and S[pos - 7 * k] is not None]; col = np.array(col, int)
+    cc = np.bincount(col, minlength=100); ct = np.bincount(col // 10, minlength=10); cu = np.bincount(col % 10, minlength=10)
+    raw = np.array([-1 if x is None else x for x in S[:pos]]); a7, b7 = raw[:-7], raw[7:]; ok = (a7 >= 0) & (b7 >= 0)
+    c7 = _code(a7[ok], b7[ok])[-300:]; f7 = np.bincount(c7, minlength=100) / max(1, len(c7))
+    up = S[pos - 7] if pos >= 7 and S[pos - 7] is not None else ep; cv7 = _code(np.full(100, up), V)
+    lt = np.full(10, -1); lt[h // 10] = np.arange(L); lu = np.full(10, -1); lu[h % 10] = np.arange(L)
+    gt = np.where(lt >= 0, L - 1 - lt, 999); gu = np.where(lu >= 0, L - 1 - lu, 999)
+    t30 = np.bincount(h[-30:] // 10, minlength=10); u30 = np.bincount(h[-30:] % 10, minlength=10)
+    fm30 = np.bincount(FAM[h[-30:]], minlength=100); fm100 = np.bincount(FAM[h[-100:]], minlength=100)
+    return np.column_stack([f_all[cv], f300[cv], f100[cv], tt[cv // 10], uu[cv % 10], f2[cv2], fol2, cc, ct[T], cu[U],
+                            f7[cv7], gt[T], gu[U], t30[T], u30[U], fm30[FAM], fm100[FAM]]).astype(np.float32)
+_M40 = None
+def top40(raw, pool, o, c, rate, n=40):
+    """🏆 SUPREME-40 live: raw = chart cells with blanks as None; trailing blanks after the last result are dropped."""
+    global _M40
+    raw = list(raw)
+    while raw and raw[-1] is None:
+        raw.pop()
+    if _M40 is None:
+        _M40 = pickle.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'supreme40_model.pkl'), 'rb'))
+    h = [v for v in raw if v is not None]
+    p = _M40.predict_proba(np.hstack([feats(h, pool, o, c, rate), efeats(raw, len(raw))]))[:, 1]
+    return [int(v) for v in np.argsort(-p, kind='stable')[:n]]
 _M = None
 def top10(h, pool, o, c, rate, n=10):
     global _M

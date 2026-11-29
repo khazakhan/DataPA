@@ -8315,8 +8315,9 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
                 try:   # 🏆 SUPREME 10 (tools/supreme10.py, gradient-boosted trees; 24 sets unseen folds 11.91% vs NEW FINAL 10 11.27%)
                     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
                     from supreme10 import top10 as _sup10
-                    _d_v40['supreme40'] = _sup10(_flat, list(_vote40), _oc2['open'], _oc2['close'], _rep, 40)   # 🏆 SUPREME-40 (tools/best40_compare.py)
-                    _d_v40['supreme20'] = _d_v40['supreme40'][:20]   # 👑 SUPREME-KING-20
+                    _d_v40['supreme20'] = _sup10(_flat, list(_vote40), _oc2['open'], _oc2['close'], _rep, 20)   # 👑 SUPREME-KING-20
+                    from supreme10 import top40 as _sup40   # 🏆 SUPREME-40 = model + 17 new op features (tools/sup40_gap_allfolds.py 44.41%)
+                    _d_v40['supreme40'] = _sup40(_RRR3_PREV.get('raw') or _flat, list(_vote40), _oc2['open'], _oc2['close'], _rep)
                     _d_v40['supreme10'] = _d_v40['supreme20'][:10]
                 except Exception as _e_sup:
                     _d_v40['supreme10_err'] = str(_e_sup)
@@ -8908,6 +8909,7 @@ def run(data_source, user_x_op=None, user_y_op=None):
     else:
         rows = load_data(data_source)
         _RRR3_PREV['flat'] = [v for row in rows for v in row if isinstance(v, int) and v >= 0]  # early, for _root_op
+        _RRR3_PREV['raw'] = [v if isinstance(v, int) and v >= 0 else None for row in rows for v in row]  # with blanks, for SUPREME-40 column ops
 
     if not rows:
         print("ERROR: No data loaded.")
@@ -9092,6 +9094,7 @@ def run(data_source, user_x_op=None, user_y_op=None):
     _RRR3_PREV['op'] = _rrr3_previous_op(rows)
     _RRR3_PREV['op2'] = _rrr3_previous_op(rows, back=2)
     _RRR3_PREV['flat'] = [v for row in rows for v in row if v >= 0]
+    _RRR3_PREV['raw'] = [v if isinstance(v, int) and v >= 0 else None for row in rows for v in row]  # with blanks, for SUPREME-40 column ops
     _kk_chain_vals = show_kk_chain_family(group_index, grid_ep=endpoint)
     _super_add("KK", _kk_vals or [])
     _super_add("KC", _kk_chain_vals or [])
@@ -9928,6 +9931,7 @@ def main():
 
         rows = load_data(lines)
         _RRR3_PREV['flat'] = [v for row in rows for v in row if isinstance(v, int) and v >= 0]  # early, for _root_op
+        _RRR3_PREV['raw'] = [v if isinstance(v, int) and v >= 0 else None for row in rows for v in row]  # with blanks, for SUPREME-40 column ops
         if not rows:
             print("\n  ! Could not parse any numbers. Please try again.\n")
             continue

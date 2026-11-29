@@ -1,12 +1,15 @@
 """SUPREME-40 last N days, set by set (user 2026-11-29: 'calculate SUPREME-40 passes for last 1, 2nd ... 7th
 separately ... across 24 sets').  Each set scored by a model that never saw it (4 folds of 6 sets), same as
-tools/best40_compare.py.  Day 1 = last result of every set.  Usage: python3 tools/supreme40_days.py <pkl> <npz> [N]"""
+tools/best40_compare.py.  Day 1 = last result of every set.  Usage: python3 tools/supreme40_days.py <pkl> <npz> [N] [oof.npy]
+(oof.npy = saved out-of-fold scores, e.g. the gap-fixed model from tools/sup40_gap_allfolds.py)"""
 import sys, pickle, numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 D = pickle.load(open(sys.argv[1], 'rb')); Z = np.load(sys.argv[2]); X, y, K = Z['X'], Z['y'], Z['k']
 ND = int(sys.argv[3]) if len(sys.argv) > 3 else 7
 n = len(D); rk = np.array([d['k'] for d in D]); P = np.zeros((n, 100), np.float32)
-for q in range(4):
+OOF = sys.argv[4] if len(sys.argv) > 4 else None
+if OOF: P = np.load(OOF)
+for q in ([] if OOF else range(4)):
     te = list(range(6 * q + 1, 6 * q + 7)); tr = ~np.isin(K, te)
     m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=31, min_samples_leaf=2000,
                                        l2_regularization=1.0, early_stopping=True, validation_fraction=0.15, random_state=0).fit(X[tr], y[tr])

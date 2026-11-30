@@ -110,3 +110,17 @@ def efeats2(S, pos):
     ct = np.bincount(cv_ // 10, minlength=10) / len(cv_); cu = np.bincount(cv_ % 10, minlength=10) / len(cv_)
     return np.column_stack([V, T, U, np.full(100, col), tA[T], t3[T], uA[U], u3[U], t2[T], u2[U], oA[cv], o3[cv],
                             ct[T], cu[U]]).astype(np.float32)
+
+# ---- SUPREME-40 chart profile (2026-11-30, from tools/randomness_tests.py: 8 sets avoid repeating tens / units,
+# 7 sets look like pure chance).  Per round, from the history only: tens / units repeat rate (all, last 300),
+# high/low alternation rate, tens / units unevenness (chi-square, last 300) + per number: same tens / units as EP.
+E3NAMES = ['tens repeat all', 'tens repeat 300', 'units repeat all', 'units repeat 300', 'high-low switch 300',
+           'tens uneven 300', 'units uneven 300', 'same tens as EP', 'same units as EP']
+def efeats3(S, pos):
+    h = np.array([v for v in S[:pos] if v is not None]); ep = h[-1]; t, u = h // 10, h % 10; w = h[-301:]
+    tr = (t[1:] == t[:-1]).mean(); ur = (u[1:] == u[:-1]).mean()
+    tr3 = (w[1:] // 10 == w[:-1] // 10).mean(); ur3 = (w[1:] % 10 == w[:-1] % 10).mean()
+    hl = ((w[1:] > 49) != (w[:-1] > 49)).mean()
+    ct = np.bincount(w // 10, minlength=10); cu = np.bincount(w % 10, minlength=10); e = len(w) / 10
+    xt = ((ct - e) ** 2 / e).sum(); xu = ((cu - e) ** 2 / e).sum()
+    return np.column_stack([np.full((100, 7), [tr, tr3, ur, ur3, hl, xt, xu]), T == ep // 10, U == ep % 10]).astype(np.float32)

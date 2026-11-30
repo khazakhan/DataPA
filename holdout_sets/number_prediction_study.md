@@ -54,3 +54,14 @@ preferences.  That is exactly what SUPREME-40 already uses (repeat rate, tens op
 - White (2000), A Reality Check for Data Snooping, Econometrica: https://econometricsociety.org/publications/econometrica/browse/2000/09/01/reality-check-data-snooping
 - Sullivan, Timmermann and White (1999), data-snooping in technical rules: https://bashtage.github.io/kevinsheppard.com/files/teaching/mfe/advanced-econometrics/Sullivan_Timmermann_White.pdf
 - How to test for randomness (practical overview): https://medium.com/swlh/how-to-test-for-randomness-d6891dcd4c07
+
+## 6. How the source's results are formed (added 2026-11-30; result structure only)
+- Each side is a 3-digit panna; its digit sum mod 10 is the single digit (OPEN first, CLOSE second); jodi = OPEN digit
+  then CLOSE digit = the 00-99 number in our charts.  Related operations: berij = (tens + units) % 10, farak = (tens - units) % 10.
+- 220 pannas (120 all-different, 90 one repeat, 10 all-same) and exactly 22 pannas per digit 0-9: the design makes every
+  digit and every jodi equally likely.  Any edge can only come from how results are actually produced (section 3).
+- Berij / farak on the 24 sets: same berij next time 10.53%, same farak 10.55% (chance 10%) - tiny.
+- Applied to SUPREME-40 (tools/sup40_berij_test.py, holdout_sets/sup40_berij_results.md): learn 43.30% vs 43.35% (down),
+  prove 44.61% vs 44.18% (z +1.72) -> fails the rule (learn must be up and prove z >= +2); not implemented.
+- Sources: https://www.wikipedia.com/wiki/Satta_Matka ; https://filmdaily.co/lifestyle/satta-matka-game/ ;
+  https://possible11.com/blog/satta-matka-number-charts-mathematics-panels-and-jodis/

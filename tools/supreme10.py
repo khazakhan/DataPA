@@ -85,3 +85,28 @@ def top10(h, pool, o, c, rate, n=10):
         _M = pickle.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'supreme10_model.pkl'), 'rb'))
     p = _M.predict_proba(feats(h, pool, o, c, rate))[:, 1]
     return [int(v) for v in np.argsort(-p, kind='stable')[:n]]
+
+# ---- SUPREME-40 booster study 2 (user 2026-11-30 'find the new ways to make more booster @ supreme 40'):
+# number identity, digit Markov chains (1 and 2 back), op context (next op after the same last op), weekday column.
+E2NAMES = ['number', 'tens', 'units', 'column', 'tens|EP tens all', 'tens|EP tens 300', 'units|EP units all',
+           'units|EP units 300', 'tens|2 back', 'units|2 back', 'op after same op all', 'op after same op 300',
+           'column tens 300', 'column units 300']
+def efeats2(S, pos):
+    h = np.array([v for v in S[:pos] if v is not None]); ep, e2 = h[-1], h[-2]
+    a, b = h[:-1], h[1:]
+    def cond(prev, nxt, key, n=None):
+        m = prev == key
+        x = nxt[m] if n is None else nxt[-n:][prev[-n:] == key]
+        return np.bincount(x, minlength=10) / max(1, len(x))
+    tA, t3 = cond(a // 10, b // 10, ep // 10), cond(a // 10, b // 10, ep // 10, 300)
+    uA, u3 = cond(a % 10, b % 10, ep % 10), cond(a % 10, b % 10, ep % 10, 300)
+    m2 = (h[:-2] // 10 == e2 // 10) & (h[1:-1] // 10 == ep // 10); t2 = np.bincount(h[2:][m2] // 10, minlength=10) / max(1, m2.sum())
+    m2u = (h[:-2] % 10 == e2 % 10) & (h[1:-1] % 10 == ep % 10); u2 = np.bincount(h[2:][m2u] % 10, minlength=10) / max(1, m2u.sum())
+    c = _code(h[:-1], h[1:]); last = _code(e2, ep); cv = _code(np.full(100, ep), V)
+    nxt = c[1:][c[:-1] == last]; oA = np.bincount(nxt, minlength=100) / max(1, len(nxt))
+    nx3 = c[1:][-300:][c[:-1][-300:] == last]; o3 = np.bincount(nx3, minlength=100) / max(1, len(nx3))
+    col = pos % 7
+    cv_ = [S[i] for i in range(col, pos, 7) if S[i] is not None][-300:]; cv_ = np.array(cv_ if cv_ else [0], int)
+    ct = np.bincount(cv_ // 10, minlength=10) / len(cv_); cu = np.bincount(cv_ % 10, minlength=10) / len(cv_)
+    return np.column_stack([V, T, U, np.full(100, col), tA[T], t3[T], uA[U], u3[U], t2[T], u2[U], oA[cv], o3[cv],
+                            ct[T], cu[U]]).astype(np.float32)

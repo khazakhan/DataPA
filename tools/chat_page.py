@@ -1093,7 +1093,7 @@ def _cols():
 RING = '\u2b55'   # ⭕ red ring, no fill (user 2026-11-09)
 # one colour per number family (user screenshot 2026-11-10: "same family numbers with one colour code")
 FAM_COLORS = ['\U0001f7e5', '\U0001f7e6', '\U0001f7e9', '\U0001f7e8', '\U0001f7ea', '\U0001f7e7', '\U0001f7eb', '\u2b1b', '\u2b1c']
-WIDE = [RING] + FAM_COLORS + ['🔥']         # each is 2 columns wide in the terminal
+WIDE = [RING] + FAM_COLORS + list('🔥💥🟢🔴🔵🟡🟠🟣⚪⚫🔳🏆👑🚀🎯⭐✅❌')   # each is 2 columns wide in the terminal (🟢💥 etc. user screenshot 2026-11-30)
 strip_marks = lambda s: re.sub('[' + ''.join(WIDE) + ']', '', s)
 
 

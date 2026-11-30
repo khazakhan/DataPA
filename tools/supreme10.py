@@ -71,7 +71,12 @@ def top40(raw, pool, o, c, rate, n=40):
     if _M40 is None:
         _M40 = pickle.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'supreme40_model.pkl'), 'rb'))
     h = [v for v in raw if v is not None]
-    p = _M40.predict_proba(np.hstack([feats(h, pool, o, c, rate), efeats(raw, len(raw))]))[:, 1]
+    F = np.hstack([feats(h, pool, o, c, rate), efeats(raw, len(raw))])
+    if isinstance(_M40, dict):   # 2026-11-30: slow-learn A + bag-3 C average (tools/sup40_angles.py, prove z +2.31)
+        p = (_M40['A'].predict_proba(F)[:, 1] / _M40['ma'] +
+             np.mean([m.predict_proba(F)[:, 1] for m in _M40['C']], 0) / _M40['mc'])
+    else:
+        p = _M40.predict_proba(F)[:, 1]
     return [int(v) for v in np.argsort(-p, kind='stable')[:n]]
 _M = None
 def top10(h, pool, o, c, rate, n=10):

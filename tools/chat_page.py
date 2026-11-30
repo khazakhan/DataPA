@@ -373,7 +373,9 @@ def supreme40_section(P, D):
     ranks 41-80 and looked like the other numbers on every old feature; 17 new operation features (EP->number op
     frequency in the chart's own history, lag-2 ops, same column 7 back, tens / units gap + count, family count)
     -> tools/supreme40_model.pkl: 4 folds 44.41% vs 43.47% (z +4.13, all 4 folds up), 10.81 sets a day,
-    days 12+ 332, 18+ 2."""
+    days 12+ 332, 18+ 2.  2026-11-30 new angles (tools/sup40_angles.py): average of a slow-learn model and a
+    3-model bag: learn +0.19, prove 13-24 44.77% vs 44.31% (z +2.31); all 24 sets 44.72%, 10.90 sets a day,
+    days 12+ 338, 18+ 3.  Blend with FFF / VOTE and recency weighting failed."""
     s40 = (D or {}).get('supreme40') or []
     if len(s40) < 40:
         return ''
@@ -387,12 +389,12 @@ def supreme40_section(P, D):
             f"{'🔥' if v in g else ''}**{v:02d}** ({op_on(ep, v)} · {op_on(root, v)})" for v in s40[5 * r:5 * r + 5]])
     both = len(set(s40) & g)
     return '\n'.join([f"\n### 🏆 SUPREME-40: {hd}", "",
-        f"Machine-learned score of all 100 numbers, best 40 in rank order, scored with the 17 new EP / ROOT / column / family operation features; "
+        f"Machine-learned score of all 100 numbers, best 40 in rank order, scored by a 4-model team with the 17 new EP / ROOT / column / family operation features; "
         f"🔥 = also in FIRE-FLAME-FROM 40 ({both} of 40 shared); each cell = number (op on EP {ep} · op on ROOT {root})", "", mk(rows), "",
         f"**SUPREME-40 ascending:** {' '.join(f'{v:02d}' for v in sorted(s40))}", "",
-        "24 sets, every round, each set tested by a model that never saw it: **44.41%** (gap-fixed; was 43.47%; 🔥 FFF-40 42.02%, "
-        "VOTE 40 40.45%, chance 40%). Per day across 24 sets: **10.81** pass on average (was 10.57; FFF-40 10.26, VOTE 40 9.97, "
-        "chance 9.6); 12+ on 332 of 846 days, 15+ on 51, 18+ on 2. Best 40-number list found. "
+        "24 sets, every round, each set tested by a model that never saw it: **44.72%** (4-model team, was 44.41% / 43.47%; "
+        "🔥 FFF-40 42.02%, VOTE 40 40.45%, chance 40%). Per day across 24 sets: **10.90** pass on average (FFF-40 10.26, "
+        "VOTE 40 9.97, chance 9.6); 12+ on 338 of 846 days, 15+ on 50, 18+ on 3. Best 40-number list found. "
         "Most rounds of one set it still misses; no hit is promised.", ""])
 
 

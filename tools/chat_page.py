@@ -1461,9 +1461,14 @@ def render(md, width=None):
     W = min(width or _cols(), 230) - 1
     out, tbl = [], []
     title = ['']
+    ribbon = ['']     # 🏆 SUPREME-40 (team): gold border + ribbon label (user 2026-11-30, like the 3RRR STRONG ribbon table)
+    GOLD, RIB = '\x1b[1;33m', '\x1b[1;30;43m'
     def flush():
         if not tbl:
             return
+        start = len(out)
+        if ribbon[0]:
+            title[0] = ribbon[0]
         rows = [[c.strip() for c in r.strip().strip('|').split('|')] for r in tbl if not re.match(r'^\|[-|]+\|$', r.strip())]
         w = [max(len(plain(r[k])) for r in rows) for k in range(len(rows[0]))]
         t = title[0]
@@ -1491,6 +1496,12 @@ def render(md, width=None):
                 out.append('  │' + '│'.join(' ' + bold(c) + ' ' * (w[i] - len(plain(c)) + 1) for i, c in enumerate(cells)) + '│')
             out.append(line('├', '┼', '┤') if k < len(rows) - 1 else line('└', '┴', '┘'))
         tbl.clear()
+        if ribbon[0]:
+            for j in range(start, len(out)):
+                out[j] = re.sub(r'([┌┐└┘├┤┬┴┼─│]+)', GOLD + r'\1' + N, out[j])
+            if t:
+                out[start + 1] = '  ' + GOLD + '│' + N + RIB + t.center(inner) + N + GOLD + '│' + N
+            ribbon[0] = ''
     for ln in md.split('\n'):
         if ln.startswith('|'):
             tbl.append(ln); continue
@@ -1499,6 +1510,7 @@ def render(md, width=None):
             out.append('  ' + B + '■ ' + ln.lstrip('# ') + N)
             m = re.search(r'EP \d+ \([^)]*\), ROOT \d+ \([^)]*\)', ln)
             title[0] = m.group(0) if m else ''
+            ribbon[0] = (f"★  SUPREME-40 (TEAM)  —  {title[0]}  ★" if 'SUPREME-40' in ln and title[0] else '')
         elif ln:
             out += ['  ' + bold(x) for x in textwrap.wrap(ln, min(190, W - 4))]
         else:

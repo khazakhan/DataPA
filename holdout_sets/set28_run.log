@@ -1,0 +1,13 @@
+set28: 1903 numbers, rounds 1703..1902, 0 done, 200 to go
+  50 of 200 done
+  100 of 200 done
+  150 of 200 done
+  200 of 200 done
+**set28: 199 rounds tested** (halves 99 | 100)
+| Pick | Hits | Rate | Chance | 1st half | 2nd half |
+|---|---|---|---|---|---|
+| OCJP FINAL 4 | 4 | 2.0% | 4% | 3 | 1 |
+| MASTER | 0 | 0.0% | 1% | 0 | 0 |
+| KING (EP repeat) | 1 | 0.5% | 1% | 1 | 0 |
+
+7-round blocks: 28, best block 1 of 7, blocks with 4+ FINAL 4 hits: 0

@@ -8316,11 +8316,14 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
                     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tools'))
                     from supreme10 import top10 as _sup10
                     _d_v40['supreme20'] = _sup10(_flat, list(_vote40), _oc2['open'], _oc2['close'], _rep, 20)   # 👑 SUPREME-KING-20
-                    from supreme10 import top40 as _sup40   # 🏆 SUPREME-40 = model + 17 new op features (tools/sup40_gap_allfolds.py 44.41%)
-                    _d_v40['supreme40'] = _sup40(_RRR3_PREV.get('raw') or _flat, list(_vote40), _oc2['open'], _oc2['close'], _rep)
                     _d_v40['supreme10'] = _d_v40['supreme20'][:10]
                 except Exception as _e_sup:
                     _d_v40['supreme10_err'] = str(_e_sup)
+                try:   # 🏆 SUPREME-40 = 4-model team + 17 new op features (tools/sup40_angles.py 44.72%); own try so SUPREME 10 / KING-20 never depend on it
+                    from supreme10 import top40 as _sup40
+                    _d_v40['supreme40'] = _sup40(_RRR3_PREV.get('raw') or _flat, list(_vote40), _oc2['open'], _oc2['close'], _rep)
+                except Exception as _e_s40:
+                    _d_v40['supreme40_err'] = str(_e_s40)
                 _d_v40['rep_rate'] = _rep   # chart repeat rate, for the 🎯 SHARP PICK level (tools/sharp_level_study.py)
                 _d_v40['final4_new'] = [v for v, _ in ocjp_final4]
                 with open(os.environ['RRR3_DUMP2'], 'w') as fh:

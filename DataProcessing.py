@@ -3595,6 +3595,10 @@ def load_data(source):
     simple whitespace-split-and-int()."""
     lines = [line for line in source]
     _RRR3_PREV['raw_lines'] = lines          # for ONE-MEN-ARMY (re-runs the page on the same data)
+    # chart cells WITH blank cells (**) kept in place, for SUPREME-40's same-column (7 back) operations
+    # (audit 2026-11-30: rows drop the blanks, which shifted every later number into the wrong weekday column)
+    _RRR3_PREV['raw_cells'] = [int(t) if t.isdigit() else None for ln in lines for t in str(ln).split()
+                               if t.isdigit() or set(t) == {'*'}]
     text = "\n".join(lines)
     if is_weekly_archive_format(text):
         return parse_weekly_archive(text)
@@ -8321,7 +8325,10 @@ def _rrr_box(sequence, entries, ep, pos_prefix, grid_ep=None):
                     _d_v40['supreme10_err'] = str(_e_sup)
                 try:   # 🏆 SUPREME-40 = 4-model team + 17 new op features (tools/sup40_angles.py 44.72%); own try so SUPREME 10 / KING-20 never depend on it
                     from supreme10 import top40 as _sup40
-                    _d_v40['supreme40'] = _sup40(_RRR3_PREV.get('raw') or _flat, list(_vote40), _oc2['open'], _oc2['close'], _rep)
+                    _cells = _RRR3_PREV.get('raw_cells') or []
+                    if [v for v in _cells if v is not None] != list(_flat):   # only trust the cells when they are this chart
+                        _cells = _RRR3_PREV.get('raw') or _flat
+                    _d_v40['supreme40'] = _sup40(_cells, list(_vote40), _oc2['open'], _oc2['close'], _rep)
                 except Exception as _e_s40:
                     _d_v40['supreme40_err'] = str(_e_s40)
                 _d_v40['rep_rate'] = _rep   # chart repeat rate, for the 🎯 SHARP PICK level (tools/sharp_level_study.py)

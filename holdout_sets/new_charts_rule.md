@@ -15,3 +15,6 @@ Only ONE goes to the locked test: the better one on 4 folds of Sets 1-24 + LEARN
 - z <= -2 -> worse, closed.  Between -> NOT DECIDED, live stays.
 - The slow chart learner (.003) is reported beside it, description only.
 - Rates per chart type (repeat rate) are description only.  Charts 13 / 14 / 15 almost never repeat and may score high for that reason; results are shown with and without them.
+
+## Amendment 1 (2026-12-02, still before any scoring)
+Charts 21, 22, 23 arrived after the lot: LEARN only.  Chart 22 rows 1-58 = rows 214-271 of locked test chart 18, so they are cut from chart 22.  The locked test list is unchanged.

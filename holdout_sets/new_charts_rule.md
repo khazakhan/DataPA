@@ -24,3 +24,7 @@ Charts 21, 22, 23 arrived after the lot: LEARN only.  Chart 22 rows 1-58 = rows 
 - Locked chart 13: rows 1-43 were already cut.  Chart 15 rows 1-7 share pieces only with those cut rows.
 - LEARN rounds not used for training: 20 rows 1-56 (= Set 27), 23 rows 1-55 (= Set 18), 24 rows 239-290 (= Set 17), 25 rows 1-64 (= charts 8, 9, 12, Set 27; cut), 26 rows 1-116 (= chart 21 and a scrambled head; cut), 27 rows 1-41 (scrambled, pieces of 12 / Set 27).
 - Charts 24-28 arrived after the lot: LEARN only.  Before training the same check is run again; any learn row with a 4-piece of a locked chart is dropped.
+
+## Amendment 3 (2026-12-02, still before any scoring)
+Charts 29 and later are RESERVE: saved untouched, not built, not trained on, not scored in this test.  They can serve a later test after a leak check.
+If any further 4-piece overlap of a locked chart with Sets 1-29 or a training chart is found by the final check, the training side is dropped, or (Sets 1-29) the locked rows are not scored.

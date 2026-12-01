@@ -1,0 +1,17 @@
+# New charts: the lot and the rule (2026-12-02, written BEFORE any new chart was scored)
+
+- Never-seen charts: [2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 18, 19, 20]. Old charts (learn only): 1, 8, 9, 10, 17. Chart 7 excluded (start of Sets 13 / 24).
+- Lot: random.Random('867c2e8b').sample(fresh, 10)  (seed = the last commit hash before the lot).
+- **LOCKED TEST (10): [2, 3, 11, 12, 13, 14, 15, 16, 18, 19]** = 13724 rounds.
+- **LEARN: [1, 4, 5, 6, 8, 9, 10, 17, 20]** = 14128 rounds.
+
+## Candidates (same 4-model SUPREME-40 team recipe, live code and settings)
+- A: retrained on Sets 1-24 + 27-29 + LEARN charts.
+- B: as A, with the "same column" features of efeats taken from the true chart width (rows padded to 7; now wrong for 5 / 6 column charts).
+Only ONE goes to the locked test: the better one on 4 folds of Sets 1-24 + LEARN (every chart scored by a model that did not see it).
+
+## Decision (locked test, scored once, size 40 numbers, against the live model frozen at this commit)
+- Paired z >= +2 AND better on at least 6 of the 10 charts -> better; ask the user before it goes live.
+- z <= -2 -> worse, closed.  Between -> NOT DECIDED, live stays.
+- The slow chart learner (.003) is reported beside it, description only.
+- Rates per chart type (repeat rate) are description only.  Charts 13 / 14 / 15 almost never repeat and may score high for that reason; results are shown with and without them.

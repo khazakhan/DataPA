@@ -10,3 +10,11 @@
 - DECISION: GO LIVE with team A if it holds the result at least as often as live on all reserve rounds together (z >= 0);
   otherwise live stays.  Reported first as passes per day over 24 sets.
 - Runs by itself after the build (tools/sup40_reserve_run.sh); result committed to holdout_sets/reserve_results.md.
+
+## Amendment 1 (2026-12-02 18:45, before the reserve charts or this test are scored)
+The university judges Sets 1-24 only, so team A must also not be worse there.  Fair test: 4-fold hide-and-test on Sets 1-24
+(tools/sup40_teamA_24fold.py): team A recipe trained on the other 18 sets + Sets 27-29 + all LEARN charts, scored on the
+hidden 6; live = the live team's own 4-fold scores on the same folds (44.72%).
+**NEW GO-LIVE RULE: team A goes live only if BOTH hold: reserve charts z >= 0 AND Sets 1-24 z >= 0.**  Otherwise live stays.
+(The reserve runner's own line "GO LIVE" therefore means only that the reserve condition is met.)
+Runs by itself after the reserve test (tools/sup40_teamA_24fold_run.sh); result committed to holdout_sets/teamA_24fold_results.md.

@@ -35,3 +35,9 @@ If any further 4-piece overlap of a locked chart with Sets 1-29 or a training ch
 - The automatic leak check (tools/sup40_newcharts_final.py, step 1) replaces the hand list of amendment 2: any LEARN row with a 4-piece also in Sets 1-29 or a LOCKED chart is not trained on; any LOCKED row with a 4-piece also in Sets 1-29 is not scored.
 - The slow chart learner is NOT reported (its code needs the old caches); description only, so the decision does not change.
 - Everything runs by itself after the build (tools/sup40_newcharts_run.sh); the result is committed; nothing goes live without the user.
+
+## Amendment 5 (2026-12-02 14:05, before the locked charts are scored): FOLLOWER LOGIC test (user's idea)
+Rule in the docstring of tools/follower_test.py: after EP, rank numbers by how often they followed EP in the chart's past; top 1 / 4 / 10.
+Main: top 4 on the 10 LOCKED charts, PASS = z >= +2 v 4% AND above 4% on at least 6 of 10.  Report only: changes nothing on the page.
+Code check done on LEARN charts 1, 4, 5, 6 only (7,110 rounds): top 4 3.81% (z -0.81), FAIL - the locked charts were not looked at.
+Runs by itself after the main locked scoring (tools/follower_run.sh); result committed.

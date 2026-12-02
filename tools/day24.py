@@ -37,6 +37,8 @@ def sync(s, text):
     best = 0
     for k in range(min(len(new), len(old)), 0, -1):          # longest end of the saved chart = start of the paste
         if old[-k:] == new[:k]: best = k; break
+    if 0 < best < 3 and len(new) >= 3:
+        return f'set {s}: ⚠️ only {best} cell(s) match the saved end ({" ".join(old[-7:])}) - too weak to be sure; nothing added'
     add = new[best:]
     if best == 0:
         inside = any(old[i:i + len(new)] == new for i in range(len(old) - len(new) + 1))

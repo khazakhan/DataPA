@@ -28,3 +28,10 @@ Charts 21, 22, 23 arrived after the lot: LEARN only.  Chart 22 rows 1-58 = rows 
 ## Amendment 3 (2026-12-02, still before any scoring)
 Charts 29 and later are RESERVE: saved untouched, not built, not trained on, not scored in this test.  They can serve a later test after a leak check.
 If any further 4-piece overlap of a locked chart with Sets 1-29 or a training chart is found by the final check, the training side is dropped, or (Sets 1-29) the locked rows are not scored.
+
+## Amendment 4 (2026-12-02 12:50, before any scoring; to finish the same day)
+- The choice A or B is made with ONE fast model per fold (300 trees, lr 0.05, the live team's C settings), not the full team; the full 4-model team is then trained only for the chosen candidate.  Locked charts are not used for the choice.
+- Learn charts go to folds by their order (1st -> fold 0, 2nd -> fold 1 ...); every learn chart is scored by a model that did not see it.
+- The automatic leak check (tools/sup40_newcharts_final.py, step 1) replaces the hand list of amendment 2: any LEARN row with a 4-piece also in Sets 1-29 or a LOCKED chart is not trained on; any LOCKED row with a 4-piece also in Sets 1-29 is not scored.
+- The slow chart learner is NOT reported (its code needs the old caches); description only, so the decision does not change.
+- Everything runs by itself after the build (tools/sup40_newcharts_run.sh); the result is committed; nothing goes live without the user.

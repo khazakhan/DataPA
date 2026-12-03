@@ -16,7 +16,7 @@ if os.path.exists(CFG):
         if '=' in l and not l.strip().startswith('#'): k, v = l.split('=', 1); cfg[k.strip()] = v.strip()
 a = [x for x in sys.argv[1:] if x and not x.startswith('--')]; DRY = '--dry' in sys.argv; TEAM = 'A' if '--teamA' in sys.argv else ''
 day = a[0] if a else datetime.date.today().isoformat()
-T = json.load(open(f'day24/lists/{day}.json')); SETS = sorted(T); KEY = 'listA' if TEAM else 'list'
+T = json.load(open(f'day24/lists/{day}.json')); SETS = [k for k in sorted(T) if k.isdigit()]; KEY = 'listA' if TEAM else 'list'
 if TEAM and any(KEY not in T[s] for s in SETS): sys.exit('Team A lists missing - run: python3 tools/day24.py showA ' + day)
 p = n = 0; lines = []; rows = []
 for s in SETS:

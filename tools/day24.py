@@ -42,8 +42,8 @@ SITE_SETS = {'02': 'sridevi', '04': 'maharani', '05': 'time-bazar', '06': 'madhu
              # from sattamatka.email (user 2026-12-03); one old cell differs (week 4 back: ours 42, site 40), latest 23 identical
              '22': 'https://sattamatka.email/record/rajarani-night-jodi-chart'}
 # Names checked against the sites by numbers (2026-12-03): 19 sets match every result; 01 07 22 match 354-370 of the latest 400
-# (old copy typos); 03 matches the latest 73 only (older history differs) -> marked ⚠️
-NAMES = {'01': 'Raja Rani Morning', '02': 'Sridevi', '03': 'Star Morning ⚠️', '04': 'Maharani', '05': 'Time Bazar', '06': 'Madhur Day',
+# (old copy typos); 03 matched the latest 73 only. 2026-12-03 all 7 differing sets rebuilt from their sites: all 24 identical.
+NAMES = {'01': 'Raja Rani Morning', '02': 'Sridevi', '03': 'Star Morning', '04': 'Maharani', '05': 'Time Bazar', '06': 'Madhur Day',
          '07': 'Raja Rani Day', '08': 'Milan Day', '09': 'Rajdhani Day', '10': 'Star Day', '11': 'Supreme Day', '12': 'Kalyan',
          '13': 'Maharani Day', '14': 'Sridevi Night', '15': 'Madhur Night', '16': 'Star Night', '17': 'Supreme Night',
          '18': 'Night Time Bazar', '19': 'Milan Night', '20': 'Rajdhani Night', '21': 'Kalyan Night', '22': 'Raja Rani Night',
@@ -158,6 +158,10 @@ def score(day, txt):
         if r.get('result') is not None:
             if r['result'] != v: print(f'set {s}: already recorded {r["result"]} - {v} ignored (fix by hand if needed)')
             continue
+        have = results(s)
+        if len(have) > r['n_results']:                               # the chart already holds a result after the list's history
+            if v != '**' and have[r['n_results']] != v: print(f'set {s}: ⚠️ chart already has {have[r["n_results"]]} there, you sent {v} - not changed'); continue
+            r['result'] = have[r['n_results']] if v != '**' else v; continue
         r['result'] = v; append(s, [v])
     json.dump(L, open(f'{LI}/{day}.json', 'w'), indent=0)
     tally(); show(day)

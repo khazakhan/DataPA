@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 - new: section 5 (hourly + final email), section 9 (new laptop).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 - new: section 5 (hourly, final and warning emails), section 9 (new laptop).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -72,6 +72,8 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 - new
             ('(automatic, every 5 min)', 'FINAL EMAIL: the moment all 24 results of the day are in, one neat email - date in the title, '
                                        'colour-coded final results (live + Team A), extra charts and the NEXT day\'s new 40-number lists. Once a day. '
                                        'A game closed for the day (** on its site) counts as "no result".'),
+            ('(automatic, warning)', 'WARNING EMAIL "⚠️ DAY-24 CHECK NEEDED": if a site cannot be read or a set\'s results do not line up, '
+                                    'one short email names the set and the command to send its result yourself (once per problem).'),
             ('systemctl --user list-timers \'day24*\'', 'Shows when the next hourly check and the next 5-minute watch run.'),
             ('systemctl --user disable --now day24-watch.timer', 'STOP the 5-minute final-email watcher (enable --now to start it again).'),
             ('python3 tools/day24_final.py DAY [--dry]', 'Send (or preview) the final email of DAY by hand.'),

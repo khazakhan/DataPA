@@ -262,6 +262,9 @@ def cron():
             T = json.load(open(f'{LI}/{p}.json'))
             left = [s for s in SETS if T[s].get('result') is None]
             if left and now.hour >= 6: print(f'closing {p}: no result for sets {" ".join(left)}'); score(p, ' '.join(f'{s}=**' for s in left))
+            if now.hour >= 6 and not os.path.exists(f'{D}/mailed_final_{p}'):         # the finished day's table, once
+                r = subprocess.run([sys.executable, 'tools/day24_send.py', p, '--mail-only'], capture_output=True, text=True); print('final', p, r.stdout.strip())
+                if 'sent' in r.stdout: open(f'{D}/mailed_final_{p}', 'w').write(now.isoformat())
         if not os.path.exists(f'{LI}/{today}.json') and now.hour >= 6: print(f'making the lists for {today}'); make(today)
     day = today if os.path.exists(f'{LI}/{today}.json') else (days[-1] if days else None)
     if not day: return

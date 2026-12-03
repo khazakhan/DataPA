@@ -7,3 +7,4 @@ DP_before_*.py
 holdout_sets/guarantee_features.npz
 day24/cron.log
 day24/cron_last_mail.txt
+day24/mailed_final_*

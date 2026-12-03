@@ -6,7 +6,7 @@ Charts: day24/charts/setNN.txt (own copies, started from holdout_sets/setNN_live
   python3 tools/day24.py score DAY "01=23 02=45 ..." score that day's results v that day's lists, append them, update the
                                                       tracker (day24/tracker.md), then make the lists for the next day
 A set passes when its result is one of its 40 numbers.  Target: 18+ of 24 a day.  Chance with 40 numbers: 9.6 a day."""
-import sys, os, json, re, glob, shutil, subprocess, tempfile, datetime, collections
+import sys, os, json, re, glob, shutil, subprocess, tempfile, datetime, collections, contextlib, io
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, 'tools')
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -65,14 +65,18 @@ def site_update(day):
     for s, slug in SITE_SETS.items():
         r = T[s]
         if r.get('result') is not None: continue
-        try: site = [v for row in site_rows(slug) for v in row if re.fullmatch(r'\d\d', v)]
+        try: cells = [v for row in site_rows(slug) for v in row]
         except Exception as e: print(f'set {s} ({slug}): site not read - {e}'); continue
+        pos = [i for i, v in enumerate(cells) if re.fullmatch(r'\d\d', v)]; site = [cells[i] for i in pos]
         mine = results(s)[:r['n_results']]
         key = mine[-12:]; at = [i + 12 for i in range(len(site) - 11) if site[i:i + 12] == key]   # where our latest 12 sit on the site
         if len(at) != 1:
             print(f'set {s}: ⚠️ our latest results found {len(at)} times on the site - not taken (last saved {" ".join(mine[-5:])})'); continue
-        if at[0] >= len(site): continue                                       # no new result on the site yet
-        got[s] = site[at[0]]
+        c = pos[at[0] - 1] + 1                                                # the site cell right after our latest result
+        if c >= len(cells): continue                                          # nothing new on the site yet
+        nxt = cells[c]
+        if nxt == '**' and not any(re.fullmatch(r'\d\d', v) for v in cells[c + 1:]): continue   # trailing ** = maybe still pending
+        got[s] = nxt                                                          # a result, or ** = closed that day
     return got
 def fetch_extra(x):
     """Download the site's jodi chart for extra chart x and save it as day24/extra/<x>.txt (site = record)."""
@@ -258,6 +262,17 @@ def final_mail(day):
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     r = subprocess.run([sys.executable, 'tools/day24_final.py', day], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
     if 'sent' in r.stdout: open(flag, 'w').write(datetime.datetime.now().isoformat())
+def watch():
+    """Every 5 minutes (timer): only while the newest day is not complete - read the sites; the moment all 24 are in, send the final email."""
+    days = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/20??-??-??.json'))
+    for day in days[-2:]:
+        T = json.load(open(f'{LI}/{day}.json'))
+        if os.path.exists(f'{D}/mailed_final_{day}'): continue
+        if any(T[s].get('result') is None for s in SETS):
+            with contextlib.redirect_stdout(io.StringIO()): score(day, 'site')
+            T = json.load(open(f'{LI}/{day}.json'))
+        if all(T[s].get('result') is not None for s in SETS):
+            print(f'{datetime.datetime.now():%H:%M} {day} complete - final email'); final_mail(day)
 def cron():
     """Hourly (crontab): read the sites, close yesterday at a new day, make today's lists, email the table if anything changed."""
     import hashlib, contextlib, io
@@ -289,6 +304,7 @@ if __name__ == '__main__':
     elif a[0] == 'add': append(f'{int(a[1]):02d}', a[2:]); print(f'set {int(a[1]):02d}: now ends', ' '.join(results(f"{int(a[1]):02d}")[-5:]))
     elif a[0] == 'sync': print(sync(f'{int(a[1]):02d}', ' '.join(a[2:])))
     elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
+    elif a[0] == 'watch': watch()
     elif a[0] == 'cron': print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M}'); cron()
     elif a[0] == 'tally': tally(); print(open(f'{D}/tracker.md').read())
     elif a[0] == 'site': score(a[1] if len(a) > 1 else today, 'site')

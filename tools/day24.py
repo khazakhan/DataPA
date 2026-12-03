@@ -23,7 +23,25 @@ def topA(raw, pool, o, c, rate, n=40):
     return [int(v) for v in np.argsort(-p, kind='stable')[:n]]
 D = 'day24'; CH = f'{D}/charts'; LI = f'{D}/lists'; os.makedirs(CH, exist_ok=True); os.makedirs(LI, exist_ok=True)
 SETS = [f'{k:02d}' for k in range(1, 25)]
+# EXTRA charts (user 2026-12-03): Team A is their main list; the site's jodi chart is the record, read each time
+EXTRA = {'X1': ('Mahadevi Night', 'mahadevi-night'), 'X2': ('Super King Night', 'super-king-night'), 'X3': ('Super King', 'super-king'),
+         'X4': ('Milan Bazar Morning', 'milan-bazar-morning'), 'X5': ('Meena Bazar', 'meena-bazar'), 'X6': ('Milan Bazar Day', 'milan-bazar-day'),
+         'X7': ('Gama Morning', 'gama-morning')}
+SITE = 'https://dpbossss.com/jodi-chart-record/{}.php'; XD = f'{D}/extra'; os.makedirs(XD, exist_ok=True)
+def fetch_extra(x):
+    """Download the site's jodi chart for extra chart x and save it as day24/extra/<x>.txt (site = record)."""
+    import urllib.request, html as H
+    req = urllib.request.Request(SITE.format(EXTRA[x][1]), headers={'User-Agent': 'Mozilla/5.0'})
+    t = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore')
+    t = re.sub(r'<script.*?</script>|<style.*?</style>', '', t, flags=re.S | re.I); R = []
+    for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', t, flags=re.S | re.I):
+        c = [H.unescape(re.sub(r'<[^>]+>', '', v)).strip() for v in re.findall(r'<td[^>]*>(.*?)</td>', tr, flags=re.S | re.I)]
+        c = [v if re.fullmatch(r'\d\d', v) else '**' for v in c if re.fullmatch(r'\d\d|\*\*|\d\*|\*\d', v)]
+        if c: R.append(c)
+    if sum(len(r) for r in R) < 300: raise RuntimeError(f'{EXTRA[x][0]}: site page did not look like a chart')
+    open(f'{XD}/{x}.txt', 'w').write('\n'.join('    '.join(r) for r in R) + '\n')
 def chart(s):
+    if s in EXTRA: return f'{XD}/{s}.txt'
     f = f'{CH}/set{s}.txt'
     if not os.path.exists(f):
         src = f'holdout_sets/set{s}_live.txt' if os.path.exists(f'holdout_sets/set{s}_live.txt') else f'holdout_sets/set{s}.txt'
@@ -76,6 +94,7 @@ def make(day):
     with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, SETS))
     out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0], 'listA': L[s][1]} for s in SETS}
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
+    make_extra(day)
     subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
     print(f'## SUPREME-40 lists for day {day} (next result of each set)\n\n| Set | after | 40 numbers (ascending) |\n|---|---|---|')
     for s in SETS: print(f"| {s} | {out[s]['after']} | {' '.join(f'{v:02d}' for v in sorted(out[s]['list']))} |")
@@ -103,6 +122,40 @@ def score(day, txt):
     if all(L[s].get('result') is not None for s in SETS):
         nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
         if not os.path.exists(f'{LI}/{nxt}.json'): print(f'\nAll 24 in - making the lists for {nxt} ...\n'); make(nxt)
+def make_extra(day):
+    T = json.load(open(f'{LI}/{day}.json')); X = T.get('extras', {})
+    todo = []
+    for x in EXTRA:
+        try: fetch_extra(x); todo.append(x)
+        except Exception as e: print(f'extra {x} {EXTRA[x][0]}: could not read the site - {e}')
+    with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, todo))
+    for x in todo: X[x] = {'name': EXTRA[x][0], 'after': results(x)[-1], 'n_results': len(results(x)), 'listA': L[x][1], 'list': L[x][0]}
+    T['extras'] = X; json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0)
+def score_extra(day):
+    """The site is the record: the extra chart's result for DAY = the first result after the ones its list was made from."""
+    T = json.load(open(f'{LI}/{day}.json')); X = T.get('extras', {}); changed = False
+    for x, r in X.items():
+        if r.get('result') is not None: continue
+        try: fetch_extra(x)
+        except Exception as e: print(f'extra {x}: site not read - {e}'); continue
+        res = results(x)
+        if len(res) > r['n_results']: r['result'] = res[r['n_results']]; changed = True
+    if changed: T['extras'] = X; json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0)
+    return X
+def show_extra(day):
+    X = score_extra(day)
+    if not X: return
+    print(f"\n## Extra charts (Team A main list; from dpbossss.com)\n\n| Chart | After | Result | Team A 40 numbers (ascending) | live |\n|---|---|---|---|---|")
+    p = n = pl = 0
+    for x in EXTRA:
+        if x not in X: continue
+        r = X[x]; res = r.get('result')
+        if res is None: st = 'waiting'; lv = ''
+        else:
+            v = int(res); hit = v in r['listA']; p += hit; n += 1; pl += v in r['list']
+            st = f"**{v:02d}** ✅ rank {r['listA'].index(v) + 1}" if hit else f"**{v:02d}** ❌"; lv = '✅' if v in r['list'] else '❌'
+        print(f"| {r['name']} | {r['after']} | {st} | {' '.join(f'{v:02d}' for v in sorted(r['listA']))} | {lv} |")
+    print(f"\n**Extra charts, Team A: {p} of {n} passed** (live would have had {pl})")
 def addA(day):
     global rows
     T = json.load(open(f'{LI}/{day}.json')); cut = {}
@@ -146,6 +199,7 @@ def show(day, team=''):
             st = f"**{int(res):02d}** ✅ rank {r['list'].index(int(res)) + 1}" if hit else f"**{int(res):02d}** ❌"
         print(f"| {s} | {r['after']} | {st} | {' '.join(f'{v:02d}' for v in sorted(r['list']))} |")
     print(f"\n**{'TEAM A p' if team == 'A' else 'P'}asses today: {p} of {n} scored** (target 18+ of 24; chance with 40 numbers about 9.6)")
+    if team != 'A': show_extra(day)
 def status():
     have = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/*.json'))
     print(f'lists made for: {", ".join(have) or "none"}\n\n| Set | results | last 3 |\n|---|---|---|')
@@ -157,6 +211,7 @@ if __name__ == '__main__':
     elif a[0] == 'sync': print(sync(f'{int(a[1]):02d}', ' '.join(a[2:])))
     elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
     elif a[0] == 'tally': tally(); print(open(f'{D}/tracker.md').read())
+    elif a[0] == 'extra': make_extra(a[1] if len(a) > 1 else today); show_extra(a[1] if len(a) > 1 else today)
     elif a[0] == 'showA': show(a[1] if len(a) > 1 else today, 'A')
     elif a[0] == 'make': make(a[1] if len(a) > 1 else today)
     elif a[0] == 'score':

@@ -28,10 +28,21 @@ for s in SETS:
     nums = ' '.join(f'{x:02d}' for x in sorted(L))
     lines.append(f'Set {s} | after {r["after"]} | {st}\n{nums}')
     rows.append(f'<tr><td>{s}</td><td>{r["after"]}</td><td><b>{st}</b></td><td style="font-family:monospace">{nums}</td></tr>')
+X = {} if TEAM else T.get('extras', {})
+xl, xr, xp, xn = [], [], 0, 0
+for x in sorted(X):
+    r = X[x]; res = r.get('result'); L = r['listA']
+    if res is None: st = 'waiting'
+    else:
+        v = int(res); hit = v in L; xp += hit; xn += 1; st = f'{v:02d} PASS (rank {L.index(v) + 1})' if hit else f'{v:02d} miss'
+    nums = ' '.join(f'{v:02d}' for v in sorted(L))
+    xl.append(f'{r["name"]} | after {r["after"]} | {st}\n{nums}')
+    xr.append(f'<tr><td>{r["name"]}</td><td>{r["after"]}</td><td><b>{st}</b></td><td style="font-family:monospace">{nums}</td></tr>')
 head = f"DAY-24 {day}{' TEAM A' if TEAM else ''}: passes {p} of {n} scored (target 18+ of 24)"
-text = head + '\n\n' + '\n\n'.join(lines)
+text = head + '\n\n' + '\n\n'.join(lines) + (f'\n\nEXTRA CHARTS (Team A): {xp} of {xn} passed\n\n' + '\n\n'.join(xl) if xl else '')
 html = (f'<h3>{head}</h3><table border="1" cellpadding="4" style="border-collapse:collapse">'
-        '<tr><th>Set</th><th>After</th><th>Result</th><th>40 numbers (ascending)</th></tr>' + ''.join(rows) + '</table>')
+        '<tr><th>Set</th><th>After</th><th>Result</th><th>40 numbers (ascending)</th></tr>' + ''.join(rows) + '</table>'
+        + (f'<h3>Extra charts (Team A): {xp} of {xn} passed</h3><table border="1" cellpadding="4" style="border-collapse:collapse"><tr><th>Chart</th><th>After</th><th>Result</th><th>Team A 40 numbers</th></tr>' + ''.join(xr) + '</table>' if xr else ''))
 def mail():
     need = [k for k in ('MAIL_TO', 'MAIL_USER', 'MAIL_APP_PASSWORD') if not cfg.get(k)]
     if need: return f'email: not sent - fill {", ".join(need)} in {CFG}'

@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 17:15 - new: section 5, hourly email + final email.', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 - new: section 5 (hourly + final email), section 9 (new laptop).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -91,6 +91,13 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 17:15
                                                        'the laptop to sleep safely (work pauses, nothing lost).'),
             ('bash ~/.cache/datascinceanal/home.sh', 'After opening it again: puts the sleep blocks back for tests still running, shows status.'),
             ('git pull', 'Before using the commands locally, if work was done in another session.')], W),
+     Spacer(1, 8), Paragraph('9. New laptop (if this one fails)', H2),
+     table([('git clone https://github.com/khazakhan/DataPA.git DataScinceAnal', 'Get the whole project (code, models, 24 charts, lists, results).'),
+            ('cd DataScinceAnal && bash setup/day24_setup.sh', 'One command: installs the Python packages (scikit-learn 1.7.2 for the saved models), '
+                                                              'creates the private settings file, installs + starts the hourly and 5-minute timers, '
+                                                              'and optionally the claude "continue" shortcut.'),
+            ('nano ~/.config/day24/send.env', 'Fill in WhatsApp number, email, Gmail app password (a NEW app password for the new laptop).'),
+            ('bash day24.sh send', 'Test: the table should arrive by email.')], W),
      Spacer(1, 8), Paragraph('8. What the numbers mean', H2),
      Paragraph('A set PASSES when its result is one of its 40 numbers. Target: 18+ of 24 a day. With 40 numbers chance alone gives about '
                '9.6 a day; SUPREME-40 averaged about 10.7 in fair tests (Sets 1-24, hide-and-test). Team A is shown side by side; live '

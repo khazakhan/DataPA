@@ -38,7 +38,9 @@ SITE_SETS = {'02': 'sridevi', '04': 'maharani', '05': 'time-bazar', '06': 'madhu
              '17': 'https://sattamatkajodi.com/supreme-night-chart.php',
              # from madhurresult.live panel charts (result = the middle cell; user 2026-12-03)
              '07': 'https://madhurresult.live/panna/raja-rani-day-chart-record.php', '10': 'https://madhurresult.live/panna/star-day-chart-record.php',
-             '16': 'https://madhurresult.live/panna/star-night-chart-record.php'}
+             '16': 'https://madhurresult.live/panna/star-night-chart-record.php',
+             # from sattamatka.email (user 2026-12-03); one old cell differs (week 4 back: ours 42, site 40), latest 23 identical
+             '22': 'https://sattamatka.email/record/rajarani-night-jodi-chart'}
 def site_rows(slug):
     import urllib.request, html as H
     req = urllib.request.Request(slug if slug.startswith('http') else SITE.format(slug), headers={'User-Agent': 'Mozilla/5.0'})

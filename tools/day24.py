@@ -57,7 +57,9 @@ def site_rows(slug):
             time.sleep(1.0)                                         # be gentle with the sites
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36',
                                                        'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9'})
-            t = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore'); break
+            resp = urllib.request.urlopen(req, timeout=60)
+            if resp.geturl().rstrip('/') != url.rstrip('/'): raise RuntimeError(f'site sent a different page ({resp.geturl()})')   # redirect = blocked/moved
+            t = resp.read().decode('utf-8', 'ignore'); break
         except Exception:
             if attempt: raise
             time.sleep(20)

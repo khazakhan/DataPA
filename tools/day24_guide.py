@@ -45,8 +45,10 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 - new
             ('sattamatka.email', '22 Raja Rani Night'),
             ('Safety', 'A site result is taken only where our latest 12 results are found exactly once on the page. Otherwise nothing is '
                        'added. A result already in the chart is never added twice.'),
-            ('Backups', 'If a site refuses, redirects or serves a different chart, the page is re-read up to 3 times, then a BACKUP site is '
-                        'tried (14 sets have one: 02 04 05 06 08 09 11 12 14 15 19 20 21 23). Sets 13, 18, 24 have no backup: if their '
+            ('Gentle reading', 'A game is read only after its close time, at most once every 15 minutes while its result is waiting; the 7 '
+                               'extra charts at most every 30 minutes (hourly run only). Very few requests per site.'),
+            ('Backups', 'For 14 sets the BACKUP site is read first, the main site only if it fails (02 04 05 06 08 09 11 12 14 15 19 20 21 23); '
+                        'a page that serves a different chart is re-read before giving up. Sets 13, 18, 24 have no backup: if their '
                         'site keeps failing you get one warning email - send that result with: bash day24.sh score DAY "set 18: RR".')], W),
      Spacer(1, 8), Paragraph('3. Extra charts (Team A main list; not part of the university 24)', H2),
      Paragraph('Mahadevi Night, Super King Night, Super King, Milan Bazar Morning, Meena Bazar, Milan Bazar Day, Gama Morning - read '

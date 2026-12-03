@@ -262,7 +262,10 @@ def final_mail(day):
     nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     r = subprocess.run([sys.executable, 'tools/day24_final.py', day], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
-    if 'sent' in r.stdout: open(flag, 'w').write(datetime.datetime.now().isoformat())
+    if 'sent' in r.stdout:
+        open(flag, 'w').write(datetime.datetime.now().isoformat())
+        r2 = subprocess.run([sys.executable, 'tools/day24_entry.py', day, '--results'], capture_output=True, text=True)   # filled RESULT SHEET
+        print(r2.stdout.strip(), r2.stderr.strip()[-300:])
 def alert(lines, day):
     """Email a short warning once per distinct problem (site not read, results not lining up, a differing result)."""
     import hashlib, smtplib

@@ -73,8 +73,12 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 - new
                                        'colour-coded final results (live + Team A), extra charts and the NEXT day\'s new 40-number lists. Once a day. '
                                        'A game closed for the day (** on its site) counts as "no result".'),
             ('(automatic, 06:05 every morning)', 'ENTRY SHEET email "DAY-24 ENTRY SHEET – <date>": the 24 games in the MS app order, each with its '
-                                                'close time and 40 numbers on one line, plus a one-page printable PDF - ready to forward or print. Once a day.'),
-            ('python3 tools/day24_entry.py DAY [--dry]', 'Send (or preview) the entry sheet of DAY by hand.'),
+                                                'close time and 40 numbers on one line, an explanation box (what it is, JODI rule, PASS/MISS, chance, '
+                                                'time the numbers were fixed + fingerprint) and empty Result JODI / PASS-MISS columns; one-page PDF '
+                                                'attached - ready to forward to the university. Once a day.'),
+            ('(automatic, night, after the final email)', 'RESULT SHEET email "DAY-24 RESULT SHEET – <date>: N of 24 passed": the same sheet filled in - '
+                                                         'each result, PASS (green) / MISS (red), the result highlighted inside its 40 numbers, TOTAL.'),
+            ('python3 tools/day24_entry.py DAY [--results] [--dry]', 'Send (or preview) the entry sheet of DAY by hand; --results = the filled result sheet.'),
             ('(automatic, warning)', 'WARNING EMAIL "⚠️ DAY-24 CHECK NEEDED": if a site cannot be read or a set\'s results do not line up, '
                                     'one short email names the set and the command to send its result yourself (once per problem).'),
             ('systemctl --user list-timers \'day24*\'', 'Shows when the next hourly check and the next 5-minute watch run.'),

@@ -1,0 +1,146 @@
+[
+ {
+  "set": "01",
+  "app_name": "Raja-Rani Morning",
+  "open": "09:40 AM",
+  "close": "10:40 AM"
+ },
+ {
+  "set": "02",
+  "app_name": "Sridevi",
+  "open": "11:25 AM",
+  "close": "12:25 PM"
+ },
+ {
+  "set": "03",
+  "app_name": "Star Morning",
+  "open": "11:35 AM",
+  "close": "12:35 PM"
+ },
+ {
+  "set": "04",
+  "app_name": "Maharani",
+  "open": "12:10 PM",
+  "close": "02:10 PM"
+ },
+ {
+  "set": "05",
+  "app_name": "Time Bazaar",
+  "open": "",
+  "close": ""
+ },
+ {
+  "set": "06",
+  "app_name": "Madhur",
+  "open": "01:20 PM",
+  "close": "02:20 PM"
+ },
+ {
+  "set": "07",
+  "app_name": "Raja-Rani Day",
+  "open": "01:30 PM",
+  "close": "02:30 PM"
+ },
+ {
+  "set": "09",
+  "app_name": "Rajdhani Day",
+  "open": "02:50 PM",
+  "close": "04:50 PM"
+ },
+ {
+  "set": "08",
+  "app_name": "Milan Day",
+  "open": "02:55 PM",
+  "close": "04:55 PM"
+ },
+ {
+  "set": "10",
+  "app_name": "Star Day",
+  "open": "02:55 PM",
+  "close": "03:55 PM"
+ },
+ {
+  "set": "11",
+  "app_name": "SUPREME day",
+  "open": "03:25 PM",
+  "close": "05:25 PM"
+ },
+ {
+  "set": "12",
+  "app_name": "Kalyan",
+  "open": "03:30 PM",
+  "close": "05:30 PM"
+ },
+ {
+  "set": "13",
+  "app_name": "Maharani day",
+  "open": "05:10 PM",
+  "close": "07:10 PM"
+ },
+ {
+  "set": "14",
+  "app_name": "Sridevi Night",
+  "open": "",
+  "close": ""
+ },
+ {
+  "set": "16",
+  "app_name": "Star Night",
+  "open": "08:20 PM",
+  "close": "09:20 PM"
+ },
+ {
+  "set": "15",
+  "app_name": "Madhur Night",
+  "open": "08:20 PM",
+  "close": "10:20 PM"
+ },
+ {
+  "set": "18",
+  "app_name": "Night Time Bazaar",
+  "open": "08:30 PM",
+  "close": "10:30 PM"
+ },
+ {
+  "set": "17",
+  "app_name": "SUPREME NIGHT",
+  "open": "08:30 PM",
+  "close": "10:30 PM"
+ },
+ {
+  "set": "19",
+  "app_name": "Milan Night",
+  "open": "08:50 PM",
+  "close": "10:50 PM"
+ },
+ {
+  "set": "20",
+  "app_name": "Rajdhani Night",
+  "open": "09:25 PM",
+  "close": "11:25 PM"
+ },
+ {
+  "set": "21",
+  "app_name": "Kalyan Night",
+  "open": "09:25 PM",
+  "close": "11:25 PM"
+ },
+ {
+  "set": "22",
+  "app_name": "Raja-Rani Night",
+  "open": "09:30 PM",
+  "close": "10:30 PM"
+ },
+ {
+  "set": "23",
+  "app_name": "Main Bazar",
+  "open": "09:45 PM",
+  "close": "11:55 PM"
+ },
+ {
+  "set": "24",
+  "app_name": "Maharani Night",
+  "open": "10:10 PM",
+  "close": "11:59 PM"
+ }
+]

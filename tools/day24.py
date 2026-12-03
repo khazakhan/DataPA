@@ -311,6 +311,9 @@ def cron():
         if not os.path.exists(f'{LI}/{today}.json') and now.hour >= 6: print(f'making the lists for {today}'); make(today)
     day = today if os.path.exists(f'{LI}/{today}.json') else (days[-1] if days else None)
     if not day: return
+    if day == today and now.hour >= 6 and not os.path.exists(f'{D}/mailed_entry_{today}'):   # morning entry sheet, once a day
+        r = subprocess.run([sys.executable, 'tools/day24_entry.py', today], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
+        if 'sent' in r.stdout: open(f'{D}/mailed_entry_{today}', 'w').write(now.isoformat())
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf): score(day, 'site')
     print(buf.getvalue()); alert(problems(buf.getvalue()), day)

@@ -3,4 +3,4 @@
 | Day | live passes | Team A passes | of sets scored | live passing sets |
 |---|---|---|---|---|
 | check (latest pasted result of each set: 2 Dec for Sets 02-24, 3 Dec for Set 01) | **16** | - | 24 | 03 04 06 08 09 10 12 14 15 16 17 18 19 20 22 23 |
-| 2026-12-03 | **5** | 5 | 10 | 02 04 05 07 08 |
+| 2026-12-03 | **6** | 7 | 15 | 02 04 05 07 08 12 |

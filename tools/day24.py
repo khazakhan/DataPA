@@ -48,6 +48,14 @@ NAMES = {'01': 'Raja Rani Morning', '02': 'Sridevi', '03': 'Star Morning', '04':
          '13': 'Maharani Day', '14': 'Sridevi Night', '15': 'Madhur Night', '16': 'Star Night', '17': 'Supreme Night',
          '18': 'Night Time Bazar', '19': 'Milan Night', '20': 'Rajdhani Night', '21': 'Kalyan Night', '22': 'Raja Rani Night',
          '23': 'Main Bazar', '24': 'Maharani Night'}
+# BACKUP pages (2026-12-03, latest results checked identical): tried when the main site refuses / sends a wrong page / does not line up
+BACKUP = {'02': 'https://sattamatkajodi.com/record/sridevi-satta-jodi-chart.php', '04': 'https://madhurresult.live/panna/maharani-chart-record.php',
+          '05': 'https://sattamatkajodi.com/record/time-bazar-chart.php', '06': 'https://sattamatkajodi.com/madhur-day-chart.php',
+          '08': 'https://sattamatkajodi.com/record/milan-day-chart.php', '09': 'https://sattamatkajodi.com/record/rajdhani-day-chart.php',
+          '11': 'https://sattamatkajodi.com/supreme-day-chart.php', '12': 'https://sattamatkajodi.com/record/kalyan-chart.php',
+          '14': 'https://sattamatkajodi.com/record/sridevi-night-chart.php', '15': 'https://sattamatkajodi.com/madhur-night-chart.php',
+          '19': 'https://sattamatkajodi.com/record/milan-night-chart.php', '20': 'https://sattamatkajodi.com/record/rajdhani-night-chart.php',
+          '21': 'https://sattamatkajodi.com/record/kalyan-night-chart.php', '23': 'https://sattamatkajodi.com/main-bazar-chart.php'}
 def site_rows(slug):
     import urllib.request, html as H
     import time
@@ -82,17 +90,20 @@ def site_update(day):
         r = T[s]
         if r.get('result') is not None: continue
         if s in closes and datetime.datetime.now() < closes[s]: continue        # its game has not closed yet today
-        try: cells = [v for row in site_rows(slug) for v in row]
-        except Exception as e: print(f'set {s} ({slug}): site not read - {e}'); continue
-        pos = [i for i, v in enumerate(cells) if re.fullmatch(r'\d\d', v)]; site = [cells[i] for i in pos]
-        mine = results(s)[:r['n_results']]
-        key = mine[-12:]; at = [i + 12 for i in range(len(site) - 11) if site[i:i + 12] == key]   # where our latest 12 sit on the site
-        if len(at) != 1:
-            print(f'set {s}: ⚠️ our latest results found {len(at)} times on the site - not taken (last saved {" ".join(mine[-5:])})'); continue
-        c = pos[at[0] - 1] + 1                                                # the site cell right after our latest result
-        if c >= len(cells): continue                                          # nothing new on the site yet
-        nxt = cells[c]
-        if nxt == '**' and not any(re.fullmatch(r'\d\d', v) for v in cells[c + 1:]): continue   # trailing ** = maybe still pending
+        mine = results(s)[:r['n_results']]; key = mine[-12:]; why = []; nxt = None
+        for src in [slug] * 3 + ([BACKUP[s]] * 2 if s in BACKUP else []):     # a site sometimes serves another chart: re-read before giving up
+            try: cells = [v for row in site_rows(src) for v in row]
+            except Exception as e: why.append(f'{src.split("/")[-1]}: {e}'); continue
+            pos = [i for i, v in enumerate(cells) if re.fullmatch(r'\d\d', v)]; site = [cells[i] for i in pos]
+            at = [i + 12 for i in range(len(site) - 11) if site[i:i + 12] == key]   # where our latest 12 sit on this page
+            if len(at) != 1: why.append(f'{src.split("/")[-1]}: latest results found {len(at)} times'); continue
+            c = pos[at[0] - 1] + 1; why = []; nxt = ''                              # this page lines up (one good read is enough)
+            if c >= len(cells): break                                               # nothing new yet
+            v = cells[c]
+            if v == '**' and not any(re.fullmatch(r'\d\d', x) for x in cells[c + 1:]): break   # trailing ** = maybe pending
+            nxt = v; break
+        if why: print(f'set {s}: ⚠️ site not read / not lined up - not taken ({"; ".join(why)})'); continue
+        if not nxt: continue
         got[s] = nxt                                                          # a result, or ** = closed that day
     return got
 def fetch_extra(x):

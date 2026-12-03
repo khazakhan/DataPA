@@ -72,6 +72,9 @@ def score(day, txt):
     L = json.load(open(f'{LI}/{day}.json')); got = dict(re.findall(r'(\d{1,2})\s*=\s*(\d{1,2}|\*\*)', txt)); got = {f'{int(k):02d}': v for k, v in got.items()}
     rowsout, p = [], 0
     for s in SETS:
+        if s not in got and L[s].get('known'):                      # result already in the chart (set ahead by a day)
+            v = int(L[s]['result']); lst = L[s]['list']; hit = v in lst; p += hit
+            rowsout.append((s, f'{v:02d}', (f'PASS (rank {lst.index(v) + 1})' if hit else 'miss') + ' (already in)')); continue
         if s not in got: rowsout.append((s, '-', 'no result')); continue
         v = got[s]
         if v == '**': rowsout.append((s, '**', 'no result (blank)')); append(s, ['**']); continue

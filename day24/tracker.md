@@ -2,4 +2,4 @@
 
 | Day | passes | of sets scored | passing sets |
 |---|---|---|---|
-| 2026-12-03 (latest pasted result of each set, list made before it) | **16** | 24 | 03 04 06 08 09 10 12 14 15 16 17 18 19 20 22 23 |
+| check (latest pasted result of each set: 2 Dec for Sets 02-24, 3 Dec for Set 01) | **16** | 24 | 03 04 06 08 09 10 12 14 15 16 17 18 19 20 22 23 |

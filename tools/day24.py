@@ -41,6 +41,13 @@ SITE_SETS = {'02': 'sridevi', '04': 'maharani', '05': 'time-bazar', '06': 'madhu
              '16': 'https://madhurresult.live/panna/star-night-chart-record.php',
              # from sattamatka.email (user 2026-12-03); one old cell differs (week 4 back: ours 42, site 40), latest 23 identical
              '22': 'https://sattamatka.email/record/rajarani-night-jodi-chart'}
+# Names checked against the sites by numbers (2026-12-03): 19 sets match every result; 01 07 22 match 354-370 of the latest 400
+# (old copy typos); 03 matches the latest 73 only (older history differs) -> marked ⚠️
+NAMES = {'01': 'Raja Rani Morning', '02': 'Sridevi', '03': 'Star Morning ⚠️', '04': 'Maharani', '05': 'Time Bazar', '06': 'Madhur Day',
+         '07': 'Raja Rani Day', '08': 'Milan Day', '09': 'Rajdhani Day', '10': 'Star Day', '11': 'Supreme Day', '12': 'Kalyan',
+         '13': 'Maharani Day', '14': 'Sridevi Night', '15': 'Madhur Night', '16': 'Star Night', '17': 'Supreme Night',
+         '18': 'Night Time Bazar', '19': 'Milan Night', '20': 'Rajdhani Night', '21': 'Kalyan Night', '22': 'Raja Rani Night',
+         '23': 'Main Bazar', '24': 'Maharani Night'}
 def site_rows(slug):
     import urllib.request, html as H
     req = urllib.request.Request(slug if slug.startswith('http') else SITE.format(slug), headers={'User-Agent': 'Mozilla/5.0'})
@@ -223,7 +230,7 @@ def tally():
 def show(day, team=''):
     T = json.load(open(f'{LI}/{day}.json')); key = 'listA' if team == 'A' else 'list'
     if team == 'A' and any(key not in T[s] for s in SETS): addA(day); T = json.load(open(f'{LI}/{day}.json'))
-    print(f"## Day {day}: {'TEAM A' if team == 'A' else 'SUPREME-40'} lists (40 numbers) and results\n\n| Set | After | Today's result | 40 numbers (ascending) |\n|---|---|---|---|")
+    print(f"## Day {day}: {'TEAM A' if team == 'A' else 'SUPREME-40'} lists (40 numbers) and results\n\n| Set | Name | After | Today's result | 40 numbers (ascending) |\n|---|---|---|---|---|")
     p = n = 0
     for s in SETS:
         r = T[s]; res = r.get('result'); r = dict(r, list=r[key])
@@ -232,7 +239,7 @@ def show(day, team=''):
         else:
             hit = int(res) in r['list']; p += hit; n += 1
             st = f"**{int(res):02d}** ✅ rank {r['list'].index(int(res)) + 1}" if hit else f"**{int(res):02d}** ❌"
-        print(f"| {s} | {r['after']} | {st} | {' '.join(f'{v:02d}' for v in sorted(r['list']))} |")
+        print(f"| {s} | {NAMES.get(s, '')} | {r['after']} | {st} | {' '.join(f'{v:02d}' for v in sorted(r['list']))} |")
     print(f"\n**{'TEAM A p' if team == 'A' else 'P'}asses today: {p} of {n} scored** (target 18+ of 24; chance with 40 numbers about 9.6)")
     if team != 'A': show_extra(day)
 def status():

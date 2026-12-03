@@ -70,6 +70,12 @@ def make(day):
     for s in SETS: print(f"| {s} | {out[s]['after']} | {' '.join(f'{v:02d}' for v in sorted(out[s]['list']))} |")
 def score(day, txt):
     L = json.load(open(f'{LI}/{day}.json')); got = dict(re.findall(r'(\d{1,2})\s*=\s*(\d{1,2}|\*\*)', txt)); got = {f'{int(k):02d}': v for k, v in got.items()}
+    if not got:                                                   # 24 results in sequence, Set 01 first
+        seq = re.findall(r'\d{1,2}|\*\*', txt)
+        if len(seq) != 24: sys.exit(f'need 24 results in order (Set 01 ... Set 24), got {len(seq)}')
+        got = {s: v for s, v in zip(SETS, seq)}
+    for s in list(got):                                           # a set already a day ahead: same result -> already in
+        if L[s].get('known') and got[s] != '**' and int(got[s]) == int(L[s]['result']): del got[s]
     rowsout, p = [], 0
     for s in SETS:
         if s not in got and L[s].get('known'):                      # result already in the chart (set ahead by a day)
@@ -80,6 +86,9 @@ def score(day, txt):
         if v == '**': rowsout.append((s, '**', 'no result (blank)')); append(s, ['**']); continue
         v = int(v); lst = L[s]['list']; hit = v in lst; p += hit
         rowsout.append((s, f'{v:02d}', f'PASS (rank {lst.index(v) + 1})' if hit else 'miss')); append(s, [v])
+    for r in rowsout:
+        if r[1] != '-': L[r[0]]['result'] = r[1]
+    json.dump(L, open(f'{LI}/{day}.json', 'w'), indent=0)
     n = sum(1 for r in rowsout if r[2].startswith(('PASS', 'miss')))
     hdr = not os.path.exists(f'{D}/tracker.md')
     with open(f'{D}/tracker.md', 'a') as fh:
@@ -88,6 +97,19 @@ def score(day, txt):
     print(f'## Day {day}: **{p} of {n}** sets passed (target 18+ of 24; chance with 40 numbers about 9.6)\n\n| Set | result | SUPREME-40 |\n|---|---|---|')
     for r in rowsout: print(f'| {r[0]} | {r[1]} | {r[2]} |')
     print('\n' + open(f'{D}/tracker.md').read())
+def show(day):
+    T = json.load(open(f'{LI}/{day}.json'))
+    print(f"## Day {day}: SUPREME-40 lists (40 numbers) and results\n\n| Set | After | Today's result | 40 numbers (ascending) |\n|---|---|---|---|")
+    p = n = 0
+    for s in SETS:
+        r = T[s]; res = r.get('result')
+        if res is None: st = 'waiting'
+        elif res == '**': st = 'no result'
+        else:
+            hit = int(res) in r['list']; p += hit; n += 1
+            st = f"**{int(res):02d}** ✅ rank {r['list'].index(int(res)) + 1}" if hit else f"**{int(res):02d}** ❌"
+        print(f"| {s} | {r['after']} | {st} | {' '.join(f'{v:02d}' for v in sorted(r['list']))} |")
+    print(f"\n**Passes today: {p} of {n} scored** (target 18+ of 24; chance with 40 numbers about 9.6)")
 def status():
     have = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/*.json'))
     print(f'lists made for: {", ".join(have) or "none"}\n\n| Set | results | last 3 |\n|---|---|---|')
@@ -97,6 +119,7 @@ if __name__ == '__main__':
     if not a or a[0] == 'status': status()
     elif a[0] == 'add': append(f'{int(a[1]):02d}', a[2:]); print(f'set {int(a[1]):02d}: now ends', ' '.join(results(f"{int(a[1]):02d}")[-5:]))
     elif a[0] == 'sync': print(sync(f'{int(a[1]):02d}', ' '.join(a[2:])))
+    elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
     elif a[0] == 'make': make(a[1] if len(a) > 1 else today)
     elif a[0] == 'score':
-        score(a[1], ' '.join(a[2:])); nxt = (datetime.date.fromisoformat(a[1]) + datetime.timedelta(days=1)).isoformat(); print(); make(nxt)
+        score(a[1], ' '.join(a[2:])); show(a[1]); nxt = (datetime.date.fromisoformat(a[1]) + datetime.timedelta(days=1)).isoformat(); print(); make(nxt)

@@ -50,8 +50,17 @@ NAMES = {'01': 'Raja Rani Morning', '02': 'Sridevi', '03': 'Star Morning', '04':
          '23': 'Main Bazar', '24': 'Maharani Night'}
 def site_rows(slug):
     import urllib.request, html as H
-    req = urllib.request.Request(slug if slug.startswith('http') else SITE.format(slug), headers={'User-Agent': 'Mozilla/5.0'})
-    t = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore')
+    import time
+    url = slug if slug.startswith('http') else SITE.format(slug)
+    for attempt in range(2):                                        # one retry after a refusal / network hiccup, then give up
+        try:
+            time.sleep(1.0)                                         # be gentle with the sites
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36',
+                                                       'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9'})
+            t = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore'); break
+        except Exception:
+            if attempt: raise
+            time.sleep(20)
     t = re.sub(r'<script.*?</script>|<style.*?</style>', '', t, flags=re.S | re.I); R = []
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', t, flags=re.S | re.I):
         c = [H.unescape(re.sub(r'<[^>]+>', '', v)).strip() for v in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S | re.I)]
@@ -62,9 +71,15 @@ def site_rows(slug):
 def site_update(day):
     """For the SITE_SETS still waiting on DAY: take the next site result after the list's history, if the site lines up."""
     T = json.load(open(f'{LI}/{day}.json')); got = {}
+    closes = {}
+    try:
+        for o in json.load(open(f'{D}/app_order.json')):
+            if o.get('close'): closes[o['set']] = datetime.datetime.strptime(f"{day} {o['close']}", '%Y-%m-%d %I:%M %p')
+    except Exception: pass
     for s, slug in SITE_SETS.items():
         r = T[s]
         if r.get('result') is not None: continue
+        if s in closes and datetime.datetime.now() < closes[s]: continue        # its game has not closed yet today
         try: cells = [v for row in site_rows(slug) for v in row]
         except Exception as e: print(f'set {s} ({slug}): site not read - {e}'); continue
         pos = [i for i, v in enumerate(cells) if re.fullmatch(r'\d\d', v)]; site = [cells[i] for i in pos]
@@ -128,13 +143,13 @@ def page_inputs(s):
         d = json.load(open(jf)); oc = d.get('oc_final2') or {}
         raw = [int(t) if re.fullmatch(r'\d\d', t) else None for t in toks]
         a = (d['vote40'], oc['open'], oc['close'], d['rep_rate'])
-        return s, (top40(raw, *a), topA(raw, *a))
+        return s, (top40(raw, *a, n=100), topA(raw, *a, n=100))   # full 1-100 order; the list = first 40
     finally:
         for x in (f, jf):
             if os.path.exists(x): os.remove(x)
 def make(day):
     with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, SETS))
-    out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0], 'listA': L[s][1]} for s in SETS}
+    out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0][:40], 'listA': L[s][1][:40], 'rank100': L[s][0], 'rankA100': L[s][1]} for s in SETS}
     out['_made_at'] = datetime.datetime.now().strftime('%d %b %Y %H:%M')
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
     make_extra(day)
@@ -180,7 +195,7 @@ def make_extra(day):
         try: fetch_extra(x); todo.append(x)
         except Exception as e: print(f'extra {x} {EXTRA[x][0]}: could not read the site - {e}')
     with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, todo))
-    for x in todo: X[x] = {'name': EXTRA[x][0], 'after': results(x)[-1], 'n_results': len(results(x)), 'listA': L[x][1], 'list': L[x][0]}
+    for x in todo: X[x] = {'name': EXTRA[x][0], 'after': results(x)[-1], 'n_results': len(results(x)), 'listA': L[x][1][:40], 'list': L[x][0][:40], 'rank100': L[x][0], 'rankA100': L[x][1]}
     T['extras'] = X; json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0)
 def score_extra(day):
     """The site is the record: the extra chart's result for DAY = the first result after the ones its list was made from."""
@@ -222,8 +237,8 @@ def addA(day):
         with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, SETS))
     finally: rows = old
     for s in SETS:
-        assert L[s][0] == T[s]['list'], f'set {s}: live list rebuilt differently - stop'
-        T[s]['listA'] = L[s][1]
+        assert L[s][0][:40] == T[s]['list'], f'set {s}: live list rebuilt differently - stop'
+        T[s]['listA'] = L[s][1][:40]; T[s]['rank100'] = L[s][0]; T[s]['rankA100'] = L[s][1]
     json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0); subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
 def tally():
     rows_ = []
@@ -266,6 +281,8 @@ def final_mail(day):
         open(flag, 'w').write(datetime.datetime.now().isoformat())
         r2 = subprocess.run([sys.executable, 'tools/day24_entry.py', day, '--results'], capture_output=True, text=True)   # filled RESULT SHEET
         print(r2.stdout.strip(), r2.stderr.strip()[-300:])
+        r3 = subprocess.run([sys.executable, 'tools/day24_review.py', day], capture_output=True, text=True)   # DAILY REVIEW (why misses, record, rules)
+        print(r3.stdout.strip(), r3.stderr.strip()[-300:])
 def alert(lines, day):
     """Email a short warning once per distinct problem (site not read, results not lining up, a differing result)."""
     import hashlib, smtplib
@@ -285,7 +302,13 @@ def alert(lines, day):
         with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp: smtp.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); smtp.send_message(m)
         open(f, 'a').write(sig + '\n'); print('alert mailed:', lines)
     except Exception as e: print('alert NOT mailed:', e)
-def problems(out): return [l.strip() for l in out.splitlines() if ('⚠️' in l or 'not read' in l or 'could not read' in l)]
+def problems(out):
+    """Problem lines of this run that were also seen in the previous run (one-off site glitches are not mailed)."""
+    now = [l.strip() for l in out.splitlines() if ('⚠️' in l or 'not read' in l or 'could not read' in l)]
+    key = lambda l: l.split(':')[0]                                   # 'set 19' / 'set 18 (night-time-bazar)'
+    f = f'{D}/last_problems.txt'; prev = set(open(f).read().splitlines()) if os.path.exists(f) else set()
+    open(f, 'w').write('\n'.join(sorted({key(l) for l in now})))
+    return [l for l in now if key(l) in prev]
 def watch():
     """Every 5 minutes (timer): only while the newest day is not complete - read the sites; the moment all 24 are in, send the final email."""
     days = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/20??-??-??.json'))

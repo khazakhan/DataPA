@@ -1,0 +1,244 @@
+{
+"01": {
+"res": 79,
+"ep": 86,
+"root": 28,
+"rank": 68,
+"f4": [
+20,
+0,
+30,
+10
+],
+"inv": false,
+"vrank": null,
+"o": [
+2,
+0
+],
+"c": [
+0,
+6
+],
+"open_ok": false,
+"close_ok": false,
+"fff": false,
+"gap": 227,
+"rate": 0.006569343065693431,
+"rel": [],
+"cnt": 15,
+"n": 1369
+},
+"02": {
+"res": 9,
+"ep": 57,
+"root": 84,
+"rank": 44,
+"f4": [
+3,
+51,
+33,
+57
+],
+"inv": true,
+"vrank": 38,
+"o": [
+5,
+3
+],
+"c": [
+3,
+5
+],
+"open_ok": false,
+"close_ok": false,
+"fff": true,
+"gap": 179,
+"rate": 0.01857188600704451,
+"rel": [],
+"cnt": 37,
+"n": 3124
+},
+"05": {
+"res": 11,
+"ep": 41,
+"root": 67,
+"rank": 58,
+"f4": [
+12,
+48,
+42,
+41
+],
+"inv": false,
+"vrank": null,
+"o": [
+4,
+1
+],
+"c": [
+5,
+9
+],
+"open_ok": true,
+"close_ok": false,
+"fff": false,
+"gap": 11,
+"rate": 0.010533469249065579,
+"rel": [],
+"cnt": 34,
+"n": 2944
+},
+"07": {
+"res": 75,
+"ep": 18,
+"root": 6,
+"rank": 48,
+"f4": [
+24,
+43,
+3,
+63
+],
+"inv": false,
+"vrank": null,
+"o": [
+2,
+6
+],
+"c": [
+3,
+2
+],
+"open_ok": false,
+"close_ok": false,
+"fff": false,
+"gap": 33,
+"rate": 0.0014684287812041115,
+"rel": [],
+"cnt": 9,
+"n": 1363
+},
+"11": {
+"res": 12,
+"ep": 49,
+"root": 49,
+"rank": 66,
+"f4": [
+94,
+95,
+65,
+49
+],
+"inv": true,
+"vrank": 25,
+"o": [
+2,
+9
+],
+"c": [
+5,
+4
+],
+"open_ok": false,
+"close_ok": false,
+"fff": true,
+"gap": 72,
+"rate": 0.013925925925925927,
+"rel": [],
+"cnt": 36,
+"n": 3376
+},
+"13": {
+"res": 42,
+"ep": 10,
+"root": 88,
+"rank": 46,
+"f4": [
+64,
+4,
+63,
+54
+],
+"inv": false,
+"vrank": null,
+"o": [
+6,
+0
+],
+"c": [
+4,
+7
+],
+"open_ok": false,
+"close_ok": false,
+"fff": true,
+"gap": 171,
+"rate": 0.003453379378391712,
+"rel": [],
+"cnt": 31,
+"n": 2028
+},
+"21": {
+"res": 64,
+"ep": 0,
+"root": 45,
+"rank": 85,
+"f4": [
+6,
+18,
+10,
+0
+],
+"inv": false,
+"vrank": null,
+"o": [
+0,
+5
+],
+"c": [
+8,
+6
+],
+"open_ok": false,
+"close_ok": false,
+"fff": false,
+"gap": 54,
+"rate": 0.018954918032786885,
+"rel": [],
+"cnt": 21,
+"n": 1953
+},
+"24": {
+"res": 47,
+"ep": 41,
+"root": 92,
+"rank": 99,
+"f4": [
+90,
+70,
+22,
+96
+],
+"inv": false,
+"vrank": null,
+"o": [
+2,
+7
+],
+"c": [
+0,
+2
+],
+"open_ok": false,
+"close_ok": false,
+"fff": false,
+"gap": 29,
+"rate": 0.005411906193625977,
+"rel": [
+"full cut of ROOT"
+],
+"cnt": 18,
+"n": 1664
+}
+}

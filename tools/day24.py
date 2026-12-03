@@ -32,14 +32,17 @@ SITE = 'https://dpbossss.com/jodi-chart-record/{}.php'; XD = f'{D}/extra'; os.ma
 SITE_SETS = {'02': 'sridevi', '04': 'maharani', '05': 'time-bazar', '06': 'madhur-day', '08': 'milan-day', '09': 'rajdhani-day',
              '11': 'supreme-day', '12': 'kalyan', '13': 'maharani-day', '14': 'sridevi-night', '15': 'madhur-night',
              '18': 'night-time-bazar', '19': 'milan-night', '20': 'rajdhani-night', '21': 'kalyan-night', '23': 'main-bazar',
-             '24': 'maharani-night'}
+             '24': 'maharani-night',
+             # from sattamatkajodi.com (user 2026-12-03, matched by numbers)
+             '01': 'https://sattamatkajodi.com/record/raja-rani-morning-chart.php', '03': 'https://sattamatkajodi.com/record/star-morning-chart.php',
+             '17': 'https://sattamatkajodi.com/supreme-night-chart.php'}
 def site_rows(slug):
     import urllib.request, html as H
-    req = urllib.request.Request(SITE.format(slug), headers={'User-Agent': 'Mozilla/5.0'})
+    req = urllib.request.Request(slug if slug.startswith('http') else SITE.format(slug), headers={'User-Agent': 'Mozilla/5.0'})
     t = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore')
     t = re.sub(r'<script.*?</script>|<style.*?</style>', '', t, flags=re.S | re.I); R = []
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', t, flags=re.S | re.I):
-        c = [H.unescape(re.sub(r'<[^>]+>', '', v)).strip() for v in re.findall(r'<td[^>]*>(.*?)</td>', tr, flags=re.S | re.I)]
+        c = [H.unescape(re.sub(r'<[^>]+>', '', v)).strip() for v in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S | re.I)]
         c = [v if re.fullmatch(r'\d\d', v) else '**' for v in c if re.fullmatch(r'\d\d|\*\*|\d\*|\*\d', v)]
         if c: R.append(c)
     if sum(len(r) for r in R) < 300: raise RuntimeError(f'{slug}: site page did not look like a chart')
@@ -53,10 +56,11 @@ def site_update(day):
         try: site = [v for row in site_rows(slug) for v in row if re.fullmatch(r'\d\d', v)]
         except Exception as e: print(f'set {s} ({slug}): site not read - {e}'); continue
         mine = results(s)[:r['n_results']]
-        if len(site) <= r['n_results']: continue
-        if site[r['n_results'] - 5:r['n_results']] != mine[-5:]:
-            print(f'set {s} ({slug}): ⚠️ site and saved chart differ before the next result - not taken (site {site[r["n_results"]-5:r["n_results"]]} v saved {mine[-5:]})'); continue
-        got[s] = site[r['n_results']]
+        key = mine[-12:]; at = [i + 12 for i in range(len(site) - 11) if site[i:i + 12] == key]   # where our latest 12 sit on the site
+        if len(at) != 1:
+            print(f'set {s}: ⚠️ our latest results found {len(at)} times on the site - not taken (last saved {" ".join(mine[-5:])})'); continue
+        if at[0] >= len(site): continue                                       # no new result on the site yet
+        got[s] = site[at[0]]
     return got
 def fetch_extra(x):
     """Download the site's jodi chart for extra chart x and save it as day24/extra/<x>.txt (site = record)."""
@@ -131,7 +135,7 @@ def score(day, txt):
         if len(seq) != 24: sys.exit(f'need "NN=result" pairs or 24 results in order (Set 01 ... Set 24), got {len(seq)}')
         got = dict(zip(SETS, seq))
     for s, v in site_update(day).items():
-        if s not in got: got[s] = v; print(f'set {s}: {v} read from dpbossss.com ({SITE_SETS[s]})')
+        if s not in got: got[s] = v; print(f'set {s}: {v} read from the site ({SITE_SETS[s].split("/")[-1].replace(".php", "")})')
         elif got[s] != '**' and v != '**' and int(got[s]) != int(v): print(f'set {s}: ⚠️ you sent {got[s]}, the site shows {v} - yours used')
     for s, v in got.items():
         v = v if v == '**' else f'{int(v):02d}'

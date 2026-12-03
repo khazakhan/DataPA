@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 17:00 - new: section 5, hourly email.', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 17:15 - new: section 5, hourly email + final email.', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -69,7 +69,12 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 17:00
                             'wakes from sleep or starts, a missed check runs at once and emails everything that came in meanwhile. At the '
                             'first check after 06:00 of a new day, the finished day\'s final table is mailed and the new day\'s lists are made. '
                             'Laptop must be on, awake and online.'),
-            ('systemctl --user list-timers day24.timer', 'Shows when the next hourly check runs.'),
+            ('(automatic, every 5 min)', 'FINAL EMAIL: the moment all 24 results of the day are in, one neat email - date in the title, '
+                                       'colour-coded final results (live + Team A), extra charts and the NEXT day\'s new 40-number lists. Once a day. '
+                                       'A game closed for the day (** on its site) counts as "no result".'),
+            ('systemctl --user list-timers \'day24*\'', 'Shows when the next hourly check and the next 5-minute watch run.'),
+            ('systemctl --user disable --now day24-watch.timer', 'STOP the 5-minute final-email watcher (enable --now to start it again).'),
+            ('python3 tools/day24_final.py DAY [--dry]', 'Send (or preview) the final email of DAY by hand.'),
             ('systemctl --user start day24.service', 'Run the hourly check now (reads the sites + emails).'),
             ('tail -20 ~/DataScinceAnal/day24/cron.log', 'What the hourly checks did (log).'),
             ('systemctl --user disable --now day24.timer', 'STOP the hourly emails.'),

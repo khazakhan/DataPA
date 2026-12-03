@@ -78,9 +78,16 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 - new
                                                 'attached - ready to forward to the university. Once a day.'),
             ('(automatic, night, after the final email)', 'RESULT SHEET email "DAY-24 RESULT SHEET – <date>: N of 24 passed": the same sheet filled in - '
                                                          'each result, PASS (green) / MISS (red), the result highlighted inside its 40 numbers, TOTAL.'),
+            ('(automatic, night, after the result sheet)', 'DAILY REVIEW email "🔎 DAY-24 DAILY REVIEW – <date>": every set\'s rank 1-100 (live and Team A), '
+                                                          'near misses, why the misses happened, the running record of all days, and the boost '
+                                                          'checks R1-R4 (fixed in advance): Team A only after 30+ days with z >= +2; a set under 25% '
+                                                          'over 20+ days -> check its data; near misses reported only (40 cap); a pattern the model '
+                                                          'misses -> tested on the full history first. Saved in day24/reviews/.'),
+            ('python3 tools/day24_review.py DAY [--dry]', 'Write (or preview) the daily review of DAY by hand.'),
             ('python3 tools/day24_entry.py DAY [--results] [--dry]', 'Send (or preview) the entry sheet of DAY by hand; --results = the filled result sheet.'),
-            ('(automatic, warning)', 'WARNING EMAIL "⚠️ DAY-24 CHECK NEEDED": if a site cannot be read or a set\'s results do not line up, '
-                                    'one short email names the set and the command to send its result yourself (once per problem).'),
+            ('(automatic, warning)', 'WARNING EMAIL "⚠️ DAY-24 CHECK NEEDED": if a site cannot be read or a set\'s results do not line up '
+                                    'in two checks in a row, one short email names the set and the command to send its result yourself. '
+                                    'Sites are read gently: only games already closed, a pause between pages, one retry.'),
             ('systemctl --user list-timers \'day24*\'', 'Shows when the next hourly check and the next 5-minute watch run.'),
             ('systemctl --user disable --now day24-watch.timer', 'STOP the 5-minute final-email watcher (enable --now to start it again).'),
             ('python3 tools/day24_final.py DAY [--dry]', 'Send (or preview) the final email of DAY by hand.'),

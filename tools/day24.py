@@ -250,6 +250,14 @@ def status():
     have = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/*.json'))
     print(f'lists made for: {", ".join(have) or "none"}\n\n| Set | results | last 3 |\n|---|---|---|')
     for s in SETS: r = results(s); print(f'| {s} | {len(r)} | {" ".join(r[-3:])} |')
+def final_mail(day):
+    """One neat email: DAY's final results + the next day's new lists (tools/day24_final.py), sent once per day."""
+    flag = f'{D}/mailed_final_{day}'
+    if os.path.exists(flag): return
+    nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+    if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
+    r = subprocess.run([sys.executable, 'tools/day24_final.py', day], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
+    if 'sent' in r.stdout: open(flag, 'w').write(datetime.datetime.now().isoformat())
 def cron():
     """Hourly (crontab): read the sites, close yesterday at a new day, make today's lists, email the table if anything changed."""
     import hashlib, contextlib, io
@@ -262,14 +270,13 @@ def cron():
             T = json.load(open(f'{LI}/{p}.json'))
             left = [s for s in SETS if T[s].get('result') is None]
             if left and now.hour >= 6: print(f'closing {p}: no result for sets {" ".join(left)}'); score(p, ' '.join(f'{s}=**' for s in left))
-            if now.hour >= 6 and not os.path.exists(f'{D}/mailed_final_{p}'):         # the finished day's table, once
-                r = subprocess.run([sys.executable, 'tools/day24_send.py', p, '--mail-only'], capture_output=True, text=True); print('final', p, r.stdout.strip())
-                if 'sent' in r.stdout: open(f'{D}/mailed_final_{p}', 'w').write(now.isoformat())
+            if now.hour >= 6: final_mail(p)
         if not os.path.exists(f'{LI}/{today}.json') and now.hour >= 6: print(f'making the lists for {today}'); make(today)
     day = today if os.path.exists(f'{LI}/{today}.json') else (days[-1] if days else None)
     if not day: return
     score(day, 'site')
     T = json.load(open(f'{LI}/{day}.json'))
+    if all(T[s].get('result') is not None for s in SETS): final_mail(day)        # day complete -> the neat final email, once
     sig = hashlib.md5(json.dumps([day, [T[s].get('result') for s in SETS], [v.get('result') for v in T.get('extras', {}).values()]]).encode()).hexdigest()
     st = f'{D}/cron_last_mail.txt'
     same = os.path.exists(st) and open(st).read() == sig                    # user 2026-12-03: mail EVERY hour and on wake, even if nothing is new

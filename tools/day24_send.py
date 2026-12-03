@@ -1,0 +1,55 @@
+"""Send the DAY-24 table (user 2026-12-03) by email and WhatsApp.  Settings (never in git): ~/.config/day24/send.env
+  WHATSAPP_NUMBER=91XXXXXXXXXX        number with country code, digits only
+  MAIL_TO=you@example.com             where the table goes
+  MAIL_USER=sender@gmail.com          Gmail account that sends
+  MAIL_APP_PASSWORD=xxxxxxxxxxxxxxxx  Gmail app password (Google Account > Security > App passwords; needs 2-step on)
+  CALLMEBOT_APIKEY=                   optional: free key from callmebot.com for automatic WhatsApp; empty = open WhatsApp
+                                      with the message ready (you press Send)
+Usage: python3 tools/day24_send.py [DAY] [--dry]   (--dry: show what would be sent, send nothing)"""
+import sys, os, json, re, datetime, smtplib, subprocess, urllib.parse, urllib.request
+from email.message import EmailMessage
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CFG = os.path.expanduser('~/.config/day24/send.env')
+cfg = {}
+if os.path.exists(CFG):
+    for l in open(CFG):
+        if '=' in l and not l.strip().startswith('#'): k, v = l.split('=', 1); cfg[k.strip()] = v.strip()
+a = [x for x in sys.argv[1:] if not x.startswith('--')]; DRY = '--dry' in sys.argv
+day = a[0] if a else datetime.date.today().isoformat()
+T = json.load(open(f'day24/lists/{day}.json')); SETS = sorted(T)
+p = n = 0; lines = []; rows = []
+for s in SETS:
+    r = T[s]; res = r.get('result'); L = r['list']
+    if res is None: st = 'waiting'
+    elif res == '**': st = 'no result'
+    else:
+        v = int(res); hit = v in L; p += hit; n += 1; st = f'{v:02d} PASS (rank {L.index(v) + 1})' if hit else f'{v:02d} miss'
+    nums = ' '.join(f'{x:02d}' for x in sorted(L))
+    lines.append(f'Set {s} | after {r["after"]} | {st}\n{nums}')
+    rows.append(f'<tr><td>{s}</td><td>{r["after"]}</td><td><b>{st}</b></td><td style="font-family:monospace">{nums}</td></tr>')
+head = f'DAY-24 {day}: passes {p} of {n} scored (target 18+ of 24)'
+text = head + '\n\n' + '\n\n'.join(lines)
+html = (f'<h3>{head}</h3><table border="1" cellpadding="4" style="border-collapse:collapse">'
+        '<tr><th>Set</th><th>After</th><th>Result</th><th>40 numbers (ascending)</th></tr>' + ''.join(rows) + '</table>')
+def mail():
+    need = [k for k in ('MAIL_TO', 'MAIL_USER', 'MAIL_APP_PASSWORD') if not cfg.get(k)]
+    if need: return f'email: not sent - fill {", ".join(need)} in {CFG}'
+    m = EmailMessage(); m['Subject'] = head; m['From'] = cfg['MAIL_USER']; m['To'] = cfg['MAIL_TO']
+    m.set_content(text); m.add_alternative(html, subtype='html')
+    if DRY: return f'email: would send "{head}" to {cfg["MAIL_TO"]}'
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as s: s.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); s.send_message(m)
+    return f'email: sent to {cfg["MAIL_TO"]}'
+def whatsapp():
+    num = re.sub(r'\D', '', cfg.get('WHATSAPP_NUMBER', ''))
+    if not num: return f'whatsapp: not sent - fill WHATSAPP_NUMBER in {CFG}'
+    if cfg.get('CALLMEBOT_APIKEY'):
+        url = 'https://api.callmebot.com/whatsapp.php?' + urllib.parse.urlencode({'phone': num, 'text': text, 'apikey': cfg['CALLMEBOT_APIKEY']})
+        if DRY: return f'whatsapp: would send automatically ({len(text)} characters)'
+        with urllib.request.urlopen(url, timeout=60) as r: return f'whatsapp: sent automatically (CallMeBot answered {r.status})'
+    url = f'https://wa.me/{num}?text=' + urllib.parse.quote(text)
+    if DRY: return f'whatsapp: would open WhatsApp with the message ready ({len(text)} characters)'
+    subprocess.Popen(['xdg-open', url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return 'whatsapp: opened WhatsApp with the message ready - press Send'
+for f in (mail, whatsapp):
+    try: print(f())
+    except Exception as e: print(f'{f.__name__}: FAILED - {e}')

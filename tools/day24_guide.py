@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 17:00 - new: section 5, hourly email.', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -63,17 +63,30 @@ S = [Paragraph('DAY-24 Commands Guide', H1),
             ('python3 tools/day24_send.py [DAY] [--teamA] [--dry]', 'Send a day\'s table by email + WhatsApp; --teamA sends Team A\'s table; '
                                                                    '--dry only shows what would be sent.'),
             ('python3 tools/day24_guide.py', 'Rebuild this PDF guide.')], W),
-     Spacer(1, 8), Paragraph('5. Sending settings (private, on this laptop only)', H2),
+     Spacer(1, 8), Paragraph('5. Hourly email (automatic, on this laptop)', H2),
+     table([('(automatic)', 'Every hour at :05 the laptop reads the 24 sets (and the 7 extra charts) from the sites and EMAILS the pass/fail '
+                            'table - every hour, also when nothing is new (subject then says "(no new results)"). Right after the laptop '
+                            'wakes from sleep or starts, a missed check runs at once and emails everything that came in meanwhile. At the '
+                            'first check after 06:00 of a new day, the finished day\'s final table is mailed and the new day\'s lists are made. '
+                            'Laptop must be on, awake and online.'),
+            ('systemctl --user list-timers day24.timer', 'Shows when the next hourly check runs.'),
+            ('systemctl --user start day24.service', 'Run the hourly check now (reads the sites + emails).'),
+            ('tail -20 ~/DataScinceAnal/day24/cron.log', 'What the hourly checks did (log).'),
+            ('systemctl --user disable --now day24.timer', 'STOP the hourly emails.'),
+            ('systemctl --user enable --now day24.timer', 'START them again.'),
+            ('python3 tools/day24.py cron', 'The hourly step by hand: read sites, close/make days, email the table.'),
+            ('python3 tools/day24_send.py DAY --mail-only', 'Email only (no WhatsApp) the table of DAY.')], W),
+     Spacer(1, 8), Paragraph('6. Sending settings (private, on this laptop only)', H2),
      table([('nano ~/.config/day24/send.env', 'WHATSAPP_NUMBER, MAIL_TO, MAIL_USER, MAIL_APP_PASSWORD (16-letter Gmail app password), '
                                                'CALLMEBOT_APIKEY (optional: fills = WhatsApp sent automatically; empty = WhatsApp opens with the '
                                                'message ready and you press Send). Never paste the password in chat.')], W),
-     Spacer(1, 8), Paragraph('6. Laptop and long jobs', H2),
+     Spacer(1, 8), Paragraph('7. Laptop and long jobs', H2),
      table([('bash ~/.cache/datascinceanal/new/status.sh', 'Shows the state of long background tests (build, results). Read only.'),
             ('bash ~/.cache/datascinceanal/travel.sh', 'Before carrying the laptop while a long test runs: removes the sleep blocks and puts '
                                                        'the laptop to sleep safely (work pauses, nothing lost).'),
             ('bash ~/.cache/datascinceanal/home.sh', 'After opening it again: puts the sleep blocks back for tests still running, shows status.'),
             ('git pull', 'Before using the commands locally, if work was done in another session.')], W),
-     Spacer(1, 8), Paragraph('7. What the numbers mean', H2),
+     Spacer(1, 8), Paragraph('8. What the numbers mean', H2),
      Paragraph('A set PASSES when its result is one of its 40 numbers. Target: 18+ of 24 a day. With 40 numbers chance alone gives about '
                '9.6 a day; SUPREME-40 averaged about 10.7 in fair tests (Sets 1-24, hide-and-test). Team A is shown side by side; live '
                'SUPREME-40 stays the main model for the 24 sets. No result is ever promised.', N)]

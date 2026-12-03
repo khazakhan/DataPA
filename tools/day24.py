@@ -28,17 +28,39 @@ EXTRA = {'X1': ('Mahadevi Night', 'mahadevi-night'), 'X2': ('Super King Night', 
          'X4': ('Milan Bazar Morning', 'milan-bazar-morning'), 'X5': ('Meena Bazar', 'meena-bazar'), 'X6': ('Milan Bazar Day', 'milan-bazar-day'),
          'X7': ('Gama Morning', 'gama-morning')}
 SITE = 'https://dpbossss.com/jodi-chart-record/{}.php'; XD = f'{D}/extra'; os.makedirs(XD, exist_ok=True)
-def fetch_extra(x):
-    """Download the site's jodi chart for extra chart x and save it as day24/extra/<x>.txt (site = record)."""
+# Sets 1-24 that are on dpbossss.com (matched 2026-12-03): their results are read from the site; the user sends the other 7
+SITE_SETS = {'02': 'sridevi', '04': 'maharani', '05': 'time-bazar', '06': 'madhur-day', '08': 'milan-day', '09': 'rajdhani-day',
+             '11': 'supreme-day', '12': 'kalyan', '13': 'maharani-day', '14': 'sridevi-night', '15': 'madhur-night',
+             '18': 'night-time-bazar', '19': 'milan-night', '20': 'rajdhani-night', '21': 'kalyan-night', '23': 'main-bazar',
+             '24': 'maharani-night'}
+def site_rows(slug):
     import urllib.request, html as H
-    req = urllib.request.Request(SITE.format(EXTRA[x][1]), headers={'User-Agent': 'Mozilla/5.0'})
+    req = urllib.request.Request(SITE.format(slug), headers={'User-Agent': 'Mozilla/5.0'})
     t = urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'ignore')
     t = re.sub(r'<script.*?</script>|<style.*?</style>', '', t, flags=re.S | re.I); R = []
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', t, flags=re.S | re.I):
         c = [H.unescape(re.sub(r'<[^>]+>', '', v)).strip() for v in re.findall(r'<td[^>]*>(.*?)</td>', tr, flags=re.S | re.I)]
         c = [v if re.fullmatch(r'\d\d', v) else '**' for v in c if re.fullmatch(r'\d\d|\*\*|\d\*|\*\d', v)]
         if c: R.append(c)
-    if sum(len(r) for r in R) < 300: raise RuntimeError(f'{EXTRA[x][0]}: site page did not look like a chart')
+    if sum(len(r) for r in R) < 300: raise RuntimeError(f'{slug}: site page did not look like a chart')
+    return R
+def site_update(day):
+    """For the SITE_SETS still waiting on DAY: take the next site result after the list's history, if the site lines up."""
+    T = json.load(open(f'{LI}/{day}.json')); got = {}
+    for s, slug in SITE_SETS.items():
+        r = T[s]
+        if r.get('result') is not None: continue
+        try: site = [v for row in site_rows(slug) for v in row if re.fullmatch(r'\d\d', v)]
+        except Exception as e: print(f'set {s} ({slug}): site not read - {e}'); continue
+        mine = results(s)[:r['n_results']]
+        if len(site) <= r['n_results']: continue
+        if site[r['n_results'] - 5:r['n_results']] != mine[-5:]:
+            print(f'set {s} ({slug}): ⚠️ site and saved chart differ before the next result - not taken (site {site[r["n_results"]-5:r["n_results"]]} v saved {mine[-5:]})'); continue
+        got[s] = site[r['n_results']]
+    return got
+def fetch_extra(x):
+    """Download the site's jodi chart for extra chart x and save it as day24/extra/<x>.txt (site = record)."""
+    R = site_rows(EXTRA[x][1])
     open(f'{XD}/{x}.txt', 'w').write('\n'.join('    '.join(r) for r in R) + '\n')
 def chart(s):
     if s in EXTRA: return f'{XD}/{s}.txt'
@@ -103,10 +125,14 @@ def score(day, txt):
     The next day's lists are made once all 24 sets of DAY have a result."""
     L = json.load(open(f'{LI}/{day}.json'))
     got = {f'{int(k):02d}': v for k, v in re.findall(r'(?:set\s*)?(\d{1,2})\s*[=:]\s*(\d{1,2}|\*\*)', txt, re.I)}
-    if not got:
+    if not got and txt.strip() in ('', 'site'): got = {}
+    elif not got:
         seq = re.findall(r'\d{1,2}|\*\*', txt)
         if len(seq) != 24: sys.exit(f'need "NN=result" pairs or 24 results in order (Set 01 ... Set 24), got {len(seq)}')
         got = dict(zip(SETS, seq))
+    for s, v in site_update(day).items():
+        if s not in got: got[s] = v; print(f'set {s}: {v} read from dpbossss.com ({SITE_SETS[s]})')
+        elif got[s] != '**' and v != '**' and int(got[s]) != int(v): print(f'set {s}: ⚠️ you sent {got[s]}, the site shows {v} - yours used')
     for s, v in got.items():
         v = v if v == '**' else f'{int(v):02d}'
         r = L[s]
@@ -211,6 +237,7 @@ if __name__ == '__main__':
     elif a[0] == 'sync': print(sync(f'{int(a[1]):02d}', ' '.join(a[2:])))
     elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
     elif a[0] == 'tally': tally(); print(open(f'{D}/tracker.md').read())
+    elif a[0] == 'site': score(a[1] if len(a) > 1 else today, 'site')
     elif a[0] == 'extra': make_extra(a[1] if len(a) > 1 else today); show_extra(a[1] if len(a) > 1 else today)
     elif a[0] == 'showA': show(a[1] if len(a) > 1 else today, 'A')
     elif a[0] == 'make': make(a[1] if len(a) > 1 else today)

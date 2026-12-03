@@ -135,6 +135,7 @@ def page_inputs(s):
 def make(day):
     with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, SETS))
     out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0], 'listA': L[s][1]} for s in SETS}
+    out['_made_at'] = datetime.datetime.now().strftime('%d %b %Y %H:%M')
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
     make_extra(day)
     subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)

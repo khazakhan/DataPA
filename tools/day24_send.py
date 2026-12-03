@@ -14,7 +14,7 @@ cfg = {}
 if os.path.exists(CFG):
     for l in open(CFG):
         if '=' in l and not l.strip().startswith('#'): k, v = l.split('=', 1); cfg[k.strip()] = v.strip()
-a = [x for x in sys.argv[1:] if not x.startswith('--')]; DRY = '--dry' in sys.argv
+a = [x for x in sys.argv[1:] if x and not x.startswith('--')]; DRY = '--dry' in sys.argv
 day = a[0] if a else datetime.date.today().isoformat()
 T = json.load(open(f'day24/lists/{day}.json')); SETS = sorted(T)
 p = n = 0; lines = []; rows = []

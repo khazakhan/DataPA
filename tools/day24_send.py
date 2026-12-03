@@ -49,7 +49,7 @@ html = (f'<h3>{head}</h3><table border="1" cellpadding="4" style="border-collaps
 def mail():
     need = [k for k in ('MAIL_TO', 'MAIL_USER', 'MAIL_APP_PASSWORD') if not cfg.get(k)]
     if need: return f'email: not sent - fill {", ".join(need)} in {CFG}'
-    m = EmailMessage(); m['Subject'] = head; m['From'] = cfg['MAIL_USER']; m['To'] = cfg['MAIL_TO']
+    m = EmailMessage(); m['Subject'] = (f'{datetime.datetime.now():%H:%M} ' + ('(no new results) ' if '--no-new' in sys.argv else '') + head) if '--mail-only' in sys.argv else head; m['From'] = cfg['MAIL_USER']; m['To'] = cfg['MAIL_TO']
     m.set_content(text); m.add_alternative(html, subtype='html')
     if DRY: return f'email: would send "{head}" to {cfg["MAIL_TO"]}'
     with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as s: s.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); s.send_message(m)

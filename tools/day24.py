@@ -272,8 +272,9 @@ def cron():
     T = json.load(open(f'{LI}/{day}.json'))
     sig = hashlib.md5(json.dumps([day, [T[s].get('result') for s in SETS], [v.get('result') for v in T.get('extras', {}).values()]]).encode()).hexdigest()
     st = f'{D}/cron_last_mail.txt'
-    if os.path.exists(st) and open(st).read() == sig: print(f'{now:%H:%M} {day}: nothing new - no mail'); return
-    r = subprocess.run([sys.executable, 'tools/day24_send.py', day, '--mail-only'], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip())
+    same = os.path.exists(st) and open(st).read() == sig                    # user 2026-12-03: mail EVERY hour and on wake, even if nothing is new
+    r = subprocess.run([sys.executable, 'tools/day24_send.py', day, '--mail-only'] + (['--no-new'] if same else []), capture_output=True, text=True)
+    print(r.stdout.strip(), r.stderr.strip())
     if 'sent' in r.stdout: open(st, 'w').write(sig)
 if __name__ == '__main__':
     a = sys.argv[1:]; today = datetime.date.today().isoformat()

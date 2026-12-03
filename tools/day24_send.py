@@ -14,12 +14,13 @@ cfg = {}
 if os.path.exists(CFG):
     for l in open(CFG):
         if '=' in l and not l.strip().startswith('#'): k, v = l.split('=', 1); cfg[k.strip()] = v.strip()
-a = [x for x in sys.argv[1:] if x and not x.startswith('--')]; DRY = '--dry' in sys.argv
+a = [x for x in sys.argv[1:] if x and not x.startswith('--')]; DRY = '--dry' in sys.argv; TEAM = 'A' if '--teamA' in sys.argv else ''
 day = a[0] if a else datetime.date.today().isoformat()
-T = json.load(open(f'day24/lists/{day}.json')); SETS = sorted(T)
+T = json.load(open(f'day24/lists/{day}.json')); SETS = sorted(T); KEY = 'listA' if TEAM else 'list'
+if TEAM and any(KEY not in T[s] for s in SETS): sys.exit('Team A lists missing - run: python3 tools/day24.py showA ' + day)
 p = n = 0; lines = []; rows = []
 for s in SETS:
-    r = T[s]; res = r.get('result'); L = r['list']
+    r = T[s]; res = r.get('result'); L = r[KEY]
     if res is None: st = 'waiting'
     elif res == '**': st = 'no result'
     else:
@@ -27,7 +28,7 @@ for s in SETS:
     nums = ' '.join(f'{x:02d}' for x in sorted(L))
     lines.append(f'Set {s} | after {r["after"]} | {st}\n{nums}')
     rows.append(f'<tr><td>{s}</td><td>{r["after"]}</td><td><b>{st}</b></td><td style="font-family:monospace">{nums}</td></tr>')
-head = f'DAY-24 {day}: passes {p} of {n} scored (target 18+ of 24)'
+head = f"DAY-24 {day}{' TEAM A' if TEAM else ''}: passes {p} of {n} scored (target 18+ of 24)"
 text = head + '\n\n' + '\n\n'.join(lines)
 html = (f'<h3>{head}</h3><table border="1" cellpadding="4" style="border-collapse:collapse">'
         '<tr><th>Set</th><th>After</th><th>Result</th><th>40 numbers (ascending)</th></tr>' + ''.join(rows) + '</table>')

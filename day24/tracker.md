@@ -1,6 +1,6 @@
 # DAY-24 TRACKER: SUPREME-40 passes per day (target 18+ of 24; chance with 40 numbers about 9.6)
 
-| Day | passes | of sets scored | passing sets |
-|---|---|---|---|
-| check (latest pasted result of each set: 2 Dec for Sets 02-24, 3 Dec for Set 01) | **16** | 24 | 03 04 06 08 09 10 12 14 15 16 17 18 19 20 22 23 |
-| 2026-12-03 | **3** | 5 | 02 04 05 |
+| Day | live passes | Team A passes | of sets scored | live passing sets |
+|---|---|---|---|---|
+| check (latest pasted result of each set: 2 Dec for Sets 02-24, 3 Dec for Set 01) | **16** | - | 24 | 03 04 06 08 09 10 12 14 15 16 17 18 19 20 22 23 |
+| 2026-12-03 | **3** | 4 | 5 | 02 04 05 |

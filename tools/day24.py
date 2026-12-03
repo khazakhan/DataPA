@@ -10,7 +10,17 @@ import sys, os, json, re, glob, shutil, subprocess, tempfile, datetime, collecti
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, 'tools')
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from supreme10 import top40
+from supreme10 import top40, feats, efeats
+import pickle, numpy as np
+_TA = None
+def topA(raw, pool, o, c, rate, n=40):
+    global _TA
+    raw = list(raw)
+    while raw and raw[-1] is None: raw.pop()
+    if _TA is None: _TA = pickle.load(open('tools/teamA_model.pkl', 'rb'))
+    h = [v for v in raw if v is not None]; F = np.hstack([feats(h, pool, o, c, rate), efeats(raw, len(raw))])
+    p = _TA['A'].predict_proba(F)[:, 1] / _TA['ma'] + np.mean([m.predict_proba(F)[:, 1] for m in _TA['C']], 0) / _TA['mc']
+    return [int(v) for v in np.argsort(-p, kind='stable')[:n]]
 D = 'day24'; CH = f'{D}/charts'; LI = f'{D}/lists'; os.makedirs(CH, exist_ok=True); os.makedirs(LI, exist_ok=True)
 SETS = [f'{k:02d}' for k in range(1, 25)]
 def chart(s):
@@ -57,13 +67,14 @@ def page_inputs(s):
         subprocess.run([sys.executable, 'DataProcessing.py'], stdin=open(f), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, env=env, timeout=1800)
         d = json.load(open(jf)); oc = d.get('oc_final2') or {}
         raw = [int(t) if re.fullmatch(r'\d\d', t) else None for t in toks]
-        return s, top40(raw, d['vote40'], oc['open'], oc['close'], d['rep_rate'])
+        a = (d['vote40'], oc['open'], oc['close'], d['rep_rate'])
+        return s, (top40(raw, *a), topA(raw, *a))
     finally:
         for x in (f, jf):
             if os.path.exists(x): os.remove(x)
 def make(day):
     with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, SETS))
-    out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s]} for s in SETS}
+    out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0], 'listA': L[s][1]} for s in SETS}
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
     subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
     print(f'## SUPREME-40 lists for day {day} (next result of each set)\n\n| Set | after | 40 numbers (ascending) |\n|---|---|---|')
@@ -92,29 +103,49 @@ def score(day, txt):
     if all(L[s].get('result') is not None for s in SETS):
         nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
         if not os.path.exists(f'{LI}/{nxt}.json'): print(f'\nAll 24 in - making the lists for {nxt} ...\n'); make(nxt)
+def addA(day):
+    global rows
+    T = json.load(open(f'{LI}/{day}.json')); cut = {}
+    for s in SETS:
+        flat = [t for r in rows(s) for t in r]; keep, k = [], 0
+        for t in flat:
+            if k >= T[s]['n_results']: break
+            keep.append(t); k += re.fullmatch(r'\d\d', t) is not None
+        cut[s] = [keep[i:i + 7] for i in range(0, len(keep), 7)]
+        assert [t for r in cut[s] for t in r if re.fullmatch(r'\d\d', t)][-1] == T[s]['after'], (s, T[s]['after'])
+    old = rows; rows = lambda s: cut[s]
+    try:
+        with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, SETS))
+    finally: rows = old
+    for s in SETS:
+        assert L[s][0] == T[s]['list'], f'set {s}: live list rebuilt differently - stop'
+        T[s]['listA'] = L[s][1]
+    json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0); subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
 def tally():
     rows_ = []
     for f in sorted(glob.glob(f'{LI}/20??-??-??.json')):
         T = json.load(open(f)); day = os.path.basename(f)[:-5]
-        sc = [(s, int(T[s]['result']) in T[s]['list']) for s in SETS if T[s].get('result') not in (None, '**')]
-        if sc: rows_.append(f"| {day} | **{sum(h for _, h in sc)}** | {len(sc)} | {' '.join(s for s, h in sc if h)} |")
+        sc = [(s, int(T[s]['result']) in T[s]['list'], int(T[s]['result']) in T[s].get('listA', [])) for s in SETS if T[s].get('result') not in (None, '**')]
+        hasA = all('listA' in T[s] for s in SETS)
+        if sc: rows_.append(f"| {day} | **{sum(h for _, h, _ in sc)}** | {sum(a for _, _, a in sc) if hasA else '-'} | {len(sc)} | {' '.join(s for s, h, _ in sc if h)} |")
     head = open(f'{D}/tracker.md').read().split('| Day |')[0] if os.path.exists(f'{D}/tracker.md') else ''
     keep = [l for l in (open(f'{D}/tracker.md').read().splitlines() if os.path.exists(f'{D}/tracker.md') else []) if l.startswith('| check')]
     open(f'{D}/tracker.md', 'w').write('# DAY-24 TRACKER: SUPREME-40 passes per day (target 18+ of 24; chance with 40 numbers about 9.6)\n\n'
-        '| Day | passes | of sets scored | passing sets |\n|---|---|---|---|\n' + '\n'.join(keep + rows_) + '\n')
-def show(day):
-    T = json.load(open(f'{LI}/{day}.json'))
-    print(f"## Day {day}: SUPREME-40 lists (40 numbers) and results\n\n| Set | After | Today's result | 40 numbers (ascending) |\n|---|---|---|---|")
+        '| Day | live passes | Team A passes | of sets scored | live passing sets |\n|---|---|---|---|---|\n' + '\n'.join([k.replace('| **16** | 24 |', '| **16** | - | 24 |') for k in keep] + rows_) + '\n')
+def show(day, team=''):
+    T = json.load(open(f'{LI}/{day}.json')); key = 'listA' if team == 'A' else 'list'
+    if team == 'A' and any(key not in T[s] for s in SETS): addA(day); T = json.load(open(f'{LI}/{day}.json'))
+    print(f"## Day {day}: {'TEAM A' if team == 'A' else 'SUPREME-40'} lists (40 numbers) and results\n\n| Set | After | Today's result | 40 numbers (ascending) |\n|---|---|---|---|")
     p = n = 0
     for s in SETS:
-        r = T[s]; res = r.get('result')
+        r = T[s]; res = r.get('result'); r = dict(r, list=r[key])
         if res is None: st = 'waiting'
         elif res == '**': st = 'no result'
         else:
             hit = int(res) in r['list']; p += hit; n += 1
             st = f"**{int(res):02d}** ✅ rank {r['list'].index(int(res)) + 1}" if hit else f"**{int(res):02d}** ❌"
         print(f"| {s} | {r['after']} | {st} | {' '.join(f'{v:02d}' for v in sorted(r['list']))} |")
-    print(f"\n**Passes today: {p} of {n} scored** (target 18+ of 24; chance with 40 numbers about 9.6)")
+    print(f"\n**{'TEAM A p' if team == 'A' else 'P'}asses today: {p} of {n} scored** (target 18+ of 24; chance with 40 numbers about 9.6)")
 def status():
     have = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/*.json'))
     print(f'lists made for: {", ".join(have) or "none"}\n\n| Set | results | last 3 |\n|---|---|---|')
@@ -125,6 +156,8 @@ if __name__ == '__main__':
     elif a[0] == 'add': append(f'{int(a[1]):02d}', a[2:]); print(f'set {int(a[1]):02d}: now ends', ' '.join(results(f"{int(a[1]):02d}")[-5:]))
     elif a[0] == 'sync': print(sync(f'{int(a[1]):02d}', ' '.join(a[2:])))
     elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
+    elif a[0] == 'tally': tally(); print(open(f'{D}/tracker.md').read())
+    elif a[0] == 'showA': show(a[1] if len(a) > 1 else today, 'A')
     elif a[0] == 'make': make(a[1] if len(a) > 1 else today)
     elif a[0] == 'score':
         score(a[1], ' '.join(a[2:]))

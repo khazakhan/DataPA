@@ -1,0 +1,81 @@
+"""Builds day24/DAY24_COMMANDS_GUIDE.pdf - every DAY-24 command with a short description (user 2026-12-03)."""
+import os
+from reportlab.lib.pagesizes import A4
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = 'day24/DAY24_COMMANDS_GUIDE.pdf'
+st = getSampleStyleSheet()
+H1, H2, N = st['Title'], st['Heading2'], st['BodyText']
+code = ParagraphStyle('code', parent=N, fontName='Courier', fontSize=8.5, leading=10.5)
+cell = ParagraphStyle('cell', parent=N, fontSize=8.5, leading=10.5)
+def table(rows, widths):
+    data = [[Paragraph(f'<b>{a}</b>', cell), Paragraph('<b>What it does</b>', cell)]] if False else []
+    data = [[Paragraph('<b>Command</b>', cell), Paragraph('<b>What it does</b>', cell)]]
+    for c, d in rows: data.append([Paragraph(c, code), Paragraph(d, cell)])
+    t = Table(data, colWidths=widths, repeatRows=1)
+    t.setStyle(TableStyle([('GRID', (0, 0), (-1, -1), 0.4, colors.grey), ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#dfe8f5')),
+                           ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
+    return t
+W = [8.2 * 28.35, 9.8 * 28.35]
+S = [Paragraph('DAY-24 Commands Guide', H1),
+     Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
+               'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
+               'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
+     Paragraph('1. Daily use (the ones you need)', H2),
+     table([('bash day24.sh site', 'MAIN DAILY COMMAND. Reads today\'s new results of all 24 sets from the 4 sites, shows the table '
+                                   '(Set, Name, After, Result PASS/miss with rank, 40 numbers) and "Passes today: N of 24", emails it, '
+                                   'opens WhatsApp with it ready, then asks "Switch to Team A? (y/n)". Run it as often as you like - '
+                                   'each run only adds results that are new. When all 24 are in, the next day\'s lists are made by itself.'),
+            ('bash day24.sh', 'Shows today\'s table on screen (lists and the results so far). Sends nothing.'),
+            ('bash day24.sh 2026-12-03', 'Shows that day\'s table on screen.'),
+            ('bash day24.sh score 2026-12-03 "set 22: 45"', 'Record result(s) yourself - one set ("set 22: 45"), several ("07=12 10=34") or '
+                                   'all 24 in order (Set 01 first, ** = no result). Your result is used if a site differs. Then shows, '
+                                   'sends and asks the Team A question, like "site".'),
+            ('bash day24.sh teamA', 'Shows Team A\'s table for today (its own 40 numbers, PASS/miss, Team A passes) and sends it too.'),
+            ('bash day24.sh tally', 'Passes per day so far - live and Team A side by side.'),
+            ('bash day24.sh send', 'Sends today\'s table again (email + WhatsApp). Add a date to send another day.')], W),
+     Spacer(1, 8), Paragraph('2. Where the 24 sets come from (read automatically)', H2),
+     table([('dpbossss.com', '02 Sridevi, 04 Maharani, 05 Time Bazar, 06 Madhur Day, 08 Milan Day, 09 Rajdhani Day, 11 Supreme Day, '
+                             '12 Kalyan, 13 Maharani Day, 14 Sridevi Night, 15 Madhur Night, 18 Night Time Bazar, 19 Milan Night, '
+                             '20 Rajdhani Night, 21 Kalyan Night, 23 Main Bazar, 24 Maharani Night'),
+            ('sattamatkajodi.com', '01 Raja Rani Morning, 03 Star Morning, 17 Supreme Night'),
+            ('madhurresult.live', '07 Raja Rani Day, 10 Star Day, 16 Star Night'),
+            ('sattamatka.email', '22 Raja Rani Night'),
+            ('Safety', 'A site result is taken only where our latest 12 results are found exactly once on the site. Otherwise it warns '
+                       'and adds nothing - then send that set yourself with "score". A result already in the chart is never added twice.')], W),
+     Spacer(1, 8), Paragraph('3. Extra charts (Team A main list; not part of the university 24)', H2),
+     Paragraph('Mahadevi Night, Super King Night, Super King, Milan Bazar Morning, Meena Bazar, Milan Bazar Day, Gama Morning - read '
+               'from dpbossss.com and shown under the 24 in the table, email and WhatsApp, with "Extra charts, Team A: N of 7 passed".', N),
+     PageBreak(), Paragraph('4. Advanced commands (python3 tools/day24.py ...)', H2),
+     table([('python3 tools/day24.py site [DAY]', 'Read the 24 sets from the sites and show the table (no sending, no question).'),
+            ('python3 tools/day24.py show [DAY]', 'Show the live table (with the extra charts).'),
+            ('python3 tools/day24.py showA [DAY]', 'Show the Team A table (makes Team A lists for that day if missing).'),
+            ('python3 tools/day24.py score DAY "..."', 'Record results (same forms as day24.sh score), no sending.'),
+            ('python3 tools/day24.py make DAY', 'Make the 40-number lists (live + Team A + extra charts) for DAY from the charts as they are now. '
+                                                'Normally automatic once all 24 results of the previous day are in.'),
+            ('python3 tools/day24.py extra [DAY]', 'Re-read the 7 extra charts from the site and remake their lists for DAY.'),
+            ('python3 tools/day24.py tally', 'Rebuild and print the passes-per-day tracker (day24/tracker.md).'),
+            ('python3 tools/day24.py status', 'Each set: number of results and its last 3 results; which days have lists.'),
+            ('python3 tools/day24.py sync 05 "rows"', 'Catch-up: paste a set\'s last rows; adds only the new results (needs 3+ matching cells).'),
+            ('python3 tools/day24.py add 05 12 34', 'Append results to set 05 directly, no checks (rarely needed).'),
+            ('python3 tools/day24_send.py [DAY] [--teamA] [--dry]', 'Send a day\'s table by email + WhatsApp; --teamA sends Team A\'s table; '
+                                                                   '--dry only shows what would be sent.'),
+            ('python3 tools/day24_guide.py', 'Rebuild this PDF guide.')], W),
+     Spacer(1, 8), Paragraph('5. Sending settings (private, on this laptop only)', H2),
+     table([('nano ~/.config/day24/send.env', 'WHATSAPP_NUMBER, MAIL_TO, MAIL_USER, MAIL_APP_PASSWORD (16-letter Gmail app password), '
+                                               'CALLMEBOT_APIKEY (optional: fills = WhatsApp sent automatically; empty = WhatsApp opens with the '
+                                               'message ready and you press Send). Never paste the password in chat.')], W),
+     Spacer(1, 8), Paragraph('6. Laptop and long jobs', H2),
+     table([('bash ~/.cache/datascinceanal/new/status.sh', 'Shows the state of long background tests (build, results). Read only.'),
+            ('bash ~/.cache/datascinceanal/travel.sh', 'Before carrying the laptop while a long test runs: removes the sleep blocks and puts '
+                                                       'the laptop to sleep safely (work pauses, nothing lost).'),
+            ('bash ~/.cache/datascinceanal/home.sh', 'After opening it again: puts the sleep blocks back for tests still running, shows status.'),
+            ('git pull', 'Before using the commands locally, if work was done in another session.')], W),
+     Spacer(1, 8), Paragraph('7. What the numbers mean', H2),
+     Paragraph('A set PASSES when its result is one of its 40 numbers. Target: 18+ of 24 a day. With 40 numbers chance alone gives about '
+               '9.6 a day; SUPREME-40 averaged about 10.7 in fair tests (Sets 1-24, hide-and-test). Team A is shown side by side; live '
+               'SUPREME-40 stays the main model for the 24 sets. No result is ever promised.', N)]
+SimpleDocTemplate(OUT, pagesize=A4, leftMargin=36, rightMargin=36, topMargin=36, bottomMargin=36, title='DAY-24 Commands Guide').build(S)
+print(OUT)

@@ -69,34 +69,39 @@ def make(day):
     print(f'## SUPREME-40 lists for day {day} (next result of each set)\n\n| Set | after | 40 numbers (ascending) |\n|---|---|---|')
     for s in SETS: print(f"| {s} | {out[s]['after']} | {' '.join(f'{v:02d}' for v in sorted(out[s]['list']))} |")
 def score(day, txt):
-    L = json.load(open(f'{LI}/{day}.json')); got = dict(re.findall(r'(\d{1,2})\s*=\s*(\d{1,2}|\*\*)', txt)); got = {f'{int(k):02d}': v for k, v in got.items()}
-    if not got:                                                   # 24 results in sequence, Set 01 first
+    """Record results for DAY (one set, some sets or all 24 in sequence); updates the table and the tally.
+    The next day's lists are made once all 24 sets of DAY have a result."""
+    L = json.load(open(f'{LI}/{day}.json'))
+    got = {f'{int(k):02d}': v for k, v in re.findall(r'(?:set\s*)?(\d{1,2})\s*[=:]\s*(\d{1,2}|\*\*)', txt, re.I)}
+    if not got:
         seq = re.findall(r'\d{1,2}|\*\*', txt)
-        if len(seq) != 24: sys.exit(f'need 24 results in order (Set 01 ... Set 24), got {len(seq)}')
-        got = {s: v for s, v in zip(SETS, seq)}
-    for s in list(got):                                           # a set already a day ahead: same result -> already in
-        if L[s].get('known') and got[s] != '**' and int(got[s]) == int(L[s]['result']): del got[s]
-    rowsout, p = [], 0
-    for s in SETS:
-        if s not in got and L[s].get('known'):                      # result already in the chart (set ahead by a day)
-            v = int(L[s]['result']); lst = L[s]['list']; hit = v in lst; p += hit
-            rowsout.append((s, f'{v:02d}', (f'PASS (rank {lst.index(v) + 1})' if hit else 'miss') + ' (already in)')); continue
-        if s not in got: rowsout.append((s, '-', 'no result')); continue
-        v = got[s]
-        if v == '**': rowsout.append((s, '**', 'no result (blank)')); append(s, ['**']); continue
-        v = int(v); lst = L[s]['list']; hit = v in lst; p += hit
-        rowsout.append((s, f'{v:02d}', f'PASS (rank {lst.index(v) + 1})' if hit else 'miss')); append(s, [v])
-    for r in rowsout:
-        if r[1] != '-': L[r[0]]['result'] = r[1]
+        if len(seq) != 24: sys.exit(f'need "NN=result" pairs or 24 results in order (Set 01 ... Set 24), got {len(seq)}')
+        got = dict(zip(SETS, seq))
+    for s, v in got.items():
+        v = v if v == '**' else f'{int(v):02d}'
+        r = L[s]
+        if r.get('known'):                                        # already in the chart (set a day ahead)
+            if v != f"{int(r['result']):02d}": print(f'set {s}: today already has {r["result"]} (in the chart) - {v} ignored')
+            continue
+        if r.get('result') is not None:
+            if r['result'] != v: print(f'set {s}: already recorded {r["result"]} - {v} ignored (fix by hand if needed)')
+            continue
+        r['result'] = v; append(s, [v])
     json.dump(L, open(f'{LI}/{day}.json', 'w'), indent=0)
-    n = sum(1 for r in rowsout if r[2].startswith(('PASS', 'miss')))
-    hdr = not os.path.exists(f'{D}/tracker.md')
-    with open(f'{D}/tracker.md', 'a') as fh:
-        if hdr: fh.write('# DAY-24 TRACKER: SUPREME-40 passes per day (target 18+ of 24; chance 9.6)\n\n| Day | passes | of sets scored | passing sets |\n|---|---|---|---|\n')
-        fh.write(f"| {day} | **{p}** | {n} | {' '.join(r[0] for r in rowsout if r[2].startswith('PASS'))} |\n")
-    print(f'## Day {day}: **{p} of {n}** sets passed (target 18+ of 24; chance with 40 numbers about 9.6)\n\n| Set | result | SUPREME-40 |\n|---|---|---|')
-    for r in rowsout: print(f'| {r[0]} | {r[1]} | {r[2]} |')
-    print('\n' + open(f'{D}/tracker.md').read())
+    tally(); show(day)
+    if all(L[s].get('result') is not None for s in SETS):
+        nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+        if not os.path.exists(f'{LI}/{nxt}.json'): print(f'\nAll 24 in - making the lists for {nxt} ...\n'); make(nxt)
+def tally():
+    rows_ = []
+    for f in sorted(glob.glob(f'{LI}/20??-??-??.json')):
+        T = json.load(open(f)); day = os.path.basename(f)[:-5]
+        sc = [(s, int(T[s]['result']) in T[s]['list']) for s in SETS if T[s].get('result') not in (None, '**')]
+        if sc: rows_.append(f"| {day} | **{sum(h for _, h in sc)}** | {len(sc)} | {' '.join(s for s, h in sc if h)} |")
+    head = open(f'{D}/tracker.md').read().split('| Day |')[0] if os.path.exists(f'{D}/tracker.md') else ''
+    keep = [l for l in (open(f'{D}/tracker.md').read().splitlines() if os.path.exists(f'{D}/tracker.md') else []) if l.startswith('| check')]
+    open(f'{D}/tracker.md', 'w').write('# DAY-24 TRACKER: SUPREME-40 passes per day (target 18+ of 24; chance with 40 numbers about 9.6)\n\n'
+        '| Day | passes | of sets scored | passing sets |\n|---|---|---|---|\n' + '\n'.join(keep + rows_) + '\n')
 def show(day):
     T = json.load(open(f'{LI}/{day}.json'))
     print(f"## Day {day}: SUPREME-40 lists (40 numbers) and results\n\n| Set | After | Today's result | 40 numbers (ascending) |\n|---|---|---|---|")
@@ -122,4 +127,4 @@ if __name__ == '__main__':
     elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
     elif a[0] == 'make': make(a[1] if len(a) > 1 else today)
     elif a[0] == 'score':
-        score(a[1], ' '.join(a[2:])); show(a[1]); nxt = (datetime.date.fromisoformat(a[1]) + datetime.timedelta(days=1)).isoformat(); print(); make(nxt)
+        score(a[1], ' '.join(a[2:]))

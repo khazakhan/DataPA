@@ -43,8 +43,11 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-03 - new
             ('sattamatkajodi.com', '01 Raja Rani Morning, 03 Star Morning, 17 Supreme Night'),
             ('madhurresult.live', '07 Raja Rani Day, 10 Star Day, 16 Star Night'),
             ('sattamatka.email', '22 Raja Rani Night'),
-            ('Safety', 'A site result is taken only where our latest 12 results are found exactly once on the site. Otherwise it warns '
-                       'and adds nothing - then send that set yourself with "score". A result already in the chart is never added twice.')], W),
+            ('Safety', 'A site result is taken only where our latest 12 results are found exactly once on the page. Otherwise nothing is '
+                       'added. A result already in the chart is never added twice.'),
+            ('Backups', 'If a site refuses, redirects or serves a different chart, the page is re-read up to 3 times, then a BACKUP site is '
+                        'tried (14 sets have one: 02 04 05 06 08 09 11 12 14 15 19 20 21 23). Sets 13, 18, 24 have no backup: if their '
+                        'site keeps failing you get one warning email - send that result with: bash day24.sh score DAY "set 18: RR".')], W),
      Spacer(1, 8), Paragraph('3. Extra charts (Team A main list; not part of the university 24)', H2),
      Paragraph('Mahadevi Night, Super King Night, Super King, Milan Bazar Morning, Meena Bazar, Milan Bazar Day, Gama Morning - read '
                'from dpbossss.com and shown under the 24 in the table, email and WhatsApp, with "Extra charts, Team A: N of 7 passed".', N),

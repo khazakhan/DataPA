@@ -66,6 +66,6 @@ def whatsapp():
     subprocess.Popen(['xdg-open', url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return 'whatsapp: opened WhatsApp with the message ready - press Send'
 if DRY: print('--- message starts ---\n' + '\n'.join(text.splitlines()[:8]) + '\n--- ---')
-for f in (mail, whatsapp):
+for f in ((mail,) if '--mail-only' in sys.argv else (mail, whatsapp)):
     try: print(f())
     except Exception as e: print(f'{f.__name__}: FAILED - {e}')

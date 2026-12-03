@@ -250,12 +250,35 @@ def status():
     have = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/*.json'))
     print(f'lists made for: {", ".join(have) or "none"}\n\n| Set | results | last 3 |\n|---|---|---|')
     for s in SETS: r = results(s); print(f'| {s} | {len(r)} | {" ".join(r[-3:])} |')
+def cron():
+    """Hourly (crontab): read the sites, close yesterday at a new day, make today's lists, email the table if anything changed."""
+    import hashlib, contextlib, io
+    now = datetime.datetime.now(); today = now.date().isoformat()
+    days = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/20??-??-??.json'))
+    if not os.path.exists(f'{LI}/{today}.json'):
+        prev = [d for d in days if d < today]
+        if prev:
+            p = prev[-1]; score(p, 'site')                                   # last chance for late results
+            T = json.load(open(f'{LI}/{p}.json'))
+            left = [s for s in SETS if T[s].get('result') is None]
+            if left and now.hour >= 6: print(f'closing {p}: no result for sets {" ".join(left)}'); score(p, ' '.join(f'{s}=**' for s in left))
+        if not os.path.exists(f'{LI}/{today}.json') and now.hour >= 6: print(f'making the lists for {today}'); make(today)
+    day = today if os.path.exists(f'{LI}/{today}.json') else (days[-1] if days else None)
+    if not day: return
+    score(day, 'site')
+    T = json.load(open(f'{LI}/{day}.json'))
+    sig = hashlib.md5(json.dumps([day, [T[s].get('result') for s in SETS], [v.get('result') for v in T.get('extras', {}).values()]]).encode()).hexdigest()
+    st = f'{D}/cron_last_mail.txt'
+    if os.path.exists(st) and open(st).read() == sig: print(f'{now:%H:%M} {day}: nothing new - no mail'); return
+    r = subprocess.run([sys.executable, 'tools/day24_send.py', day, '--mail-only'], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip())
+    if 'sent' in r.stdout: open(st, 'w').write(sig)
 if __name__ == '__main__':
     a = sys.argv[1:]; today = datetime.date.today().isoformat()
     if not a or a[0] == 'status': status()
     elif a[0] == 'add': append(f'{int(a[1]):02d}', a[2:]); print(f'set {int(a[1]):02d}: now ends', ' '.join(results(f"{int(a[1]):02d}")[-5:]))
     elif a[0] == 'sync': print(sync(f'{int(a[1]):02d}', ' '.join(a[2:])))
     elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
+    elif a[0] == 'cron': print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M}'); cron()
     elif a[0] == 'tally': tally(); print(open(f'{D}/tracker.md').read())
     elif a[0] == 'site': score(a[1] if len(a) > 1 else today, 'site')
     elif a[0] == 'extra': make_extra(a[1] if len(a) > 1 else today); show_extra(a[1] if len(a) > 1 else today)

@@ -262,6 +262,26 @@ def final_mail(day):
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     r = subprocess.run([sys.executable, 'tools/day24_final.py', day], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
     if 'sent' in r.stdout: open(flag, 'w').write(datetime.datetime.now().isoformat())
+def alert(lines, day):
+    """Email a short warning once per distinct problem (site not read, results not lining up, a differing result)."""
+    import hashlib, smtplib
+    from email.message import EmailMessage
+    lines = [l for l in lines if l.strip()]
+    if not lines: return
+    sig = hashlib.md5(('\n'.join(sorted(lines)) + day).encode()).hexdigest(); f = f'{D}/alerted.txt'
+    seen = open(f).read().split() if os.path.exists(f) else []
+    if sig in seen: return
+    cfg = {}
+    for l in open(os.path.expanduser('~/.config/day24/send.env')):
+        if '=' in l and not l.strip().startswith('#'): k, v = l.split('=', 1); cfg[k.strip()] = v.strip()
+    m = EmailMessage(); m['Subject'] = f'⚠️ DAY-24 CHECK NEEDED – {day}: {len(lines)} problem(s)'; m['From'] = cfg['MAIL_USER']; m['To'] = cfg['MAIL_TO']
+    m.set_content('The automatic check could not use some results. Please look at these sets (or send their result yourself):\n\n'
+                  + '\n'.join(lines) + '\n\nTo send a result yourself:  cd ~/DataScinceAnal && bash day24.sh score ' + day + ' "set NN: RR"')
+    try:
+        with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp: smtp.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); smtp.send_message(m)
+        open(f, 'a').write(sig + '\n'); print('alert mailed:', lines)
+    except Exception as e: print('alert NOT mailed:', e)
+def problems(out): return [l.strip() for l in out.splitlines() if ('⚠️' in l or 'not read' in l or 'could not read' in l)]
 def watch():
     """Every 5 minutes (timer): only while the newest day is not complete - read the sites; the moment all 24 are in, send the final email."""
     days = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/20??-??-??.json'))
@@ -269,7 +289,9 @@ def watch():
         T = json.load(open(f'{LI}/{day}.json'))
         if os.path.exists(f'{D}/mailed_final_{day}'): continue
         if any(T[s].get('result') is None for s in SETS):
-            with contextlib.redirect_stdout(io.StringIO()): score(day, 'site')
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf): score(day, 'site')
+            alert(problems(buf.getvalue()), day)
             T = json.load(open(f'{LI}/{day}.json'))
         if all(T[s].get('result') is not None for s in SETS):
             print(f'{datetime.datetime.now():%H:%M} {day} complete - final email'); final_mail(day)
@@ -289,7 +311,9 @@ def cron():
         if not os.path.exists(f'{LI}/{today}.json') and now.hour >= 6: print(f'making the lists for {today}'); make(today)
     day = today if os.path.exists(f'{LI}/{today}.json') else (days[-1] if days else None)
     if not day: return
-    score(day, 'site')
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): score(day, 'site')
+    print(buf.getvalue()); alert(problems(buf.getvalue()), day)
     T = json.load(open(f'{LI}/{day}.json'))
     if all(T[s].get('result') is not None for s in SETS): final_mail(day)        # day complete -> the neat final email, once
     sig = hashlib.md5(json.dumps([day, [T[s].get('result') for s in SETS], [v.get('result') for v in T.get('extras', {}).values()]]).encode()).hexdigest()

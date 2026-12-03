@@ -10,3 +10,4 @@ day24/cron_last_mail.txt
 day24/mailed_final_*
 day24/watch.log
 day24/.lock
+day24/alerted.txt

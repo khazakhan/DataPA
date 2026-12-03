@@ -86,12 +86,15 @@ def site_update(day):
         for o in json.load(open(f'{D}/app_order.json')):
             if o.get('close'): closes[o['set']] = datetime.datetime.strptime(f"{day} {o['close']}", '%Y-%m-%d %I:%M %p')
     except Exception: pass
+    lf = f'{D}/last_fetch.json'; last = json.load(open(lf)) if os.path.exists(lf) else {}; now = datetime.datetime.now()
     for s, slug in SITE_SETS.items():
         r = T[s]
         if r.get('result') is not None: continue
-        if s in closes and datetime.datetime.now() < closes[s]: continue        # its game has not closed yet today
+        if s in closes and now < closes[s]: continue                             # its game has not closed yet today
+        if s in last and (now - datetime.datetime.fromisoformat(last[s])).total_seconds() < 15 * 60: continue   # at most every 15 min
+        last[s] = now.isoformat(); json.dump(last, open(lf, 'w'))
         mine = results(s)[:r['n_results']]; key = mine[-12:]; why = []; nxt = None
-        for src in [slug] * 3 + ([BACKUP[s]] * 2 if s in BACKUP else []):     # a site sometimes serves another chart: re-read before giving up
+        for src in ([BACKUP[s]] * 2 + [slug] * 2) if s in BACKUP else [slug] * 3:   # backup first (spares dpbossss); re-read a page that serves another chart
             try: cells = [v for row in site_rows(src) for v in row]
             except Exception as e: why.append(f'{src.split("/")[-1]}: {e}'); continue
             pos = [i for i, v in enumerate(cells) if re.fullmatch(r'\d\d', v)]; site = [cells[i] for i in pos]
@@ -169,7 +172,7 @@ def make(day):
     subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
     print(f'## SUPREME-40 lists for day {day} (next result of each set)\n\n| Set | after | 40 numbers (ascending) |\n|---|---|---|')
     for s in SETS: print(f"| {s} | {out[s]['after']} | {' '.join(f'{v:02d}' for v in sorted(out[s]['list']))} |")
-def score(day, txt):
+def score(day, txt, quiet=False):
     """Record results for DAY (one set, some sets or all 24 in sequence); updates the table and the tally.
     The next day's lists are made once all 24 sets of DAY have a result."""
     L = json.load(open(f'{LI}/{day}.json'))
@@ -197,7 +200,8 @@ def score(day, txt):
             r['result'] = have[r['n_results']] if v != '**' else v; continue
         r['result'] = v; append(s, [v])
     json.dump(L, open(f'{LI}/{day}.json', 'w'), indent=0)
-    tally(); show(day)
+    tally()
+    if not quiet: show(day)
     if all(L[s].get('result') is not None for s in SETS):
         nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
         if not os.path.exists(f'{LI}/{nxt}.json'): print(f'\nAll 24 in - making the lists for {nxt} ...\n'); make(nxt)
@@ -213,8 +217,11 @@ def make_extra(day):
 def score_extra(day):
     """The site is the record: the extra chart's result for DAY = the first result after the ones its list was made from."""
     T = json.load(open(f'{LI}/{day}.json')); X = T.get('extras', {}); changed = False
+    lf = f'{D}/last_fetch.json'; last = json.load(open(lf)) if os.path.exists(lf) else {}; now = datetime.datetime.now()
     for x, r in X.items():
         if r.get('result') is not None: continue
+        if x in last and (now - datetime.datetime.fromisoformat(last[x])).total_seconds() < 30 * 60: continue   # extra charts: at most every 30 min
+        last[x] = now.isoformat(); json.dump(last, open(lf, 'w'))
         try: fetch_extra(x)
         except Exception as e: print(f'extra {x}: site not read - {e}'); continue
         res = results(x)
@@ -330,7 +337,7 @@ def watch():
         if os.path.exists(f'{D}/mailed_final_{day}'): continue
         if any(T[s].get('result') is None for s in SETS):
             buf = io.StringIO()
-            with contextlib.redirect_stdout(buf): score(day, 'site')
+            with contextlib.redirect_stdout(buf): score(day, 'site', quiet=True)
             alert(problems(buf.getvalue()), day)
             T = json.load(open(f'{LI}/{day}.json'))
         if all(T[s].get('result') is not None for s in SETS):

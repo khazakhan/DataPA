@@ -1,0 +1,219 @@
+loaded 1
+loaded 2
+loaded 3
+loaded 4
+loaded 5
+loaded 6
+loaded 7
+loaded 8
+loaded 9
+loaded 10
+loaded 11
+loaded 12
+loaded 13
+loaded 14
+loaded 15
+loaded 16
+loaded 17
+loaded 18
+loaded 19
+loaded 20
+loaded 21
+loaded 22
+loaded 23
+loaded 24
+loaded 25
+loaded 26
+loaded 27
+loaded 28
+loaded 29
+loaded 30
+loaded 31
+loaded 32
+loaded 33
+loaded 34
+loaded 35
+loaded 36
+loaded 37
+loaded 38
+loaded 39
+loaded 40
+loaded 41
+loaded 42
+loaded 43
+loaded 44
+loaded 45
+loaded 46
+loaded 47
+loaded 48
+loaded 49
+loaded 50
+loaded 51
+loaded 52
+loaded 53
+loaded 54
+loaded 55
+loaded 56
+loaded 57
+loaded 58
+loaded 59
+loaded 60
+loaded 61
+loaded 62
+loaded 63
+loaded 64
+loaded 65
+loaded 66
+loaded 67
+loaded 68
+loaded 69
+loaded 70
+loaded 71
+loaded 72
+loaded 73
+loaded 74
+loaded 75
+loaded 76
+loaded 77
+loaded 78
+loaded 79
+loaded 80
+loaded 81
+loaded 82
+loaded 83
+loaded 84
+loaded 85
+loaded 86
+loaded 87
+loaded 88
+loaded 89
+loaded 90
+loaded 91
+loaded 92
+loaded 93
+loaded 94
+loaded 95
+loaded 96
+loaded 97
+loaded 98
+loaded 99
+loaded 100
+loaded 101
+loaded 102
+loaded 103
+loaded 104
+loaded 105
+loaded 106
+loaded 107
+loaded 108
+loaded 109
+loaded 110
+loaded 111
+loaded 112
+loaded 113
+loaded 114
+loaded 115
+loaded 116
+loaded 117
+loaded 118
+loaded 119
+loaded 120
+loaded 121
+loaded 122
+loaded 123
+loaded 124
+loaded 125
+loaded 126
+loaded 127
+loaded 128
+loaded 129
+loaded 130
+loaded 131
+loaded 132
+loaded 133
+loaded 134
+loaded 135
+loaded 136
+loaded 137
+loaded 138
+loaded 139
+loaded 140
+loaded 141
+loaded 142
+loaded 143
+loaded 144
+loaded 145
+loaded 146
+loaded 147
+loaded 148
+loaded 149
+loaded 150
+loaded 151
+loaded 152
+loaded 153
+loaded 154
+loaded 155
+loaded 156
+loaded 157
+loaded 158
+loaded 159
+loaded 160
+loaded 161
+loaded 162
+loaded 163
+loaded 164
+loaded 165
+pool A done
+pools B done
+one pool: 43.35% pass with 40 (chance 40%, z +18.4, 72664 test rounds)
+3 same-kind pools: 42.47% pass with 40 (chance 40%, z +13.6, 72664 test rounds)
+  kind 1 (55 charts) A: 43.31%
+  kind 1 (55 charts) B: 41.99%
+  kind 2 (55 charts) A: 43.00%
+  kind 2 (55 charts) B: 42.86%
+  kind 3 (55 charts) A: 44.19%
+  kind 3 (55 charts) B: 43.25%
+best 20 by T1: confirm on T2 51.88%
+best 40 by T1: confirm on T2 46.64%
+worst 40 by T1: confirm on T2 41.58%
+EDRPASS charts (beat 40% in both halves, ranked by weaker half):
+ 1 tara-mumbai-night          T1 500/601  T2 470/602  = 80.6%
+ 2 star-tara-night            T1 70/142  T2 73/143  = 50.2%
+ 3 money-bazar                T1 32/64  T2 35/65  = 51.9%
+ 4 mangal-day                 T1 67/136  T2 77/137  = 52.7%
+ 5 shagun                     T1 101/210  T2 124/210  = 53.6%
+ 6 country-bazar              T1 156/326  T2 159/326  = 48.3%
+ 7 main-mumbai-night          T1 53/110  T2 54/110  = 48.6%
+ 8 milan-bazar-day            T1 91/193  T2 92/193  = 47.4%
+ 9 sitara-bazar               T1 53/94  T2 45/95  = 51.9%
+10 milan-bazar-night          T1 295/338  T2 157/339  = 66.8%
+11 radha-mumbai-day           T1 32/63  T2 30/64  = 48.8%
+12 mahadevi                   T1 89/194  T2 90/195  = 46.0%
+13 andhra-night               T1 97/204  T2 94/205  = 46.7%
+14 sridevi                    T1 212/454  T2 207/454  = 46.1%
+15 milan-morning              T1 174/373  T2 169/373  = 46.0%
+16 bombay-day                 T1 134/296  T2 136/296  = 45.6%
+17 worli-morning              T1 65/143  T2 74/143  = 48.6%
+18 jay-shree-day              T1 164/350  T2 158/350  = 46.0%
+19 worli-mumbai-day           T1 182/402  T2 181/402  = 45.1%
+20 night-janta                T1 47/104  T2 56/105  = 49.3%
+21 durga-night                T1 55/122  T2 58/123  = 46.1%
+22 diamond-night              T1 135/301  T2 138/301  = 45.3%
+23 kaali                      T1 133/285  T2 128/286  = 45.7%
+24 central-mumbai             T1 76/141  T2 63/141  = 49.3%
+25 kirti                      T1 39/86  T2 39/87  = 45.1%
+26 main-sridevi               T1 89/183  T2 82/184  = 46.6%
+27 kamdhenu-night             T1 77/173  T2 85/174  = 46.7%
+28 metro                      T1 90/194  T2 86/194  = 45.4%
+29 chandni-morning            T1 56/117  T2 52/117  = 46.2%
+30 new-ratan-day              T1 40/82  T2 37/83  = 46.7%
+31 teen-patti                 T1 138/313  T2 144/313  = 45.0%
+32 ntr-morning                T1 112/254  T2 117/254  = 45.1%
+33 kalyan-sridevi             T1 77/174  T2 77/175  = 44.1%
+34 bombay-night               T1 85/194  T2 106/195  = 49.1%
+35 super-time                 T1 131/300  T2 136/301  = 44.4%
+36 meena-morning              T1 91/197  T2 86/197  = 44.9%
+37 rajdhani-day               T1 264/600  T2 261/600  = 43.8%
+38 srilaxmi-day               T1 85/196  T2 86/197  = 43.5%
+39 prabhat-night              T1 73/139  T2 60/139  = 47.8%
+40 maharani                   T1 124/289  T2 129/289  = 43.8%

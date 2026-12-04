@@ -17,6 +17,9 @@ nice_name = lambda key: key.split('_', 1)[1].replace('-', ' ').title() + (' (dpb
 def pick_for(digits):
     M = pickle.load(open('spl/spl_final.pkl', 'rb')) if not hasattr(pick_for, 'M') else pick_for.M; pick_for.M = M
     *_, (t, X) = MOD.feats(digits, start=len(digits)); return int(np.argmax(M.predict_proba(X)[:, 1]))
+def top40_for(digits):
+    pick_for(digits); *_, (t, X) = MOD.feats(digits, start=len(digits)); return sorted(int(v) for v in np.argsort(-pick_for.M.predict_proba(X)[:, 1])[:40])
+EDR = lambda: json.load(open('spl/edrpass_list.json'))['edrpass'][:20] if os.path.exists('spl/edrpass_list.json') else []   # EDRPASS 20 (user 2026-12-04)
 def dayfile(day):
     f = f'{DD}/{day}.json'; return json.load(open(f)) if os.path.exists(f) else {}
 def run():
@@ -38,10 +41,13 @@ def run():
                         r = tok[pos[0]]
                         if r == '**': o['tail'] = (tail + ['**'])[-12:]      # closed day: same pick waits for the next result
                         else:
-                            D = changed.setdefault(dpday, dayfile(dpday)); D[key] = dict(name=nice_name(key), pick=o['pick'], result=r, ok=int(r) == o['pick'], made=o['made']); P.pop(key)
+                            D = changed.setdefault(dpday, dayfile(dpday)); D[key] = dict(name=nice_name(key), pick=o['pick'], result=r, ok=int(r) == o['pick'], made=o['made'])
+                            if 'top40' in o: D[key].update(top40=o['top40'], ok40=int(r) in o['top40'])
+                            P.pop(key)
                 if key not in P:
                     dig = [int(x) for x in tok if x.isdigit()]
                     if len(dig) >= 100: P[key] = dict(pick=pick_for(dig), tail=tok[-12:], made=now.strftime('%Y-%m-%d %H:%M'), after=f'{dig[-1]:02d}')
+                    if key in P and key[3:] in EDR(): P[key]['top40'] = top40_for(dig)
             else:
                 if len(tok) < 3: continue
                 open(f'spl/charts/{key}.txt', 'w').write('\n'.join(tok) + '\n')
@@ -65,10 +71,10 @@ def summary(day):
     dpn = sum(k.startswith('dp_') for k in D); dpp = sum(v['ok'] for k, v in D.items() if k.startswith('dp_'))
     return D, n, p, dpn, dpp
 def tracker():
-    L = ['# SPL tracker (one number per chart; chance 1% = about 1 pass per 100 charts)', '', '| Day | Charts with a result | SPL passes | STRONG 40 passes | dpboss passes | lottoluck passes | chance expects |', '|---|---|---|---|---|---|---|']
+    L = ['# SPL tracker (one number per chart; chance 1% = about 1 pass per 100 charts)', '', '| Day | Charts with a result | SPL passes | STRONG 40 passes | EDRPASS 20 (40 numbers) | dpboss passes | lottoluck passes | chance expects |', '|---|---|---|---|---|---|---|---|']
     ST = [x['chart'] for x in json.load(open('spl/strong.json'))] if os.path.exists('spl/strong.json') else []
     for f in sorted(os.listdir(DD)):
-        day = f[:-5]; D, n, p, dpn, dpp = summary(day); L.append(f'| {day} | {n} | **{p}** | {sum(1 for k in ST if D.get(k, {}).get("ok"))} of {sum(1 for k in ST if k in D)} | {dpp} of {dpn} | {p - dpp} of {n - dpn} | {n / 100:.1f} |')
+        day = f[:-5]; D, n, p, dpn, dpp = summary(day); e1 = sum(1 for c in EDR() if D.get('dp_' + c, {}).get('ok40')); e2 = sum(1 for c in EDR() if 'top40' in D.get('dp_' + c, {})); L.append(f'| {day} | {n} | **{p}** | {sum(1 for k in ST if D.get(k, {}).get("ok"))} of {sum(1 for k in ST if k in D)} | {e1} of {e2} | {dpp} of {dpn} | {p - dpp} of {n - dpn} | {n / 100:.1f} |')
     open('spl/tracker.md', 'w').write('\n'.join(L) + '\n')
 def html_section(day):
     """SPL block for the DAY-24 final email: DAY's scored charts (passes first) + the open picks."""
@@ -96,6 +102,23 @@ def html_section(day):
         t5 += (f'<tr style="background:{"#c9efc9" if v and v["ok"] else "#fffbea"}"><td {td}>⭐⭐⭐ {i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td>'
                f'<td {td}>{f"{v[chr(112)+chr(105)+chr(99)+chr(107)]:02d} → {v[chr(114)+chr(101)+chr(115)+chr(117)+chr(108)+chr(116)]} <b>{chr(80)+chr(65)+chr(83)+chr(83) if v[chr(111)+chr(107)] else chr(109)+chr(105)+chr(115)+chr(115)}</b>" if v else "waiting"}</td>'
                f'<td {td}>{o["after"] if o else "-"}</td><td {td}><b style="font-size:18px">{f"{o[chr(112)+chr(105)+chr(99)+chr(107)]:02d}" if o else "-"}</b></td><td {td}>{x["rate"]}% ({x["hits"]} hits in {x["rounds"]})</td><td {td}>{SURE[i - 1] if x["rate"] > 4 or i > 1 else SURE[1]}</td></tr>')
+    ER = EDR(); er = ''
+    for i, c in enumerate(ER, 1):
+        k = 'dp_' + c; v = D.get(k); o = P.get(k); RR = json.load(open('spl/edrpass.json')).get(c, {}).get('A', [0, 1, 0, 1]) if os.path.exists('spl/edrpass.json') else [0, 1, 0, 1]
+        rate = f'{100 * (RR[0] + RR[2]) / (RR[1] + RR[3]):.1f}% ({RR[0] + RR[2]} of {RR[1] + RR[3]})'
+        if v and 'top40' in v:
+            nums = ' '.join(f'<b style="background:#7ed37e">{x:02d}</b>' if x == int(v['result']) else f'{x:02d}' for x in v['top40']); res = f'<b>{v["result"]}</b>'; st = '<b>PASS</b>' if v['ok40'] else 'miss'
+        else: nums, res, st = '-', 'waiting', ''
+        nxt = ' '.join(f'{x:02d}' for x in o['top40']) if o and 'top40' in o else '-'
+        er += (f'<tr style="background:{"#c9efc9" if v and v.get("ok40") else "#fff"}"><td {td}>{i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td><td {td}>{rate}</td>'
+               f'<td {td}><span style="font-family:monospace;font-size:11px">{nums}</span></td><td {td}>{res}</td><td {td}>{st}</td><td {td}><span style="font-family:monospace;font-size:11px">{nxt}</span></td></tr>')
+    ep = sum(1 for c in ER if D.get('dp_' + c, {}).get('ok40')); en = sum(1 for c in ER if 'top40' in D.get('dp_' + c, {}))
+    edr = (f'<h2 style="margin-top:28px">EDRPASS 20 – charts that pass most often with 40 numbers: {ep} of {en} passed</h2>'
+           f'<p style="font-size:12px;color:#555">Chosen fairly: the 40-number list beat chance (40%) on each chart in BOTH halves of results it never trained on. '
+           f'As a group about 50% (chance 40%). Tara Mumbai Night about 80% (4 days in 5, steady in both halves). No chart passes every day.</p>'
+           f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#cfe2ff"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested pass rate (40)</b></td>'
+           f'<td {td}><b>40 numbers for {day} (result green)</b></td><td {td}><b>Result</b></td><td {td}></td><td {td}><b>Next 40 numbers</b></td></tr>{er}</table>')
+    etext = f'\n\nEDRPASS 20: {ep} of {en} passed\n' + '\n'.join(f'{i}. {nice_name("dp_" + c)}: next 40: ' + (' '.join(f'{x:02d}' for x in P["dp_" + c]["top40"]) if "top40" in P.get("dp_" + c, {}) else '-') for i, c in enumerate(ER, 1))
     top5 = (f'<h3 style="margin-top:18px">⭐⭐⭐ SPL TOP 5 – the *** charts for SPL</h3><table style="border-collapse:collapse;font-size:14px;border:2px solid #e0a800">'
             f'<tr style="background:#ffd966"><td {td}><b>***</b></td><td {td}><b>Chart</b></td><td {td}><b>SPL {day} → result</b></td><td {td}><b>Last result</b></td><td {td}><b>Next SPL</b></td><td {td}><b>Tested rate</b></td><td {td}><b>How sure</b></td></tr>{t5}</table>'
             f'<p style="font-size:12px;color:#555">One number still misses on most days, even on the best chart (Tara Mumbai Night: about 1 hit in 20 days).</p>')
@@ -109,7 +132,8 @@ def html_section(day):
     text = text.replace('\n', f'\nSPL STRONG 40: {sp} of {sn} passed\n' + '\n'.join(f'{i}. {nice_name(x["chart"])} ({x["rate"]}%): next SPL {P[x["chart"]]["pick"]:02d}' for i, x in enumerate(ST, 1) if x['chart'] in P) + '\n', 1) if False else text
     text += f'\n\nSPL STRONG 40: {sp} of {sn} passed\n' + '\n'.join(f'{i}. {nice_name(x["chart"])} ({x["rate"]}% tested): next SPL ' + (f'{P[x["chart"]]["pick"]:02d}' if x['chart'] in P else '-') for i, x in enumerate(ST, 1))
     text += '\n\n*** SPL TOP 5:\n' + '\n'.join(f'*** {i}. {nice_name(x["chart"])}: next SPL ' + (f'{P[x["chart"]]["pick"]:02d}' if x['chart'] in P else '-') + f' (tested {x["rate"]}%)' for i, x in enumerate(ST[:5], 1))
-    return head + top5 + stbl + '<h3>All charts</h3>' + tbl + nt, text
+    text = etext + text
+    return edr + head + top5 + stbl + '<h3>All charts</h3>' + tbl + nt, text
 if __name__ == '__main__':
     if sys.argv[1] == 'run': run()
     elif sys.argv[1] == 'show':

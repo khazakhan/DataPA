@@ -296,6 +296,9 @@ def final_mail(day):
     if os.path.exists(flag): return
     nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
+    try:                                                                # SPL: read all charts once, score + new picks (user 2026-12-04), shown in the final email
+        rs = subprocess.run([sys.executable, 'tools/spl_daily.py', 'run'], capture_output=True, text=True, timeout=2400); print(rs.stdout.strip(), rs.stderr.strip()[-300:])
+    except Exception as e: print('SPL run failed:', e)
     r = subprocess.run([sys.executable, 'tools/day24_final.py', day], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
     if 'sent' in r.stdout:
         open(flag, 'w').write(datetime.datetime.now().isoformat())
@@ -361,6 +364,11 @@ def cron():
     if day == today and now.hour >= 6 and not os.path.exists(f'{D}/mailed_entry_{today}'):   # morning entry sheet, once a day
         r = subprocess.run([sys.executable, 'tools/day24_entry.py', today], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
         if 'sent' in r.stdout: open(f'{D}/mailed_entry_{today}', 'w').write(now.isoformat())
+    if now.hour >= 6 and not os.path.exists(f'{D}/spl_morning_{today}'):        # SPL morning run: late night results + picks for every chart, once a day
+        open(f'{D}/spl_morning_{today}', 'w').write(now.isoformat())
+        try:
+            rs = subprocess.run([sys.executable, 'tools/spl_daily.py', 'run'], capture_output=True, text=True, timeout=2400); print(rs.stdout.strip(), rs.stderr.strip()[-300:])
+        except Exception as e: print('SPL run failed:', e)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf): score(day, 'site')
     print(buf.getvalue()); alert(problems(buf.getvalue()), day)

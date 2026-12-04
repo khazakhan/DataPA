@@ -1,0 +1,3 @@
+train rows 4230900 test rounds 72663
+LOGISTIC: TEST top-1 1.054% (z +1.5)  top-5 5.01% (chance 5%)
+HGB: TEST top-1 1.269% (z +7.3)  top-5 6.14% (chance 5%)

@@ -5877,7 +5877,8 @@
 43,
 96
 ],
-"rank_exact": true
+"rank_exact": true,
+"result": "73"
 },
 "21": {
 "after": "64",
@@ -6170,7 +6171,8 @@
 73,
 32
 ],
-"rank_exact": true
+"rank_exact": true,
+"result": "11"
 },
 "22": {
 "after": "06",
@@ -6757,7 +6759,8 @@
 33,
 64
 ],
-"rank_exact": true
+"rank_exact": true,
+"result": "47"
 },
 "24": {
 "after": "47",
@@ -7050,7 +7053,8 @@
 40,
 47
 ],
-"rank_exact": false
+"rank_exact": false,
+"result": "18"
 },
 "extras": {
 "X1": {
@@ -7499,7 +7503,8 @@
 3,
 74,
 7
-]
+],
+"result": "71"
 },
 "X6": {
 "name": "Milan Bazar Day",

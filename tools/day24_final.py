@@ -34,6 +34,9 @@ if N:
     nrows = ''.join(tr([s, d.NAMES.get(s, ''), N[s]['after'], f'<span style="font-family:monospace">{" ".join(f"{v:02d}" for v in sorted(N[s]["list"]))}</span>']) for s in d.SETS)
     nx = N.get('extras', {})
     nxrows = ''.join(tr([r['name'], r['after'], f'<span style="font-family:monospace">{" ".join(f"{v:02d}" for v in sorted(r["listA"]))}</span>']) for r in nx.values())
+try:
+    _sp = _u.spec_from_file_location('spl_daily', 'tools/spl_daily.py'); spl = _u.module_from_spec(_sp); _sp.loader.exec_module(spl); SPLH, SPLT = spl.html_section(DAY)
+except Exception as e: SPLH, SPLT = f'<p><i>SPL section not available ({e})</i></p>', ''
 html = f"""<div style="font-family:Arial,sans-serif;font-size:14px">
 <h2 style="margin:0">DAY-24 FINAL RESULT</h2><div style="font-size:16px;color:#444">{nice(DAY)}</div>
 <table style="margin:12px 0;border-collapse:collapse"><tr>
@@ -44,10 +47,11 @@ html = f"""<div style="font-family:Arial,sans-serif;font-size:14px">
 {f'<h3>Extra charts (Team A) – {xp} of {xn} passed</h3><table style="border-collapse:collapse">' + tr(['<b>Chart</b>', '<b>Result</b>', '<b>Team A</b>'], '#dfe8f5') + xrows + '</table>' if X else ''}
 {f'<h3 style="margin-top:22px">New lists for {nice(NXT)} (40 numbers each)</h3><table style="border-collapse:collapse">' + tr(['<b>Set</b>', '<b>Name</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nrows + '</table>' if N else '<p><i>Next day lists not made yet.</i></p>'}
 {f'<h3>Extra charts – new Team A lists for {nice(NXT)}</h3><table style="border-collapse:collapse">' + tr(['<b>Chart</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nxrows + '</table>' if N and N.get('extras') else ''}
+{SPLH}
 <p style="color:#777;font-size:12px">Sent automatically by your laptop (DAY-24). No result is promised.</p></div>"""
 text = f"DAY-24 FINAL RESULT - {nice(DAY)}\n{p} of {n} sets passed (Team A {pa}); target 18+\n\n" + '\n'.join(
     f'Set {s} {d.NAMES.get(s, "")}: {v} {st} {rk}' for s, v, st, rk, _ in res) + (f'\n\nNew lists for {nice(NXT)}:\n' + '\n'.join(
-    f'Set {s} {d.NAMES.get(s, "")} (after {N[s]["after"]}): ' + ' '.join(f'{v:02d}' for v in sorted(N[s]['list'])) for s in d.SETS) if N else '')
+    f'Set {s} {d.NAMES.get(s, "")} (after {N[s]["after"]}): ' + ' '.join(f'{v:02d}' for v in sorted(N[s]['list'])) for s in d.SETS) if N else '') + SPLT
 if DRY: print(subject); print(text[:600]); open(os.path.expanduser('~/.cache/day24_final_preview.html'), 'w').write(html); sys.exit()
 m = EmailMessage(); m['Subject'] = subject; m['From'] = cfg['MAIL_USER']; m['To'] = cfg['MAIL_TO']; m.set_content(text); m.add_alternative(html, subtype='html')
 with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp: smtp.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); smtp.send_message(m)

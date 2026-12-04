@@ -41,7 +41,7 @@ def run():
                         r = tok[pos[0]]
                         if r == '**': o['tail'] = (tail + ['**'])[-12:]      # closed day: same pick waits for the next result
                         else:
-                            D = changed.setdefault(dpday, dayfile(dpday)); D[key] = dict(name=nice_name(key), pick=o['pick'], result=r, ok=int(r) == o['pick'], made=o['made'])
+                            D = changed.setdefault(dpday, dayfile(dpday)); D[key] = dict(name=nice_name(key), pick=o['pick'], result=r, ok=int(r) == o['pick'], made=o['made'], after=o.get('after', '-'))
                             if 'top40' in o: D[key].update(top40=o['top40'], ok40=int(r) in o['top40'])
                             P.pop(key)
                 if key not in P:
@@ -106,19 +106,22 @@ def html_section(day):
     for i, c in enumerate(ER, 1):
         k = 'dp_' + c; v = D.get(k); o = P.get(k); RR = json.load(open('spl/edrpass.json')).get(c, {}).get('A', [0, 1, 0, 1]) if os.path.exists('spl/edrpass.json') else [0, 1, 0, 1]
         rate = f'{100 * (RR[0] + RR[2]) / (RR[1] + RR[3]):.1f}% ({RR[0] + RR[2]} of {RR[1] + RR[3]})'
+        aft = v.get('after', '-') if v else (o['after'] if o else '-')        # the result this day's 40 were made after
         if v and 'top40' in v:
             nums = ' '.join(f'<b style="background:#7ed37e">{x:02d}</b>' if x == int(v['result']) else f'{x:02d}' for x in v['top40']); res = f'<b>{v["result"]}</b>'; st = '<b>PASS</b>' if v['ok40'] else 'miss'
         else: nums, res, st = '-', 'waiting', ''
-        nxt = ' '.join(f'{x:02d}' for x in o['top40']) if o and 'top40' in o else '-'
-        er += (f'<tr style="background:{"#c9efc9" if v and v.get("ok40") else "#fff"}"><td {td}>{i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td><td {td}>{rate}</td>'
-               f'<td {td}><span style="font-family:monospace;font-size:11px">{nums}</span></td><td {td}>{res}</td><td {td}>{st}</td><td {td}><span style="font-family:monospace;font-size:11px">{nxt}</span></td></tr>')
+        nxt = ' '.join(f'{x:02d}' for x in o['top40']) if o and 'top40' in o and v else '-'
+        if not v and o and 'top40' in o: nums = ' '.join(f'{x:02d}' for x in o['top40'])                     # day still waiting: its 40 are the open list
+        er += (f'<tr style="background:{"#c9efc9" if v and v.get("ok40") else "#fff"}"><td {td}>{i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td><td {td}>{rate}</td><td {td}><b>{aft}</b></td>'
+               f'<td {td}><span style="font-family:monospace;font-size:11px">{nums}</span></td><td {td}>{res}</td><td {td}>{st}</td>'
+               f'<td {td}><b>{o["after"] if o and v else "-"}</b></td><td {td}><span style="font-family:monospace;font-size:11px">{nxt}</span></td></tr>')
     ep = sum(1 for c in ER if D.get('dp_' + c, {}).get('ok40')); en = sum(1 for c in ER if 'top40' in D.get('dp_' + c, {}))
     edr = (f'<h2 style="margin-top:28px">EDRPASS 20 – charts that pass most often with 40 numbers: {ep} of {en} passed</h2>'
            f'<p style="font-size:12px;color:#555">Chosen fairly: the 40-number list beat chance (40%) on each chart in BOTH halves of results it never trained on. '
            f'As a group about 50% (chance 40%). Tara Mumbai Night about 80% (4 days in 5, steady in both halves). No chart passes every day.</p>'
-           f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#cfe2ff"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested pass rate (40)</b></td>'
-           f'<td {td}><b>40 numbers for {day} (result green)</b></td><td {td}><b>Result</b></td><td {td}></td><td {td}><b>Next 40 numbers</b></td></tr>{er}</table>')
-    etext = f'\n\nEDRPASS 20: {ep} of {en} passed\n' + '\n'.join(f'{i}. {nice_name("dp_" + c)}: next 40: ' + (' '.join(f'{x:02d}' for x in P["dp_" + c]["top40"]) if "top40" in P.get("dp_" + c, {}) else '-') for i, c in enumerate(ER, 1))
+           f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#cfe2ff"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested pass rate (40)</b></td><td {td}><b>After</b></td>'
+           f'<td {td}><b>40 numbers for {day} (result green)</b></td><td {td}><b>Result</b></td><td {td}></td><td {td}><b>Next after</b></td><td {td}><b>Next 40 numbers</b></td></tr>{er}</table>')
+    etext = f'\n\nEDRPASS 20: {ep} of {en} passed\n' + '\n'.join(f'{i}. {nice_name("dp_" + c)}: next 40: ' + (f'after {P["dp_" + c]["after"]}: ' + ' '.join(f'{x:02d}' for x in P["dp_" + c]["top40"]) if "top40" in P.get("dp_" + c, {}) else '-') for i, c in enumerate(ER, 1))
     top5 = (f'<h3 style="margin-top:18px">⭐⭐⭐ SPL TOP 5 – the *** charts for SPL</h3><table style="border-collapse:collapse;font-size:14px;border:2px solid #e0a800">'
             f'<tr style="background:#ffd966"><td {td}><b>***</b></td><td {td}><b>Chart</b></td><td {td}><b>SPL {day} → result</b></td><td {td}><b>Last result</b></td><td {td}><b>Next SPL</b></td><td {td}><b>Tested rate</b></td><td {td}><b>How sure</b></td></tr>{t5}</table>'
             f'<p style="font-size:12px;color:#555">One number still misses on most days, even on the best chart (Tara Mumbai Night: about 1 hit in 20 days).</p>')

@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-04 - new: section 10 SPL (Single Prediction Logic: one number for every chart of dpbossss + lottoluck, *** TOP 5, STRONG 40).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-04 - new: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -140,6 +140,17 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-04 - new
             ('cat spl/tracker.md', 'SPL passes per day: all charts, STRONG 40, dpboss, lottoluck, and what chance expects.'),
             ('python3 tools/spl_test.py', 'Re-run the rule test (each rule\'s hit rate, older 70% v newer 30%).'),
             ('python3 tools/spl_bychart.py', 'Re-check which charts suit SPL (choose on one period, confirm on a later one).'),
-            ('python3 tools/spl_model.py --final', 'Retrain the live SPL model on all downloaded history (spl/spl_final.pkl).')], W)]
+            ('python3 tools/spl_model.py --final', 'Retrain the live SPL model on all downloaded history (spl/spl_final.pkl).')], W),
+     Spacer(1, 8), Paragraph('11. EDRPASS 20 - charts that pass most often with 40 numbers (automatic)', H2),
+     Paragraph('The 20 dpbossss charts where a 40-number list passed most often, chosen fairly: beat chance (40%) in BOTH halves of results '
+               'the model never trained on. As a group about 50%; Tara Mumbai Night about 80% (about 4 days in 5, steady). No chart passes '
+               'every day. Same-kind pools were tested and were worse (42.5%) than one pool for all charts (43.4%), so one pool is used. '
+               'These are dpbossss charts, not the 24 university sets (those stay on SUPREME-40).', N),
+     table([('(automatic, night)', 'In the same SPL run: each EDRPASS chart\'s 40 numbers are scored and the next 40 made. The final email shows '
+                                   '"EDRPASS 20: N of M passed" first, before SPL: Chart, Tested pass rate, After, 40 numbers for the day '
+                                   '(result green), Result, PASS/miss, Next after, Next 40 numbers.'),
+            ('python3 tools/edrpass_test.py', 'Re-run the EDRPASS test (one pool v same-kind pools, choose charts on one period, confirm on a later one). '
+                                              'Writes spl/edrpass.json and the list spl/edrpass_list.json. About 20 minutes.'),
+            ('cat spl/tracker.md', 'Daily counts, including the column "EDRPASS 20 (40 numbers)".')], W)]
 SimpleDocTemplate(OUT, pagesize=A4, leftMargin=36, rightMargin=36, topMargin=36, bottomMargin=36, title='DAY-24 Commands Guide').build(S)
 print(OUT)

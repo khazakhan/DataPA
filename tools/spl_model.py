@@ -46,12 +46,13 @@ if __name__ == '__main__':
     for f in sorted(glob.glob('spl/charts/dp_*.txt')):
         seq = load(f)
         if len(seq) < 300: continue
-        cut = len(seq) + 1 if '--final' in sys.argv else 100 + int((len(seq) - 100) * 0.7)
+        A, B = (float(x) for x in os.environ.get('SPL_SPLIT', '0.7,1.0').split(','))
+        cut = len(seq) + 1 if '--final' in sys.argv else 100 + int((len(seq) - 100) * A); stop = 100 + int((len(seq) - 100) * B)
         for t, X in feats(seq):
             if t >= len(seq): break
             if t < cut:
                 if rng.random() < 0.25: Xd.append(X); yd.append(np.arange(100) == seq[t])
-            else: TEST.append((X, seq[t]))
+            elif t < stop: TEST.append((X, seq[t]))
     if '--final' in sys.argv:
         Xd = np.vstack(Xd); yd = np.concatenate(yd); m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=500, random_state=1).fit(Xd, yd)
         pickle.dump(m, open('spl/spl_final.pkl', 'wb')); print('final model saved, rows', len(yd)); sys.exit()
@@ -63,4 +64,4 @@ if __name__ == '__main__':
         for X, y in TEST:
             s = m.predict_proba(X)[:, 1]; o = np.argsort(-s); h += o[0] == y; h5 += y in o[:5]
         n = len(TEST); res[name] = m; print(f'{name}: TEST top-1 {100*h/n:.3f}% (z {z(h, n):+.1f})  top-5 {100*h5/n:.2f}% (chance 5%)', flush=True)
-    pickle.dump(res, open('spl/spl_model.pkl', 'wb'))
+    pickle.dump(res, open(os.environ.get('SPL_OUT', 'spl/spl_model.pkl'), 'wb'))

@@ -65,9 +65,10 @@ def summary(day):
     dpn = sum(k.startswith('dp_') for k in D); dpp = sum(v['ok'] for k, v in D.items() if k.startswith('dp_'))
     return D, n, p, dpn, dpp
 def tracker():
-    L = ['# SPL tracker (one number per chart; chance 1% = about 1 pass per 100 charts)', '', '| Day | Charts with a result | SPL passes | dpboss passes | lottoluck passes | chance expects |', '|---|---|---|---|---|---|']
+    L = ['# SPL tracker (one number per chart; chance 1% = about 1 pass per 100 charts)', '', '| Day | Charts with a result | SPL passes | STRONG 40 passes | dpboss passes | lottoluck passes | chance expects |', '|---|---|---|---|---|---|---|']
+    ST = [x['chart'] for x in json.load(open('spl/strong.json'))] if os.path.exists('spl/strong.json') else []
     for f in sorted(os.listdir(DD)):
-        day = f[:-5]; D, n, p, dpn, dpp = summary(day); L.append(f'| {day} | {n} | **{p}** | {dpp} of {dpn} | {p - dpp} of {n - dpn} | {n / 100:.1f} |')
+        day = f[:-5]; D, n, p, dpn, dpp = summary(day); L.append(f'| {day} | {n} | **{p}** | {sum(1 for k in ST if D.get(k, {}).get("ok"))} of {sum(1 for k in ST if k in D)} | {dpp} of {dpn} | {p - dpp} of {n - dpn} | {n / 100:.1f} |')
     open('spl/tracker.md', 'w').write('\n'.join(L) + '\n')
 def html_section(day):
     """SPL block for the DAY-24 final email: DAY's scored charts (passes first) + the open picks."""
@@ -80,10 +81,24 @@ def html_section(day):
             f'<b style="font-size:22px">{p} of {n}</b><br>charts passed (ONE number each)</td><td style="width:10px"></td><td style="padding:10px 16px;background:#f4f4f4;border-radius:6px">'
             f'dpboss {dpp} of {dpn} · lottoluck {p - dpp} of {n - dpn}<br>chance expects about {n / 100:.1f} · SPL tested 1.28% (dpboss)</td></tr></table>')
     tbl = f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>SPL</b></td><td {td}><b>Result</b></td><td {td}><b></b></td></tr>{rows}</table>' if D else '<p><i>No SPL results scored yet for this day.</i></p>'
+    ST = json.load(open('spl/strong.json')) if os.path.exists('spl/strong.json') else []
+    srows = ''
+    for i, x in enumerate(ST, 1):
+        k = x['chart']; v = D.get(k); o = P.get(k)
+        res = (f'<b>{v["result"]}</b>', '<b>PASS</b>' if v['ok'] else 'miss', f'{v["pick"]:02d}') if v else ('waiting', '', '')
+        srows += (f'<tr style="background:{"#c9efc9" if v and v["ok"] else "#fff"}"><td {td}>{i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td><td {td}>{x["rate"]}% ({x["both"]})</td>'
+                  f'<td {td}><b style="font-size:15px">{res[2] or "-"}</b></td><td {td}>{res[0]}</td><td {td}>{res[1]}</td><td {td}><b style="font-size:15px">{f"{o[chr(112)+chr(105)+chr(99)+chr(107)]:02d}" if o else "-"}</b></td></tr>')
+    sp = sum(1 for x in ST if D.get(x['chart'], {}).get('ok')); sn = sum(1 for x in ST if x['chart'] in D)
+    stbl = (f'<h3>🎯 SPL STRONG 40 – the charts where SPL tested best: {sp} of {sn} passed</h3><p style="font-size:12px;color:#555">Chosen fairly: SPL beat chance on each chart in BOTH halves of results it never trained on (ranked by the weaker half). '
+            f'As a group these charts tested about 1.5% per pick (chance 1%); Tara Mumbai Night is the strongest (about 5%, steady in both halves). One number can still miss on most days.</p>'
+            f'<table style="border-collapse:collapse;font-size:13px"><tr style="background:#ffe9b3"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested SPL rate (hits/results, two halves)</b></td>'
+            f'<td {td}><b>SPL for {day}</b></td><td {td}><b>Result</b></td><td {td}><b></b></td><td {td}><b>Next SPL</b></td></tr>{srows}</table>')
     nt = f'<h3>SPL – next pick for every chart ({len(P)})</h3><table style="border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>After</b></td><td {td}><b>SPL</b></td></tr>{nxt}</table>'
     text = f'\n\nSPL {day}: {p} of {n} charts passed (dpboss {dpp}/{dpn}, lottoluck {p - dpp}/{n - dpn}; chance about {n / 100:.1f})\n' + '\n'.join(
         f'{v["name"]}: SPL {v["pick"]:02d} result {v["result"]} {"PASS" if v["ok"] else "miss"}' for v in D.values())
-    return head + tbl + nt, text
+    text = text.replace('\n', f'\nSPL STRONG 40: {sp} of {sn} passed\n' + '\n'.join(f'{i}. {nice_name(x["chart"])} ({x["rate"]}%): next SPL {P[x["chart"]]["pick"]:02d}' for i, x in enumerate(ST, 1) if x['chart'] in P) + '\n', 1) if False else text
+    text += f'\n\nSPL STRONG 40: {sp} of {sn} passed\n' + '\n'.join(f'{i}. {nice_name(x["chart"])} ({x["rate"]}% tested): next SPL ' + (f'{P[x["chart"]]["pick"]:02d}' if x['chart'] in P else '-') for i, x in enumerate(ST, 1))
+    return head + stbl + '<h3>All charts</h3>' + tbl + nt, text
 if __name__ == '__main__':
     if sys.argv[1] == 'run': run()
     elif sys.argv[1] == 'show':

@@ -86,9 +86,19 @@ def html_section(day):
     for i, x in enumerate(ST, 1):
         k = x['chart']; v = D.get(k); o = P.get(k)
         res = (f'<b>{v["result"]}</b>', '<b>PASS</b>' if v['ok'] else 'miss', f'{v["pick"]:02d}') if v else ('waiting', '', '')
-        srows += (f'<tr style="background:{"#c9efc9" if v and v["ok"] else "#fff"}"><td {td}>{i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td><td {td}>{x["rate"]}% ({x["both"]})</td>'
+        srows += (f'<tr style="background:{"#c9efc9" if v and v["ok"] else "#fff"}"><td {td}>{"⭐⭐⭐ " if i <= 5 else ""}{i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td><td {td}>{x["rate"]}% ({x["both"]})</td>'
                   f'<td {td}><b style="font-size:15px">{res[2] or "-"}</b></td><td {td}>{res[0]}</td><td {td}>{res[1]}</td><td {td}><b style="font-size:15px">{f"{o[chr(112)+chr(105)+chr(99)+chr(107)]:02d}" if o else "-"}</b></td></tr>')
     sp = sum(1 for x in ST if D.get(x['chart'], {}).get('ok')); sn = sum(1 for x in ST if x['chart'] in D)
+    SURE = ['✅ Clearly the best: steady in both halves, about 5x chance'] + ['🟡 better than chance, fewer hits so less sure'] * 4   # user 2026-12-04: these 5 are *** for SPL
+    t5 = ''
+    for i, x in enumerate(ST[:5], 1):
+        k = x['chart']; v = D.get(k); o = P.get(k)
+        t5 += (f'<tr style="background:{"#c9efc9" if v and v["ok"] else "#fffbea"}"><td {td}>⭐⭐⭐ {i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td>'
+               f'<td {td}>{f"{v[chr(112)+chr(105)+chr(99)+chr(107)]:02d} → {v[chr(114)+chr(101)+chr(115)+chr(117)+chr(108)+chr(116)]} <b>{chr(80)+chr(65)+chr(83)+chr(83) if v[chr(111)+chr(107)] else chr(109)+chr(105)+chr(115)+chr(115)}</b>" if v else "waiting"}</td>'
+               f'<td {td}>{o["after"] if o else "-"}</td><td {td}><b style="font-size:18px">{f"{o[chr(112)+chr(105)+chr(99)+chr(107)]:02d}" if o else "-"}</b></td><td {td}>{x["rate"]}% ({x["hits"]} hits in {x["rounds"]})</td><td {td}>{SURE[i - 1] if x["rate"] > 4 or i > 1 else SURE[1]}</td></tr>')
+    top5 = (f'<h3 style="margin-top:18px">⭐⭐⭐ SPL TOP 5 – the *** charts for SPL</h3><table style="border-collapse:collapse;font-size:14px;border:2px solid #e0a800">'
+            f'<tr style="background:#ffd966"><td {td}><b>***</b></td><td {td}><b>Chart</b></td><td {td}><b>SPL {day} → result</b></td><td {td}><b>Last result</b></td><td {td}><b>Next SPL</b></td><td {td}><b>Tested rate</b></td><td {td}><b>How sure</b></td></tr>{t5}</table>'
+            f'<p style="font-size:12px;color:#555">One number still misses on most days, even on the best chart (Tara Mumbai Night: about 1 hit in 20 days).</p>')
     stbl = (f'<h3>🎯 SPL STRONG 40 – the charts where SPL tested best: {sp} of {sn} passed</h3><p style="font-size:12px;color:#555">Chosen fairly: SPL beat chance on each chart in BOTH halves of results it never trained on (ranked by the weaker half). '
             f'As a group these charts tested about 1.5% per pick (chance 1%); Tara Mumbai Night is the strongest (about 5%, steady in both halves). One number can still miss on most days.</p>'
             f'<table style="border-collapse:collapse;font-size:13px"><tr style="background:#ffe9b3"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested SPL rate (hits/results, two halves)</b></td>'
@@ -98,7 +108,8 @@ def html_section(day):
         f'{v["name"]}: SPL {v["pick"]:02d} result {v["result"]} {"PASS" if v["ok"] else "miss"}' for v in D.values())
     text = text.replace('\n', f'\nSPL STRONG 40: {sp} of {sn} passed\n' + '\n'.join(f'{i}. {nice_name(x["chart"])} ({x["rate"]}%): next SPL {P[x["chart"]]["pick"]:02d}' for i, x in enumerate(ST, 1) if x['chart'] in P) + '\n', 1) if False else text
     text += f'\n\nSPL STRONG 40: {sp} of {sn} passed\n' + '\n'.join(f'{i}. {nice_name(x["chart"])} ({x["rate"]}% tested): next SPL ' + (f'{P[x["chart"]]["pick"]:02d}' if x['chart'] in P else '-') for i, x in enumerate(ST, 1))
-    return head + stbl + '<h3>All charts</h3>' + tbl + nt, text
+    text += '\n\n*** SPL TOP 5:\n' + '\n'.join(f'*** {i}. {nice_name(x["chart"])}: next SPL ' + (f'{P[x["chart"]]["pick"]:02d}' if x['chart'] in P else '-') + f' (tested {x["rate"]}%)' for i, x in enumerate(ST[:5], 1))
+    return head + top5 + stbl + '<h3>All charts</h3>' + tbl + nt, text
 if __name__ == '__main__':
     if sys.argv[1] == 'run': run()
     elif sys.argv[1] == 'show':

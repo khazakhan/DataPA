@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-04 - new: section 10 SPL (Single Prediction Logic: one number for every chart of dpbossss + lottoluck, ⭐⭐⭐ TOP 5, STRONG 40).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-04 - new: section 10 SPL (Single Prediction Logic: one number for every chart of dpbossss + lottoluck, *** TOP 5, STRONG 40).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -129,11 +129,11 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-04 - new
                'passes a day out of about 308 (chance about 3). lottoluck shows the site\'s own draws (29 days only): SPL is at chance there.', N),
      table([('(automatic, night)', 'Before the DAY-24 final email, all charts are read once (gently, 1.2 s apart), the day\'s SPL picks are scored '
                                    'and a new pick is made for every chart. The final email then shows, under Live and Team A: '
-                                   '⭐⭐⭐ SPL TOP 5, 🎯 SPL STRONG 40 (N of M passed), all charts (PASS first) and every chart\'s next SPL.'),
+                                   '*** SPL TOP 5, SPL STRONG 40 (N of M passed), all charts (PASS first) and every chart\'s next SPL.'),
             ('(automatic, first hourly run after 06:00)', 'Reads all charts again: late-night results are scored, missing picks are made.'),
-            ('⭐⭐⭐ SPL TOP 5', 'The *** charts: Tara Mumbai Night (4.8%, steady in both test halves, about 1 hit a month, Mon-Fri), '
+            ('*** SPL TOP 5', 'The *** charts: Tara Mumbai Night (4.8%, steady in both test halves, about 1 hit a month, Mon-Fri), '
                                 'Milan Day, Star Tara Night, Kamal Night, Kaali (about 2%, fewer hits so less sure).'),
-            ('🎯 SPL STRONG 40', 'Charts where SPL beat chance in BOTH halves of unseen results (ranked by the weaker half). '
+            ('SPL STRONG 40', 'Charts where SPL beat chance in BOTH halves of unseen results (ranked by the weaker half). '
                                  'Fair group expectation about 1.5% per pick. List: spl/strong.json.'),
             ('python3 tools/spl_daily.py run', 'Do an SPL run by hand (read all charts, score, new picks). Takes about 10 minutes.'),
             ('python3 tools/spl_daily.py show DAY', 'Print DAY\'s SPL results (passes first).'),

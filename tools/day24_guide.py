@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new: EDRPASS + SPL now come in their OWN email right after the final email (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new: EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -151,6 +151,10 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new
                                    '(result green), Result, PASS/miss, Next after, Next 40 numbers.'),
             ('(automatic, right after the final email)', 'OWN EMAIL "🎯 EDRPASS + SPL RESULT – <date>: EDRPASS N of M | SPL N of M": '
                                                          'EDRPASS 20, *** SPL TOP 5, SPL STRONG 40, all charts and the next picks.'),
+            ('(automatic, right after that)', 'EDRPASS + SPL RESULT SHEET – <date> (filled: result, PASS/MISS, TOTAL) and EDRPASS + SPL ENTRY SHEET – <next date> '
+                                              '(the new numbers), each as email + printable PDF like the DAY-24 sheets: explanation box, After, the 40 numbers / SPL '
+                                              'number, fingerprint. Page 1 EDRPASS 20, page 2 SPL for all charts (*** TOP 5, S STRONG 40, LL lottoluck). PDFs in spl/sheets/.'),
+            ('python3 tools/spl_entry.py DAY [--results] [--dry]', 'Send the EDRPASS + SPL entry sheet (or with --results the result sheet) of DAY by hand.'),
             ('python3 tools/spl_mail.py DAY [--dry]', 'Send (or preview the title of) the EDRPASS + SPL email of DAY by hand.'),
             ('python3 tools/edrpass_test.py', 'Re-run the EDRPASS test (one pool v same-kind pools, choose charts on one period, confirm on a later one). '
                                               'Writes spl/edrpass.json and the list spl/edrpass_list.json. About 20 minutes.'),

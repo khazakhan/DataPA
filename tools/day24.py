@@ -291,26 +291,42 @@ def status():
     print(f'lists made for: {", ".join(have) or "none"}\n\n| Set | results | last 3 |\n|---|---|---|')
     for s in SETS: r = results(s); print(f'| {s} | {len(r)} | {" ".join(r[-3:])} |')
 def final_mail(day):
-    """One neat email: DAY's final results + the next day's new lists (tools/day24_final.py), sent once per day."""
-    flag = f'{D}/mailed_final_{day}'
-    if os.path.exists(flag): return
+    """DAY's whole email batch (user 2026-12-06: at 3 AM, nothing missed): final (live + Team A) with the next day's lists, EDRPASS + SPL result,
+    both result sheets, both next-day entry sheets, review.  Every email is ticked off in day24/mailed_steps_DAY.json; one that fails is tried
+    3 times, and a later call (the 5-minute watcher) sends only what is still missing.  Anything still unsent after that -> warning email."""
+    import time
     nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+    sf = f'{D}/mailed_steps_{day}.json'; done = json.load(open(sf)) if os.path.exists(sf) else {}
+    if os.path.exists(f'{D}/mailed_final_{day}'): done.setdefault('final', 'before steps')
+    steps = [('final', ['tools/day24_final.py', day]), ('spl_mail', ['tools/spl_mail.py', day]),
+             ('spl_result_sheet', ['tools/spl_entry.py', day, '--results']), ('spl_entry_sheet', ['tools/spl_entry.py', nxt]),
+             ('result_sheet', ['tools/day24_entry.py', day, '--results']), ('entry_sheet', ['tools/day24_entry.py', nxt]),
+             ('review', ['tools/day24_review.py', day])]
+    if os.path.exists(f'{D}/mailed_entry_{nxt}'): done.setdefault('entry_sheet', 'sent earlier')
+    if all(k in done for k, _ in steps): return
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
-    try:                                                                # SPL: read all charts once, score + new picks (user 2026-12-04), shown in the final email
-        rs = subprocess.run([sys.executable, 'tools/spl_daily.py', 'run'], capture_output=True, text=True, timeout=2400); print(rs.stdout.strip(), rs.stderr.strip()[-300:])
-        if datetime.datetime.now().hour >= 6: open(f'{D}/spl_morning_{datetime.date.today().isoformat()}', 'w').write('done in final_mail')   # no second read the same morning
-    except Exception as e: print('SPL run failed:', e)
-    r = subprocess.run([sys.executable, 'tools/day24_final.py', day], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
-    if 'sent' in r.stdout:
-        open(flag, 'w').write(datetime.datetime.now().isoformat())
-        r1 = subprocess.run([sys.executable, 'tools/spl_mail.py', day], capture_output=True, text=True)   # EDRPASS + SPL own email (user 2026-12-05)
-        print(r1.stdout.strip(), r1.stderr.strip()[-300:])
-        for args in ([day, '--results'], [nxt]):                                              # EDRPASS + SPL RESULT SHEET, then ENTRY SHEET (user 2026-12-05)
-            r1 = subprocess.run([sys.executable, 'tools/spl_entry.py'] + args, capture_output=True, text=True); print(r1.stdout.strip(), r1.stderr.strip()[-300:])
-        r2 = subprocess.run([sys.executable, 'tools/day24_entry.py', day, '--results'], capture_output=True, text=True)   # filled RESULT SHEET
-        print(r2.stdout.strip(), r2.stderr.strip()[-300:])
-        r3 = subprocess.run([sys.executable, 'tools/day24_review.py', day], capture_output=True, text=True)   # DAILY REVIEW (why misses, record, rules)
-        print(r3.stdout.strip(), r3.stderr.strip()[-300:])
+    if 'final' not in done and 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email
+        for t in range(2):
+            try:
+                rs = subprocess.run([sys.executable, 'tools/spl_daily.py', 'run'], capture_output=True, text=True, timeout=2400); print(rs.stdout.strip(), rs.stderr.strip()[-300:])
+                if rs.returncode == 0: done['spl_read'] = datetime.datetime.now().isoformat(); break
+            except Exception as e: print('SPL run failed:', e)
+        if datetime.datetime.now().hour >= 6: open(f'{D}/spl_morning_{datetime.date.today().isoformat()}', 'w').write('done in final_mail')
+        json.dump(done, open(sf, 'w'), indent=1)
+    failed = []
+    for k, cmd in steps:
+        if k in done: continue
+        if k != 'final' and 'final' not in done: failed.append(k); continue     # the final email always goes first
+        for t in range(3):
+            r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
+            if 'sent' in r.stdout: break
+            print(f'{k}: not sent (try {t + 1} of 3)'); time.sleep(60)
+        if 'sent' in r.stdout:
+            done[k] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1)
+            if k == 'final': open(f'{D}/mailed_final_{day}', 'w').write(done[k])
+            if k == 'entry_sheet': open(f'{D}/mailed_entry_{nxt}', 'w').write(done[k])
+        else: failed.append(k)
+    if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
 def alert(lines, day):
     """Email a short warning once per distinct problem (site not read, results not lining up, a differing result)."""
     import hashlib, smtplib
@@ -348,8 +364,28 @@ def watch():
             with contextlib.redirect_stdout(buf): score(day, 'site', quiet=True)
             alert(problems(buf.getvalue()), day)
             T = json.load(open(f'{LI}/{day}.json'))
-        if all(T[s].get('result') is not None for s in SETS):
-            print(f'{datetime.datetime.now():%H:%M} {day} complete - final email'); final_mail(day)
+        # final email batch is sent at 3:00 AM by final3() (user 2026-12-06), not here
+    for day in days[-3:]:                                                  # 3 AM batch started but an email failed -> send what is missing
+        if os.path.exists(f'{D}/final3_started_{day}'): final_mail(day)
+def final3():
+    """3:00 AM (timer, user 2026-12-06): close yesterday (last site read, ** for sets still missing) and send ALL its emails at once:
+    final (live + Team A), EDRPASS + SPL result, result sheets, next day's entry sheets, review."""
+    day = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+    if not os.path.exists(f'{LI}/{day}.json') or os.path.exists(f'{D}/mailed_final_{day}'): return
+    import time
+    for t in range(4):                                                     # a site not read is checked again (up to 4 reads, 3 min apart) before **
+        if os.path.exists(f'{D}/last_fetch.json'): os.remove(f'{D}/last_fetch.json')   # no 15-minute pause at 3 AM
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf): score(day, 'site', quiet=True)
+        out = buf.getvalue(); print(out[-1500:])
+        T = json.load(open(f'{LI}/{day}.json')); left = [s for s in SETS if T[s].get('result') is None]
+        bad = [s for s in left if any(l.startswith(f'set {s}') and 'not read' in l for l in out.splitlines())]
+        if not bad: break
+        print(f'sets {" ".join(bad)}: site not read - checking again in 3 minutes'); time.sleep(180)
+    open(f'{D}/final3_started_{day}', 'w').write(datetime.datetime.now().isoformat())
+    T = json.load(open(f'{LI}/{day}.json')); left = [s for s in SETS if T[s].get('result') is None]
+    if left: print(f'closing {day} at 3 AM: no result for sets {" ".join(left)}'); score(day, ' '.join(f'{s}=**' for s in left), quiet=True)
+    print(f'{datetime.datetime.now():%H:%M} {day} - 3 AM final batch'); final_mail(day)
 def cron():
     """Hourly (crontab): read the sites, close yesterday at a new day, make today's lists, email the table if anything changed."""
     import hashlib, contextlib, io
@@ -378,7 +414,7 @@ def cron():
     with contextlib.redirect_stdout(buf): score(day, 'site')
     print(buf.getvalue()); alert(problems(buf.getvalue()), day)
     T = json.load(open(f'{LI}/{day}.json'))
-    if all(T[s].get('result') is not None for s in SETS): final_mail(day)        # day complete -> the neat final email, once
+    # day complete -> final batch now goes at 3:00 AM (final3, user 2026-12-06); the 6 AM close above stays as a fallback
     sig = hashlib.md5(json.dumps([day, [T[s].get('result') for s in SETS], [v.get('result') for v in T.get('extras', {}).values()]]).encode()).hexdigest()
     st = f'{D}/cron_last_mail.txt'
     same = os.path.exists(st) and open(st).read() == sig                    # user 2026-12-03: mail EVERY hour and on wake, even if nothing is new
@@ -392,6 +428,7 @@ if __name__ == '__main__':
     elif a[0] == 'sync': print(sync(f'{int(a[1]):02d}', ' '.join(a[2:])))
     elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
     elif a[0] == 'watch': watch()
+    elif a[0] == 'final3': print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M} final3'); final3()
     elif a[0] == 'cron': print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M}'); cron()
     elif a[0] == 'tally': tally(); print(open(f'{D}/tracker.md').read())
     elif a[0] == 'site': score(a[1] if len(a) > 1 else today, 'site')

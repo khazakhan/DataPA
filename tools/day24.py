@@ -298,6 +298,7 @@ def final_mail(day):
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     try:                                                                # SPL: read all charts once, score + new picks (user 2026-12-04), shown in the final email
         rs = subprocess.run([sys.executable, 'tools/spl_daily.py', 'run'], capture_output=True, text=True, timeout=2400); print(rs.stdout.strip(), rs.stderr.strip()[-300:])
+        if datetime.datetime.now().hour >= 6: open(f'{D}/spl_morning_{datetime.date.today().isoformat()}', 'w').write('done in final_mail')   # no second read the same morning
     except Exception as e: print('SPL run failed:', e)
     r = subprocess.run([sys.executable, 'tools/day24_final.py', day], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
     if 'sent' in r.stdout:

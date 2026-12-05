@@ -327,7 +327,7 @@ def alert(lines, day):
     m.set_content('The automatic check could not use some results. Please look at these sets (or send their result yourself):\n\n'
                   + '\n'.join(lines) + '\n\nTo send a result yourself:  cd ~/DataScinceAnal && bash day24.sh score ' + day + ' "set NN: RR"')
     try:
-        with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp: smtp.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); smtp.send_message(m)
+        with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp: smtp.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); smtp.send_message(__import__("mailtime").stamp(m))
         open(f, 'a').write(sig + '\n'); print('alert mailed:', lines)
     except Exception as e: print('alert NOT mailed:', e)
 def problems(out):

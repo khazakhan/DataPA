@@ -54,5 +54,5 @@ text = f"DAY-24 FINAL RESULT - {nice(DAY)}\n{p} of {n} sets passed (Team A {pa})
     f'Set {s} {d.NAMES.get(s, "")} (after {N[s]["after"]}): ' + ' '.join(f'{v:02d}' for v in sorted(N[s]['list'])) for s in d.SETS) if N else '') + SPLT
 if DRY: print(subject); print(text[:600]); open(os.path.expanduser('~/.cache/day24_final_preview.html'), 'w').write(html); sys.exit()
 m = EmailMessage(); m['Subject'] = subject; m['From'] = cfg['MAIL_USER']; m['To'] = cfg['MAIL_TO']; m.set_content(text); m.add_alternative(html, subtype='html')
-with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp: smtp.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); smtp.send_message(m)
+with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp: smtp.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); smtp.send_message(__import__("mailtime").stamp(m))
 print(f'final email sent: {subject}')

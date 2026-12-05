@@ -15,5 +15,5 @@ cfg = {}
 for l in open(os.path.expanduser('~/.config/day24/send.env')):
     if '=' in l and not l.strip().startswith('#'): k, v = l.split('=', 1); cfg[k.strip()] = v.strip()
 m = EmailMessage(); m['Subject'] = subj; m['From'] = cfg['MAIL_USER']; m['To'] = cfg['MAIL_TO']; m.set_content(subj + t); m.add_alternative(html, subtype='html')
-with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as s: s.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); s.send_message(m)
+with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as s: s.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); s.send_message(__import__("mailtime").stamp(m))
 print('spl mail sent:', subj)

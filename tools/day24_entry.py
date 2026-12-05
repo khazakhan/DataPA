@@ -65,5 +65,5 @@ for l in open(os.path.expanduser('~/.config/day24/send.env')):
     if '=' in l and not l.strip().startswith('#'): k, v = l.split('=', 1); cfg[k.strip()] = v.strip()
 m = EmailMessage(); m['Subject'] = title; m['From'] = cfg['MAIL_USER']; m['To'] = cfg['MAIL_TO']; m.set_content(text); m.add_alternative(html, subtype='html')
 m.add_attachment(open(pdf, 'rb').read(), maintype='application', subtype='pdf', filename=f'DAY24_{"RESULT" if RES else "ENTRY"}_SHEET_{DAY}.pdf')
-with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as s: s.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); s.send_message(m)
+with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as s: s.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); s.send_message(__import__("mailtime").stamp(m))
 print(f'sheet sent: {title}')

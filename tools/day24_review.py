@@ -118,5 +118,5 @@ for l in open(os.path.expanduser('~/.config/day24/send.env')):
     if '=' in l and not l.strip().startswith('#'): k, v = l.split('=', 1); cfg[k.strip()] = v.strip()
 m = EmailMessage(); m['Subject'] = f'🔎 DAY-24 DAILY REVIEW – {nice(DAY)}: live {P}/{N}, Team A {PA}/{N}'; m['From'] = cfg['MAIL_USER']; m['To'] = cfg['MAIL_TO']
 m.set_content(txt)
-with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp: smtp.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); smtp.send_message(m)
+with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as smtp: smtp.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); smtp.send_message(__import__("mailtime").stamp(m))
 print('review sent:', m['Subject'])

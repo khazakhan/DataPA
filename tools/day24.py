@@ -163,9 +163,14 @@ def page_inputs(s):
     finally:
         for x in (f, jf):
             if os.path.exists(x): os.remove(x)
+def freq40(s, n=None):
+    """MOST-FREQUENT-40 (user 2026-12-06): the 40 numbers drawn most often in set s's results so far (first n) - the plain yardstick
+    SUPREME-40 and Team A must beat (all-history test: 41.27% v 40% random)."""
+    h = [int(v) for v in results(s)[:n]]
+    return [int(v) for v in np.argsort(-np.bincount(h, minlength=100), kind='stable')[:40]]
 def make(day):
     with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, SETS))
-    out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0][:40], 'listA': L[s][1][:40], 'rank100': L[s][0], 'rankA100': L[s][1]} for s in SETS}
+    out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0][:40], 'listA': L[s][1][:40], 'rank100': L[s][0], 'rankA100': L[s][1], 'listF': freq40(s)} for s in SETS}
     out['_made_at'] = datetime.datetime.now().strftime('%d %b %Y %H:%M')
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
     make_extra(day)
@@ -264,13 +269,17 @@ def tally():
     rows_ = []
     for f in sorted(glob.glob(f'{LI}/20??-??-??.json')):
         T = json.load(open(f)); day = os.path.basename(f)[:-5]
-        sc = [(s, int(T[s]['result']) in T[s]['list'], int(T[s]['result']) in T[s].get('listA', [])) for s in SETS if T[s].get('result') not in (None, '**')]
+        sc = [(s, int(T[s]['result']) in T[s]['list'], int(T[s]['result']) in T[s].get('listA', []),
+               int(T[s]['result']) in (T[s].get('listF') or freq40(s, T[s]['n_results']))) for s in SETS if T[s].get('result') not in (None, '**')]
         hasA = all('listA' in T[s] for s in SETS)
-        if sc: rows_.append(f"| {day} | **{sum(h for _, h, _ in sc)}** | {sum(a for _, _, a in sc) if hasA else '-'} | {len(sc)} | {' '.join(s for s, h, _ in sc if h)} |")
+        if sc: rows_.append(f"| {day} | **{sum(x[1] for x in sc)}** | {sum(x[2] for x in sc) if hasA else '-'} | {sum(x[3] for x in sc)} | {len(sc)} | {' '.join(x[0] for x in sc if x[1])} |")
+    tot = [sum(int(c.strip('* ')) for c in col if c.strip('* ').isdigit()) for col in zip(*[r.split('|')[2:6] for r in rows_])] if rows_ else []
+    if tot: rows_.append(f"| **all days** | **{tot[0]}** | {tot[1]} | {tot[2]} | {tot[3]} | live {100*tot[0]/tot[3]:.1f}% · Team A {100*tot[1]/tot[3]:.1f}% · most-frequent {100*tot[2]/tot[3]:.1f}% · random 40% |")
     head = open(f'{D}/tracker.md').read().split('| Day |')[0] if os.path.exists(f'{D}/tracker.md') else ''
     keep = [l for l in (open(f'{D}/tracker.md').read().splitlines() if os.path.exists(f'{D}/tracker.md') else []) if l.startswith('| check')]
     open(f'{D}/tracker.md', 'w').write('# DAY-24 TRACKER: SUPREME-40 passes per day (target 18+ of 24; chance with 40 numbers about 9.6)\n\n'
-        '| Day | live passes | Team A passes | of sets scored | live passing sets |\n|---|---|---|---|---|\n' + '\n'.join([k.replace('| **16** | 24 |', '| **16** | - | 24 |') for k in keep] + rows_) + '\n')
+        '| Day | live passes | Team A passes | most-frequent-40 passes | of sets scored | live passing sets |\n|---|---|---|---|---|---|\n'
+        + '\n'.join([k.replace('| **16** | 24 |', '| **16** | - | 24 |').replace('| **16** | - | 24 |', '| **16** | - | - | 24 |') for k in keep] + rows_) + '\n')
 def show(day, team=''):
     T = json.load(open(f'{LI}/{day}.json')); key = 'listA' if team == 'A' else 'list'
     if team == 'A' and any(key not in T[s] for s in SETS): addA(day); T = json.load(open(f'{LI}/{day}.json'))

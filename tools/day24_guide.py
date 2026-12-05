@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-04 - new: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new: EDRPASS + SPL now come in their OWN email right after the final email (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -146,9 +146,12 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-04 - new
                'the model never trained on. As a group about 50%; Tara Mumbai Night about 80% (about 4 days in 5, steady). No chart passes '
                'every day. Same-kind pools were tested and were worse (42.5%) than one pool for all charts (43.4%), so one pool is used. '
                'These are dpbossss charts, not the 24 university sets (those stay on SUPREME-40).', N),
-     table([('(automatic, night)', 'In the same SPL run: each EDRPASS chart\'s 40 numbers are scored and the next 40 made. The final email shows '
+     table([('(automatic, night)', 'In the same SPL run: each EDRPASS chart\'s 40 numbers are scored and the next 40 made. The EDRPASS + SPL email shows '
                                    '"EDRPASS 20: N of M passed" first, before SPL: Chart, Tested pass rate, After, 40 numbers for the day '
                                    '(result green), Result, PASS/miss, Next after, Next 40 numbers.'),
+            ('(automatic, right after the final email)', 'OWN EMAIL "🎯 EDRPASS + SPL RESULT – <date>: EDRPASS N of M | SPL N of M": '
+                                                         'EDRPASS 20, *** SPL TOP 5, SPL STRONG 40, all charts and the next picks.'),
+            ('python3 tools/spl_mail.py DAY [--dry]', 'Send (or preview the title of) the EDRPASS + SPL email of DAY by hand.'),
             ('python3 tools/edrpass_test.py', 'Re-run the EDRPASS test (one pool v same-kind pools, choose charts on one period, confirm on a later one). '
                                               'Writes spl/edrpass.json and the list spl/edrpass_list.json. About 20 minutes.'),
             ('cat spl/tracker.md', 'Daily counts, including the column "EDRPASS 20 (40 numbers)".')], W)]

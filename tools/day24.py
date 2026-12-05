@@ -303,6 +303,8 @@ def final_mail(day):
     r = subprocess.run([sys.executable, 'tools/day24_final.py', day], capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
     if 'sent' in r.stdout:
         open(flag, 'w').write(datetime.datetime.now().isoformat())
+        r1 = subprocess.run([sys.executable, 'tools/spl_mail.py', day], capture_output=True, text=True)   # EDRPASS + SPL own email (user 2026-12-05)
+        print(r1.stdout.strip(), r1.stderr.strip()[-300:])
         r2 = subprocess.run([sys.executable, 'tools/day24_entry.py', day, '--results'], capture_output=True, text=True)   # filled RESULT SHEET
         print(r2.stdout.strip(), r2.stderr.strip()[-300:])
         r3 = subprocess.run([sys.executable, 'tools/day24_review.py', day], capture_output=True, text=True)   # DAILY REVIEW (why misses, record, rules)

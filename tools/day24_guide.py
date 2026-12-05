@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new: EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new: EVERY email shows the laptop system time (subject starts with e.g. "08:39 05 Dec |" and the first line says "Sent: Saturday 05 Dec 2026, 08:39:35 (IST, laptop system time)"); EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -69,6 +69,7 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new
                                                                    '--dry only shows what would be sent.'),
             ('python3 tools/day24_guide.py', 'Rebuild this PDF guide.')], W),
      Spacer(1, 8), Paragraph('5. Hourly email (automatic, on this laptop)', H2),
+     Paragraph('Time stamp: every email from this laptop (hourly, final, entry/result sheets, review, check-needed, EDRPASS + SPL) starts its subject with the laptop system time (HH:MM DD Mon) and its first line says the full send time (tools/mailtime.py).', N),
      table([('(automatic)', 'Every hour at :05 the laptop reads the 24 sets (and the 7 extra charts) from the sites and EMAILS the pass/fail '
                             'table - every hour, also when nothing is new (subject then says "(no new results)"). Right after the laptop '
                             'wakes from sleep or starts, a missed check runs at once and emails everything that came in meanwhile. At the '

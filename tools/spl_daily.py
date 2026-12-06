@@ -63,8 +63,10 @@ def run():
                     tail = o['tail']; k = len(tail); pos = [i + k for i in range(len(tok) - k + 1) if tok[i:i + k] == tail]
                     if len(pos) != 1: bad.append(f'{key}: history not lined up - pick dropped'); P.pop(key)
                     elif pos[0] < len(tok):
-                        r = tok[pos[0]]
-                        if r == '**': o['tail'] = (tail + ['**'])[-12:]      # closed day: same pick waits for the next result
+                        j = pos[0]
+                        while j < len(tok) - 1 and tok[j] == '**': j += 1             # skip ALL closed days at once (user 2026-12-06, Shagun ** ** ** 72)
+                        r = tok[j]
+                        if r == '**': o['tail'] = tok[max(0, j + 1 - 12):j + 1]      # only closed days so far: same pick waits for the next result
                         else:
                             D = changed.setdefault(dpday, dayfile(dpday)); D[key] = dict(name=nice_name(key), pick=o['pick'], result=r, ok=int(r) == o['pick'], made=o['made'], after=o.get('after', '-'))
                             if 'top40' in o: D[key].update(top40=o['top40'], ok40=int(r) in o['top40'])

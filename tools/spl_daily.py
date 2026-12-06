@@ -20,6 +20,31 @@ def pick_for(digits):
 def top40_for(digits):
     pick_for(digits); *_, (t, X) = MOD.feats(digits, start=len(digits)); return sorted(int(v) for v in np.argsort(-pick_for.M.predict_proba(X)[:, 1])[:40])
 EDR = lambda: json.load(open('spl/edrpass_list.json'))['edrpass'][:20] if os.path.exists('spl/edrpass_list.json') else []   # EDRPASS 20 (user 2026-12-04)
+def freqk(dig, k):   # MOST-FREQUENT yardstick (user 2026-12-06): the k numbers drawn most often in this chart so far
+    return [int(v) for v in np.argsort(-np.bincount([int(x) for x in dig], minlength=100), kind='stable')[:k]]
+def freq_back(key, v, day):
+    """Most-frequent-1 / -40 for a pick scored before they were saved with it: rebuilt from the chart as it was when the pick was made."""
+    f = f'spl/charts/{key}.txt'
+    if not os.path.exists(f): return None
+    tok = [l.strip() for l in open(f) if l.strip()]
+    if key.startswith('dp_'):
+        dig = [int(x) for x in tok if x.isdigit()]; a = str(v.get('after', ''))
+        if not (a.isdigit() and str(v['result']).isdigit()): return None
+        at = [i for i in range(1, len(dig)) if dig[i] == int(v['result']) and dig[i - 1] == int(a)]
+        return dig[:at[-1]] if at else None
+    return [int(x.split()[1]) for x in tok if len(x.split()) > 1 and x.split()[1].isdigit() and x.split()[0] < day]
+def freq_day(D, day):
+    """DAY's passes for the most-frequent yardsticks: most-frequent-1 (all charts), most-frequent-40 (EDRPASS charts)."""
+    f1 = f40 = 0; E = EDR()
+    for k, v in D.items():
+        fr1, fr40 = v.get('freq1'), v.get('freq40')
+        if fr1 is None or ('top40' in v and fr40 is None):
+            h = freq_back(k, v, day)
+            if h: fr1 = freqk(h, 1)[0] if fr1 is None else fr1; fr40 = freqk(h, 40) if fr40 is None else fr40
+        if not str(v['result']).isdigit(): continue
+        if fr1 is not None: f1 += int(v['result']) == fr1
+        if 'top40' in v and fr40 is not None and k[3:] in E: f40 += int(v['result']) in fr40
+    return f1, f40
 def dayfile(day):
     f = f'{DD}/{day}.json'; return json.load(open(f)) if os.path.exists(f) else {}
 def run():
@@ -43,11 +68,14 @@ def run():
                         else:
                             D = changed.setdefault(dpday, dayfile(dpday)); D[key] = dict(name=nice_name(key), pick=o['pick'], result=r, ok=int(r) == o['pick'], made=o['made'], after=o.get('after', '-'))
                             if 'top40' in o: D[key].update(top40=o['top40'], ok40=int(r) in o['top40'])
+                            for f_ in ('freq1', 'freq40'):
+                                if f_ in o: D[key][f_] = o[f_]
                             P.pop(key)
                 if key not in P:
                     dig = [int(x) for x in tok if x.isdigit()]
                     if len(dig) >= 100: P[key] = dict(pick=pick_for(dig), tail=tok[-12:], made=now.strftime('%Y-%m-%d %H:%M'), after=f'{dig[-1]:02d}')
-                    if key in P and key[3:] in EDR(): P[key]['top40'] = top40_for(dig)
+                    if key in P: P[key]['freq1'] = freqk(dig, 1)[0]
+                    if key in P and key[3:] in EDR(): P[key]['top40'] = top40_for(dig); P[key]['freq40'] = freqk(dig, 40)
             else:
                 if len(tok) < 3: continue
                 open(f'spl/charts/{key}.txt', 'w').write('\n'.join(tok) + '\n')
@@ -58,10 +86,11 @@ def run():
                         dday, r = later[0]
                         if r != '**':
                             D = changed.setdefault(dday, dayfile(dday)); D[key] = dict(name=nice_name(key), pick=o['pick'], result=r, ok=int(r) == o['pick'], made=o['made'])
+                            if 'freq1' in o: D[key]['freq1'] = o['freq1']
                         P.pop(key)
                 if key not in P:
                     dig = [int(x.split()[1]) for x in tok if x.split()[1].isdigit()]
-                    P[key] = dict(pick=pick_for(dig), last_date=last, made=now.strftime('%Y-%m-%d %H:%M'), after=f'{dig[-1]:02d}')
+                    P[key] = dict(pick=pick_for(dig), last_date=last, made=now.strftime('%Y-%m-%d %H:%M'), after=f'{dig[-1]:02d}', freq1=freqk(dig, 1)[0])
     for day, D in changed.items(): json.dump(D, open(f'{DD}/{day}.json', 'w'), indent=0)
     json.dump(P, open(PK, 'w'), indent=0); tracker()
     print(f'SPL run {now:%Y-%m-%d %H:%M}: scored days {sorted(changed)}; open picks {len(P)}; problems {len(bad)}')
@@ -71,10 +100,16 @@ def summary(day):
     dpn = sum(k.startswith('dp_') for k in D); dpp = sum(v['ok'] for k, v in D.items() if k.startswith('dp_'))
     return D, n, p, dpn, dpp
 def tracker():
-    L = ['# SPL tracker (one number per chart; chance 1% = about 1 pass per 100 charts)', '', '| Day | Charts with a result | SPL passes | STRONG 40 passes | EDRPASS 20 (40 numbers) | dpboss passes | lottoluck passes | chance expects |', '|---|---|---|---|---|---|---|---|']
+    L = ['# SPL tracker (one number per chart; chance 1% = about 1 pass per 100 charts)', '',
+         '| Day | Charts with a result | SPL passes | most-frequent-1 passes | STRONG 40 passes | EDRPASS 20 (40 numbers) | most-frequent-40 on EDRPASS charts | dpboss passes | lottoluck passes | chance expects |',
+         '|---|---|---|---|---|---|---|---|---|---|']
+    tot = [0] * 6
     ST = [x['chart'] for x in json.load(open('spl/strong.json'))] if os.path.exists('spl/strong.json') else []
     for f in sorted(os.listdir(DD)):
-        day = f[:-5]; D, n, p, dpn, dpp = summary(day); e1 = sum(1 for c in EDR() if D.get('dp_' + c, {}).get('ok40')); e2 = sum(1 for c in EDR() if 'top40' in D.get('dp_' + c, {})); L.append(f'| {day} | {n} | **{p}** | {sum(1 for k in ST if D.get(k, {}).get("ok"))} of {sum(1 for k in ST if k in D)} | {e1} of {e2} | {dpp} of {dpn} | {p - dpp} of {n - dpn} | {n / 100:.1f} |')
+        day = f[:-5]; D, n, p, dpn, dpp = summary(day); e1 = sum(1 for c in EDR() if D.get('dp_' + c, {}).get('ok40')); e2 = sum(1 for c in EDR() if 'top40' in D.get('dp_' + c, {})); f1, f40 = freq_day(D, day)
+        L.append(f'| {day} | {n} | **{p}** | {f1} | {sum(1 for k in ST if D.get(k, {}).get("ok"))} of {sum(1 for k in ST if k in D)} | {e1} of {e2} | {f40} of {e2} | {dpp} of {dpn} | {p - dpp} of {n - dpn} | {n / 100:.1f} |')
+        for i, x in enumerate((n, p, f1, e1, f40, e2)): tot[i] += x
+    if tot[0]: L.append(f'| **all days** | {tot[0]} | **{tot[1]}** | {tot[2]} | - | {tot[3]} of {tot[5]} | {tot[4]} of {tot[5]} | - | - | {tot[0] / 100:.1f} |')
     open('spl/tracker.md', 'w').write('\n'.join(L) + '\n')
 def html_section(day):
     """SPL block for the DAY-24 final email: DAY's scored charts (passes first) + the open picks."""
@@ -85,7 +120,10 @@ def html_section(day):
     nxt = ''.join(f'<tr><td {td}>{nice_name(k)}</td><td {td}>{v["after"]}</td><td {td}><b>{v["pick"]:02d}</b></td></tr>' for k, v in sorted(P.items(), key=lambda x: nice_name(x[0])))
     head = (f'<h2 style="margin-top:28px">SPL – Single Prediction Logic – {day}</h2><table style="margin:8px 0"><tr><td style="padding:10px 16px;background:#fff3d6;border-radius:6px">'
             f'<b style="font-size:22px">{p} of {n}</b><br>charts passed (ONE number each)</td><td style="width:10px"></td><td style="padding:10px 16px;background:#f4f4f4;border-radius:6px">'
-            f'dpboss {dpp} of {dpn} · lottoluck {p - dpp} of {n - dpn}<br>chance expects about {n / 100:.1f} · SPL tested 1.28% (dpboss)</td></tr></table>')
+            f'dpboss {dpp} of {dpn} · lottoluck {p - dpp} of {n - dpn}<br>chance expects about {n / 100:.1f} · SPL tested 1.28% (dpboss)</td></tr></table>'
+            + (lambda f, E: f'<p style="margin:4px 0 10px;padding:6px 10px;background:#eef3fb;border-left:4px solid #6b8fc9"><b>vs most-frequent</b> (the plain yardstick): '
+               f'SPL <b>{p}</b> v most-frequent-1 <b>{f[0]}</b> of {n} charts · EDRPASS <b>{sum(1 for c in E if D.get("dp_" + c, {}).get("ok40"))}</b> v most-frequent-40 <b>{f[1]}</b> '
+               f'of {sum(1 for c in E if "top40" in D.get("dp_" + c, {}))} charts</p>')(freq_day(D, day), EDR()))
     tbl = f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>SPL</b></td><td {td}><b>Result</b></td><td {td}><b></b></td></tr>{rows}</table>' if D else '<p><i>No SPL results scored yet for this day.</i></p>'
     ST = json.load(open('spl/strong.json')) if os.path.exists('spl/strong.json') else []
     srows = ''

@@ -450,6 +450,11 @@ def cron():
             for i in range(len(t) - 6):
                 w = tuple(t[i:i + 7]); k += w in seen; seen.add(w)
             if k > 0.01 * max(1, len(t)): bad.append(f'set {s}: chart has a copied block ({k} repeated 7-result runs) - the 40 would be built from doubled history; check the site/chart')
+        for xf in sorted(glob.glob(f'{D}/extra/X*.txt')):                       # the 7 extra charts too (Super King Night, 2026-12-08)
+            t = re.findall(r'\b\d\d\b', open(xf).read()); seen = set(); k = 0
+            for i in range(len(t) - 6):
+                w = tuple(t[i:i + 7]); k += w in seen; seen.add(w)
+            if k: bad.append(f'extra chart {os.path.basename(xf)[:-4]}: copied block ({k} repeated 7-result runs) - check the site/chart')
         if bad: alert(bad, day)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf): score(day, 'site')

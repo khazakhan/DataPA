@@ -442,6 +442,15 @@ def cron():
         try:
             rs = subprocess.run([sys.executable, 'tools/spl_daily.py', 'run'], capture_output=True, text=True, timeout=2400); print(rs.stdout.strip(), rs.stderr.strip()[-300:])
         except Exception as e: print('SPL run failed:', e)
+    dc = f'{D}/dupcheck_{today}'
+    if not os.path.exists(dc):                                                  # once a day: a chart must never hold a copied block (Set 22, 2026-12-08)
+        open(dc, 'w').write(now.isoformat()); bad = []
+        for s in SETS:
+            t = results(s); seen = set(); k = 0
+            for i in range(len(t) - 6):
+                w = tuple(t[i:i + 7]); k += w in seen; seen.add(w)
+            if k > 0.01 * max(1, len(t)): bad.append(f'set {s}: chart has a copied block ({k} repeated 7-result runs) - the 40 would be built from doubled history; check the site/chart')
+        if bad: alert(bad, day)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf): score(day, 'site')
     print(buf.getvalue()); alert(problems(buf.getvalue()), day)

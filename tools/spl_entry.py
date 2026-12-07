@@ -12,7 +12,7 @@ from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 nice = datetime.date.fromisoformat(DAY).strftime('%A %d %b %Y'); NN = lambda k: spl.nice_name(k)
-P = json.load(open(spl.PK)); D = spl.dayfile(DAY); ER = spl.EDR(); ST = json.load(open('spl/strong.json')); EJ = json.load(open('spl/edrpass.json'))
+P = json.load(open(spl.PK)); D = spl.dayfile(DAY); ER = spl.EDR(DAY); ST = json.load(open('spl/strong.json')); RPL = json.load(open('spl/replay.json')) if os.path.exists('spl/replay.json') else {}
 def rowsrc():
     """(key, after, spl pick, top40 or None, result or '', ok, ok40)"""
     out = {}
@@ -30,7 +30,7 @@ made = max((P[k]['made'] for k in P), default='?') if not RES else min((D[k]['ma
 fp = hashlib.sha256(json.dumps({k: [R[k][1], R[k][2]] for k in sorted(R)}).encode()).hexdigest()[:16].upper()
 title = (f'EDRPASS + SPL RESULT SHEET – {nice}: EDRPASS {ep} of {en} | SPL {sp_} of {sn}' if RES else f'EDRPASS + SPL ENTRY SHEET – {nice}')
 EXPLAIN = [('What this is', 'Predictions for the next result of each chart on dpbossss.com (and lottoluck.asia for SPL). The JODI = the middle two digits of panna-JODI-panna, e.g. 566-79-450 -> 79.'),
-           ('EDRPASS 20', '20 charts where a 40-number list passed most often in fair tests (about 50%; chance 40%; Tara Mumbai Night about 80%). PASS = the JODI is one of the chart\'s 40 numbers.'),
+           ('EDRPASS 20', '20 charts where a 40-number list passes most often. Honest level from the fair re-check of 08 Dec 2026: about 46% per chart (chance 40%), so about 9 of 20 on an average day. PASS = the JODI is one of the chart\'s 40 numbers.'),
            ('SPL', 'Single Prediction Logic: ONE number per chart. PASS = the JODI equals that number. Chance 1%; tested about 1.1-1.3%. *** = SPL TOP 5, S = SPL STRONG 40.'),
            ('Made before results', f'Every number was fixed on {made}, from results up to the one shown in "After" only. Fingerprint: {fp} (changes if any number changes).')]
 st = getSampleStyleSheet(); cell = ParagraphStyle('c', parent=st['BodyText'], fontSize=8, leading=9.5); mono = ParagraphStyle('m', parent=cell, fontName='Courier', fontSize=6.9, leading=8.3)
@@ -39,9 +39,9 @@ def mark(nums, r, html=False):
     on, off = ('<b style="background:#7ed37e">', '</b>') if html else ('<font backColor="#7ed37e"><b>', '</b></font>')
     return ' '.join(on + f'{x:02d}' + off if r and f'{x:02d}' == r else f'{x:02d}' for x in nums)
 # EDRPASS table
-ed = [[Paragraph(f'<b>{h}</b>', cell) for h in ('#', 'Chart', 'Tested', 'After', '40 numbers (ascending)', 'Result', 'PASS/MISS')]]; eds = []
+ed = [[Paragraph(f'<b>{h}</b>', cell) for h in ('#', 'Chart', 'Replay', 'After', '40 numbers (ascending)', 'Result', 'PASS/MISS')]]; eds = []
 for i, c in enumerate(ER, 1):
-    k = 'dp_' + c; x = R.get(k); RR = EJ.get(c, {}).get('A', [0, 1, 0, 1]); rate = f'{100 * (RR[0] + RR[2]) / (RR[1] + RR[3]):.0f}%'
+    k = 'dp_' + c; x = R.get(k); RR = RPL.get(c); rate = f'{100 * RR[0] / RR[3]:.0f}%' if RR else '-'
     if not x or not x[2]: ed.append([str(i), Paragraph(f'<b>{NN(k)[:-9]}</b>', cell), rate, '-', '-', '', '']); continue
     ok = 'PASS' if x[5] else ('MISS' if RES else ''); ed.append([str(i), Paragraph(f'<b>{NN(k)[:-9]}</b>', cell), rate, x[0], Paragraph(mark(x[2], x[3]), mono), x[3], ok])
     if ok: eds.append(('BACKGROUND', (6, i), (6, i), G if ok == 'PASS' else RD))

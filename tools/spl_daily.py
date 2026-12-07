@@ -19,7 +19,10 @@ def pick_for(digits):
     *_, (t, X) = MOD.feats(digits, start=len(digits)); return int(np.argmax(M.predict_proba(X)[:, 1]))
 def top40_for(digits):
     pick_for(digits); *_, (t, X) = MOD.feats(digits, start=len(digits)); return sorted(int(v) for v in np.argsort(-pick_for.M.predict_proba(X)[:, 1])[:40])
-EDR = lambda: json.load(open('spl/edrpass_list.json'))['edrpass'][:20] if os.path.exists('spl/edrpass_list.json') else []   # EDRPASS 20 (user 2026-12-04)
+def EDR(day=None):   # EDRPASS 20 (user 2026-12-04); from 08 Dec charts with copied history blocks are left out (fair replay), next ones move up
+    if not os.path.exists('spl/edrpass_list.json'): return []      # days before 08 Dec keep the list they were really scored with (honest record)
+    L = json.load(open('spl/edrpass_list.json')); bad = set(L.get('excluded_copied_history', []) + L.get('excluded_dead_pattern', [])) if (day or '9999') >= '2026-12-08' else set()
+    return [c for c in L['edrpass'] if c not in bad][:20]
 def freqk(dig, k):   # MOST-FREQUENT yardstick (user 2026-12-06): the k numbers drawn most often in this chart so far
     return [int(v) for v in np.argsort(-np.bincount([int(x) for x in dig], minlength=100), kind='stable')[:k]]
 def freq_back(key, v, day):
@@ -35,7 +38,7 @@ def freq_back(key, v, day):
     return [int(x.split()[1]) for x in tok if len(x.split()) > 1 and x.split()[1].isdigit() and x.split()[0] < day]
 def freq_day(D, day):
     """DAY's passes for the most-frequent yardsticks: most-frequent-1 (all charts), most-frequent-40 (EDRPASS charts)."""
-    f1 = f40 = 0; E = EDR()
+    f1 = f40 = 0; E = EDR(day)
     for k, v in D.items():
         fr1, fr40 = v.get('freq1'), v.get('freq40')
         if fr1 is None or ('top40' in v and fr40 is None):
@@ -108,7 +111,7 @@ def tracker():
     tot = [0] * 6
     ST = [x['chart'] for x in json.load(open('spl/strong.json'))] if os.path.exists('spl/strong.json') else []
     for f in sorted(os.listdir(DD)):
-        day = f[:-5]; D, n, p, dpn, dpp = summary(day); e1 = sum(1 for c in EDR() if D.get('dp_' + c, {}).get('ok40')); e2 = sum(1 for c in EDR() if 'top40' in D.get('dp_' + c, {})); f1, f40 = freq_day(D, day)
+        day = f[:-5]; D, n, p, dpn, dpp = summary(day); e1 = sum(1 for c in EDR(day) if D.get('dp_' + c, {}).get('ok40')); e2 = sum(1 for c in EDR(day) if 'top40' in D.get('dp_' + c, {})); f1, f40 = freq_day(D, day)
         L.append(f'| {day} | {n} | **{p}** | {f1} | {sum(1 for k in ST if D.get(k, {}).get("ok"))} of {sum(1 for k in ST if k in D)} | {e1} of {e2} | {f40} of {e2} | {dpp} of {dpn} | {p - dpp} of {n - dpn} | {n / 100:.1f} |')
         for i, x in enumerate((n, p, f1, e1, f40, e2)): tot[i] += x
     if tot[0]: L.append(f'| **all days** | {tot[0]} | **{tot[1]}** | {tot[2]} | - | {tot[3]} of {tot[5]} | {tot[4]} of {tot[5]} | - | - | {tot[0] / 100:.1f} |')
@@ -125,7 +128,7 @@ def html_section(day):
             f'dpboss {dpp} of {dpn} · lottoluck {p - dpp} of {n - dpn}<br>chance expects about {n / 100:.1f} · SPL tested 1.28% (dpboss)</td></tr></table>'
             + (lambda f, E: f'<p style="margin:4px 0 10px;padding:6px 10px;background:#eef3fb;border-left:4px solid #6b8fc9"><b>vs most-frequent</b> (the plain yardstick): '
                f'SPL <b>{p}</b> v most-frequent-1 <b>{f[0]}</b> of {n} charts · EDRPASS <b>{sum(1 for c in E if D.get("dp_" + c, {}).get("ok40"))}</b> v most-frequent-40 <b>{f[1]}</b> '
-               f'of {sum(1 for c in E if "top40" in D.get("dp_" + c, {}))} charts</p>')(freq_day(D, day), EDR()))
+               f'of {sum(1 for c in E if "top40" in D.get("dp_" + c, {}))} charts</p>')(freq_day(D, day), EDR(day)))
     tbl = f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>SPL</b></td><td {td}><b>Result</b></td><td {td}><b></b></td></tr>{rows}</table>' if D else '<p><i>No SPL results scored yet for this day.</i></p>'
     ST = json.load(open('spl/strong.json')) if os.path.exists('spl/strong.json') else []
     srows = ''
@@ -142,10 +145,10 @@ def html_section(day):
         t5 += (f'<tr style="background:{"#c9efc9" if v and v["ok"] else "#fffbea"}"><td {td}>⭐⭐⭐ {i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td>'
                f'<td {td}>{f"{v[chr(112)+chr(105)+chr(99)+chr(107)]:02d} → {v[chr(114)+chr(101)+chr(115)+chr(117)+chr(108)+chr(116)]} <b>{chr(80)+chr(65)+chr(83)+chr(83) if v[chr(111)+chr(107)] else chr(109)+chr(105)+chr(115)+chr(115)}</b>" if v else "waiting"}</td>'
                f'<td {td}>{o["after"] if o else "-"}</td><td {td}><b style="font-size:18px">{f"{o[chr(112)+chr(105)+chr(99)+chr(107)]:02d}" if o else "-"}</b></td><td {td}>{x["rate"]}% ({x["hits"]} hits in {x["rounds"]})</td><td {td}>{SURE[i - 1] if x["rate"] > 4 or i > 1 else SURE[1]}</td></tr>')
-    ER = EDR(); er = ''
+    ER = EDR(day); er = ''
     for i, c in enumerate(ER, 1):
-        k = 'dp_' + c; v = D.get(k); o = P.get(k); RR = json.load(open('spl/edrpass.json')).get(c, {}).get('A', [0, 1, 0, 1]) if os.path.exists('spl/edrpass.json') else [0, 1, 0, 1]
-        rate = f'{100 * (RR[0] + RR[2]) / (RR[1] + RR[3]):.1f}% ({RR[0] + RR[2]} of {RR[1] + RR[3]})'
+        k = 'dp_' + c; v = D.get(k); o = P.get(k); RP = json.load(open('spl/replay.json')).get(c) if os.path.exists('spl/replay.json') else None      # fair replay (held-out last 60)
+        rate = f'{100 * RP[0] / RP[3]:.0f}% ({RP[0]} of {RP[3]})' if RP else '-'
         aft = v.get('after', '-') if v else (o['after'] if o else '-')        # the result this day's 40 were made after
         if v and 'top40' in v:
             nums = ' '.join(f'<b style="background:#7ed37e">{x:02d}</b>' if x == int(v['result']) else f'{x:02d}' for x in v['top40']); res = f'<b>{v["result"]}</b>'; st = '<b>PASS</b>' if v['ok40'] else '<b style="color:#b00">MISS</b><br><span style="font-size:10px;color:#b00">not in the 40</span>'
@@ -157,16 +160,17 @@ def html_section(day):
                f'<td {td}><b>{o["after"] if o and v else "-"}</b></td><td {td}><span style="font-family:monospace;font-size:11px">{nxt}</span></td></tr>')
     ep = sum(1 for c in ER if D.get('dp_' + c, {}).get('ok40')); en = sum(1 for c in ER if 'top40' in D.get('dp_' + c, {}))
     edr = (f'<h2 style="margin-top:28px">EDRPASS 20 – charts that pass most often with 40 numbers: {ep} of {en} passed</h2>'
-           f'<p style="font-size:12px;color:#555">Chosen fairly: the 40-number list beat chance (40%) on each chart in BOTH halves of results it never trained on. '
-           f'As a group about 50% (chance 40%). Tara Mumbai Night about 80% (4 days in 5, steady in both halves). No chart passes every day.</p>'
-           f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#cfe2ff"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested pass rate (40)</b></td><td {td}><b>After</b></td>'
+           f'<p style="font-size:12px;color:#555">HONEST LEVEL (fair re-check 08 Dec 2026: model trained without the last 60 results of every chart, then those 60 replayed like live): '
+           f'EDRPASS 20 about 46% per chart per day, all charts 42.6%, random 40 numbers 40%. So about 9 passes from 20 charts on an average day (random: 8). '
+           f'Charts whose site history has copied blocks are left out. No chart passes every day. The rate column = that chart\'s own replay (60 results, so +/- about 6%).</p>'
+           f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#cfe2ff"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Fair replay pass rate (40)</b></td><td {td}><b>After</b></td>'
            f'<td {td}><b>40 numbers for {day} (result green)</b></td><td {td}><b>Result of {day}</b></td><td {td}><b>PASS = result inside the 40</b></td><td {td}><b>Next after<br><span style="font-weight:normal;font-size:10px">(= latest result, starts tomorrow\'s 40)</span></b></td><td {td}><b>Next 40 numbers</b></td></tr>{er}</table>')
     etext = f'\n\nEDRPASS 20: {ep} of {en} passed\n' + '\n'.join(f'{i}. {nice_name("dp_" + c)}: next 40: ' + (f'after {P["dp_" + c]["after"]}: ' + ' '.join(f'{x:02d}' for x in P["dp_" + c]["top40"]) if "top40" in P.get("dp_" + c, {}) else '-') for i, c in enumerate(ER, 1))
     top5 = (f'<h3 style="margin-top:18px">⭐⭐⭐ SPL TOP 5 – the *** charts for SPL</h3><table style="border-collapse:collapse;font-size:14px;border:2px solid #e0a800">'
             f'<tr style="background:#ffd966"><td {td}><b>***</b></td><td {td}><b>Chart</b></td><td {td}><b>SPL {day} → result</b></td><td {td}><b>Last result</b></td><td {td}><b>Next SPL</b></td><td {td}><b>Tested rate</b></td><td {td}><b>How sure</b></td></tr>{t5}</table>'
-            f'<p style="font-size:12px;color:#555">One number still misses on most days, even on the best chart (Tara Mumbai Night: about 1 hit in 20 days).</p>')
+            f'<p style="font-size:12px;color:#555">Honest level (fair re-check 08 Dec 2026): these 5 charts about 1.7% per pick, all charts 1.28%, chance 1%. One number misses on almost every day; a hit is rare on any chart.</p>')
     stbl = (f'<h3>🎯 SPL STRONG 40 – the charts where SPL tested best: {sp} of {sn} passed</h3><p style="font-size:12px;color:#555">Chosen fairly: SPL beat chance on each chart in BOTH halves of results it never trained on (ranked by the weaker half). '
-            f'As a group these charts tested about 1.5% per pick (chance 1%); Tara Mumbai Night is the strongest (about 5%, steady in both halves). One number can still miss on most days.</p>'
+            f'Honest level (fair re-check 08 Dec 2026): as a group about 1.4% per pick (chance 1%). Tara Mumbai Night removed (its old pattern died: 0 of 60). One number can still miss on most days.</p>'
             f'<table style="border-collapse:collapse;font-size:13px"><tr style="background:#ffe9b3"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested SPL rate (hits/results, two halves)</b></td>'
             f'<td {td}><b>SPL for {day}</b></td><td {td}><b>Result</b></td><td {td}><b></b></td><td {td}><b>Next SPL</b></td></tr>{srows}</table>')
     nt = f'<h3>SPL – next pick for every chart ({len(P)})</h3><table style="border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>After</b></td><td {td}><b>SPL</b></td></tr>{nxt}</table>'

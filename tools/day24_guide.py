@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-07 - new: the day\'s results come in ONE single email (final + EDRPASS + SPL + review + 4 PDF sheets) the moment all 24 sets are over or closed - no more waiting for 3 AM (section 5); EVERY email shows the laptop system time (subject starts with e.g. "08:39 05 Dec |" and the first line says "Sent: Saturday 05 Dec 2026, 08:39:35 (IST, laptop system time)"); EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-08 - HONEST CORRECTION: EDRPASS about 46% per chart (not 50-80%), SPL TOP 5 about 1.7% - fair re-check with the newest 60 results held out; Tara Mumbai Night and 7 charts with copied history removed (sections 10-11). Also 2026-12-07: the day\'s results come in ONE single email (final + EDRPASS + SPL + review + 4 PDF sheets) the moment all 24 sets are over or closed - no more waiting for 3 AM (section 5); EVERY email shows the laptop system time (subject starts with e.g. "08:39 05 Dec |" and the first line says "Sent: Saturday 05 Dec 2026, 08:39:35 (IST, laptop system time)"); EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -137,8 +137,8 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-07 - new
                                    'and a new pick is made for every chart. The final email then shows, under Live and Team A: '
                                    '*** SPL TOP 5, SPL STRONG 40 (N of M passed), all charts (PASS first) and every chart\'s next SPL.'),
             ('(automatic, first hourly run after 06:00)', 'Reads all charts again: late-night results are scored, missing picks are made.'),
-            ('*** SPL TOP 5', 'The *** charts: Tara Mumbai Night (4.8%, steady in both test halves, about 1 hit a month, Mon-Fri), '
-                                'Milan Day, Star Tara Night, Kamal Night, Kaali (about 2%, fewer hits so less sure).'),
+            ('*** SPL TOP 5', 'The *** charts: Milan Day, Star Tara Night, Kamal Night, Kaali, Night Janta. Fair re-check 08 Dec 2026: about 1.7% per pick '
+                                '(chance 1%) - a hit is still rare. Tara Mumbai Night removed: its old pattern died (0 of its newest 60).'),
             ('SPL STRONG 40', 'Charts where SPL beat chance in BOTH halves of unseen results (ranked by the weaker half). '
                                  'Fair group expectation about 1.5% per pick. List: spl/strong.json.'),
             ('python3 tools/spl_daily.py run', 'Do an SPL run by hand (read all charts, score, new picks). Takes about 10 minutes.'),
@@ -149,7 +149,7 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-07 - new
             ('python3 tools/spl_model.py --final', 'Retrain the live SPL model on all downloaded history (spl/spl_final.pkl).')], W),
      Spacer(1, 8), Paragraph('11. EDRPASS 20 - charts that pass most often with 40 numbers (automatic)', H2),
      Paragraph('The 20 dpbossss charts where a 40-number list passed most often, chosen fairly: beat chance (40%) in BOTH halves of results '
-               'the model never trained on. As a group about 50%; Tara Mumbai Night about 80% (about 4 days in 5, steady). No chart passes '
+               'the model never trained on. HONEST LEVEL (fair re-check 08 Dec 2026, last 60 results held out): about 46% per chart, all charts 42.6%, chance 40%; about 9 of 20 a day. Charts with copied site history and Tara Mumbai Night (pattern died) are left out. No chart passes '
                'every day. Same-kind pools were tested and were worse (42.5%) than one pool for all charts (43.4%), so one pool is used. '
                'These are dpbossss charts, not the 24 university sets (those stay on SUPREME-40).', N),
      table([('(automatic, night)', 'In the same SPL run: each EDRPASS chart\'s 40 numbers are scored and the next 40 made. The EDRPASS + SPL email shows '

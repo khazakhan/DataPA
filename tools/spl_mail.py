@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DAY = sys.argv[1]; DRY = '--dry' in sys.argv; a = sys.argv; sys.argv = ['x']
 import importlib.util as u; sp = u.spec_from_file_location('spl', 'tools/spl_daily.py'); spl = u.module_from_spec(sp); sp.loader.exec_module(spl); sys.argv = a
 h, t = spl.html_section(DAY); D, n, p, dpn, dpp = spl.summary(DAY)
-ER = spl.EDR(); ep = sum(1 for c in ER if D.get('dp_' + c, {}).get('ok40')); en = sum(1 for c in ER if 'top40' in D.get('dp_' + c, {}))
+ER = spl.EDR(DAY); ep = sum(1 for c in ER if D.get('dp_' + c, {}).get('ok40')); en = sum(1 for c in ER if 'top40' in D.get('dp_' + c, {}))
 nice = datetime.date.fromisoformat(DAY).strftime('%A %d %b %Y')
 subj = f'🎯 EDRPASS + SPL RESULT – {nice}: EDRPASS {ep} of {en} | SPL {p} of {n}'
 html = f'<div style="font-family:Arial,sans-serif;font-size:14px"><h2 style="margin:0">EDRPASS + SPL RESULT</h2><div style="font-size:16px;color:#444">{nice}</div>{h}<p style="color:#777;font-size:12px">Sent automatically by your laptop. No result is promised.</p></div>'

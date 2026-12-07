@@ -1,0 +1,4 @@
+charts 158 skipped (copied history): ['andhra-morning', 'milan-bazar-night', 'milan-morning', 'shagun', 'srilakshmi', 'super-king-night', 'tulsi-morning']
+ALL charts                   rounds   9480 | model 40:  42.6% (z +5.1 vs 40%) | most-frequent 40:  41.8% | SPL top-1: 1.28% (1% chance)
+EDRPASS 20 (as chosen)       rounds   1020 | model 40:  46.5% (z +4.2 vs 40%) | most-frequent 40:  43.3% | SPL top-1: 1.27% (1% chance)
+EDRPASS 20 minus copied      rounds   1020 | model 40:  46.5% (z +4.2 vs 40%) | most-frequent 40:  43.3% | SPL top-1: 1.27% (1% chance)

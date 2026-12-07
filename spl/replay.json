@@ -1,0 +1,950 @@
+{
+"amar-bazar": [
+23,
+1,
+25,
+60
+],
+"andhra-day": [
+20,
+0,
+20,
+60
+],
+"andhra-night": [
+21,
+1,
+26,
+60
+],
+"anna-bazar": [
+25,
+0,
+25,
+60
+],
+"asha-bazar": [
+23,
+0,
+23,
+60
+],
+"balaji": [
+20,
+0,
+22,
+60
+],
+"bangalore-night": [
+28,
+1,
+29,
+60
+],
+"bhagya-day": [
+19,
+1,
+20,
+60
+],
+"bhagya-night": [
+30,
+0,
+29,
+60
+],
+"bombay-day": [
+36,
+2,
+30,
+60
+],
+"bombay-night": [
+37,
+2,
+32,
+60
+],
+"bombay-rajshree-day": [
+27,
+0,
+28,
+60
+],
+"bombay-rajshree-night": [
+31,
+1,
+26,
+60
+],
+"cb": [
+25,
+2,
+22,
+60
+],
+"central-bombay": [
+22,
+1,
+24,
+60
+],
+"central-mumbai": [
+27,
+0,
+25,
+60
+],
+"chandni-morning": [
+23,
+0,
+17,
+60
+],
+"country-bazar": [
+29,
+1,
+28,
+60
+],
+"day-janta": [
+31,
+1,
+36,
+60
+],
+"diamond-night": [
+24,
+1,
+26,
+60
+],
+"diamond": [
+29,
+1,
+32,
+60
+],
+"durga-night": [
+28,
+0,
+34,
+60
+],
+"gama-day": [
+24,
+1,
+20,
+60
+],
+"gama-morning": [
+22,
+0,
+24,
+60
+],
+"gama-night": [
+20,
+2,
+20,
+60
+],
+"geeta-morning": [
+23,
+0,
+29,
+60
+],
+"gowa": [
+28,
+0,
+23,
+60
+],
+"gujrat-morning": [
+29,
+2,
+25,
+60
+],
+"gujrat-night": [
+27,
+0,
+23,
+60
+],
+"janta-morning": [
+32,
+0,
+27,
+60
+],
+"jay-shree-day": [
+34,
+1,
+27,
+60
+],
+"jio-day": [
+27,
+2,
+23,
+60
+],
+"jio-morning": [
+23,
+0,
+18,
+60
+],
+"jio-night": [
+24,
+2,
+24,
+60
+],
+"kaali": [
+33,
+2,
+34,
+60
+],
+"kalyan-morning": [
+30,
+1,
+28,
+60
+],
+"kalyan-night": [
+27,
+2,
+21,
+60
+],
+"kalyan-raja": [
+25,
+1,
+22,
+60
+],
+"kalyan-rani": [
+31,
+0,
+30,
+60
+],
+"kalyan-sridevi-night": [
+21,
+1,
+22,
+60
+],
+"kalyan-sridevi": [
+25,
+1,
+24,
+60
+],
+"kalyan": [
+28,
+3,
+19,
+60
+],
+"kamal-day": [
+32,
+2,
+29,
+60
+],
+"kamal-morning": [
+26,
+0,
+21,
+60
+],
+"kamal-night": [
+23,
+1,
+21,
+60
+],
+"kamdhenu-night": [
+29,
+1,
+27,
+60
+],
+"kamdhenu": [
+22,
+0,
+21,
+60
+],
+"karnataka-day": [
+27,
+0,
+26,
+60
+],
+"karnataka-evening": [
+28,
+0,
+26,
+60
+],
+"kirti": [
+22,
+2,
+25,
+60
+],
+"kohinoor-day": [
+23,
+2,
+25,
+60
+],
+"kohinoor-night": [
+29,
+0,
+21,
+60
+],
+"lucky-day": [
+29,
+0,
+30,
+60
+],
+"madhur-day": [
+21,
+0,
+26,
+60
+],
+"madhur-morning": [
+24,
+0,
+26,
+60
+],
+"madhur-night": [
+25,
+0,
+21,
+60
+],
+"madhuri-night": [
+19,
+0,
+26,
+60
+],
+"madhuri": [
+17,
+1,
+20,
+60
+],
+"mahadevi-morning": [
+20,
+0,
+22,
+60
+],
+"mahadevi-night": [
+25,
+0,
+29,
+60
+],
+"mahadevi": [
+31,
+0,
+26,
+60
+],
+"mahakal-morning": [
+24,
+0,
+23,
+60
+],
+"mahakal-night": [
+20,
+0,
+22,
+60
+],
+"mahakal": [
+23,
+0,
+23,
+60
+],
+"maharani-day": [
+22,
+1,
+24,
+60
+],
+"maharani-night": [
+28,
+0,
+27,
+60
+],
+"maharani": [
+27,
+1,
+18,
+60
+],
+"main-bazar-day": [
+29,
+1,
+37,
+60
+],
+"main-bazar-morning": [
+28,
+1,
+26,
+60
+],
+"main-bazar-night": [
+20,
+0,
+20,
+60
+],
+"main-bazar": [
+22,
+0,
+22,
+60
+],
+"main-mumbai-night": [
+28,
+1,
+29,
+60
+],
+"main-sridevi-day": [
+22,
+1,
+26,
+60
+],
+"main-sridevi": [
+27,
+1,
+25,
+60
+],
+"malwa-morning": [
+31,
+1,
+24,
+60
+],
+"mangal-bazar": [
+24,
+1,
+19,
+60
+],
+"mangal-day": [
+32,
+2,
+32,
+60
+],
+"mangal-morning": [
+25,
+0,
+20,
+60
+],
+"mangal-night": [
+25,
+0,
+26,
+60
+],
+"maya-bazar": [
+21,
+2,
+25,
+60
+],
+"meena-bazar": [
+28,
+1,
+26,
+60
+],
+"meena-morning": [
+25,
+0,
+17,
+60
+],
+"metro": [
+20,
+1,
+22,
+60
+],
+"milan-bazar-day": [
+30,
+1,
+32,
+60
+],
+"milan-bazar-morning": [
+33,
+0,
+33,
+60
+],
+"milan-day": [
+33,
+1,
+26,
+60
+],
+"milan-night": [
+26,
+2,
+21,
+60
+],
+"money-bazar": [
+27,
+2,
+21,
+60
+],
+"mumbai-day": [
+28,
+1,
+29,
+60
+],
+"mumbai-morning": [
+25,
+0,
+24,
+60
+],
+"mumbai-night": [
+27,
+0,
+28,
+60
+],
+"new-ratan-day": [
+24,
+1,
+27,
+60
+],
+"new-ratan-night": [
+24,
+1,
+20,
+60
+],
+"night-janta": [
+28,
+0,
+30,
+60
+],
+"night-time-bazar": [
+24,
+3,
+27,
+60
+],
+"ntr-day": [
+25,
+1,
+27,
+60
+],
+"ntr-morning": [
+24,
+2,
+22,
+60
+],
+"ntr-night": [
+24,
+1,
+23,
+60
+],
+"old-main-mumbai": [
+31,
+0,
+33,
+60
+],
+"padmavathi-night": [
+23,
+0,
+24,
+60
+],
+"padmavathi": [
+28,
+2,
+23,
+60
+],
+"paisa-bazar": [
+29,
+0,
+26,
+60
+],
+"panchganga": [
+26,
+1,
+28,
+60
+],
+"paras-day": [
+21,
+0,
+27,
+60
+],
+"paras-night": [
+21,
+0,
+25,
+60
+],
+"parel-day": [
+29,
+0,
+20,
+60
+],
+"prabhat-night": [
+18,
+2,
+28,
+60
+],
+"prabhat": [
+27,
+0,
+28,
+60
+],
+"puna-bazar": [
+23,
+0,
+28,
+60
+],
+"puna-night-main": [
+29,
+1,
+23,
+60
+],
+"radha-mumbai-day": [
+29,
+0,
+23,
+60
+],
+"radha-mumbai-night": [
+19,
+1,
+27,
+60
+],
+"rajdhani-day": [
+20,
+0,
+24,
+60
+],
+"rajdhani-night": [
+30,
+2,
+28,
+60
+],
+"rajshree": [
+26,
+2,
+23,
+60
+],
+"rakhi-morning": [
+18,
+1,
+17,
+60
+],
+"ratan-day": [
+15,
+0,
+23,
+60
+],
+"ratan-khatri": [
+27,
+2,
+29,
+60
+],
+"ratna-day": [
+30,
+2,
+22,
+60
+],
+"ratna-morning": [
+27,
+2,
+24,
+60
+],
+"ratna-night": [
+20,
+0,
+24,
+60
+],
+"rose-bazar-day": [
+32,
+0,
+27,
+60
+],
+"rose-bazar-night": [
+28,
+0,
+22,
+60
+],
+"shri-day": [
+28,
+2,
+32,
+60
+],
+"shri-night": [
+24,
+1,
+19,
+60
+],
+"sita-day": [
+18,
+0,
+24,
+60
+],
+"sita-morning": [
+28,
+2,
+29,
+60
+],
+"sita-night": [
+17,
+1,
+18,
+60
+],
+"sitara-bazar": [
+22,
+0,
+25,
+60
+],
+"sri-dhanalaxmi": [
+26,
+0,
+21,
+60
+],
+"sridevi-day": [
+29,
+2,
+30,
+60
+],
+"sridevi-morning": [
+31,
+2,
+34,
+60
+],
+"sridevi-night": [
+31,
+3,
+30,
+60
+],
+"sridevi": [
+20,
+0,
+19,
+60
+],
+"srilaxmi-day": [
+26,
+0,
+29,
+60
+],
+"star-tara-day": [
+26,
+0,
+23,
+60
+],
+"star-tara-morning": [
+23,
+1,
+15,
+60
+],
+"star-tara-night": [
+25,
+1,
+20,
+60
+],
+"sunday-bazar": [
+28,
+0,
+37,
+60
+],
+"super-king": [
+19,
+0,
+23,
+60
+],
+"super-night": [
+18,
+1,
+18,
+60
+],
+"super-time": [
+27,
+0,
+32,
+60
+],
+"supreme-day": [
+30,
+2,
+31,
+60
+],
+"supreme-morning": [
+22,
+0,
+24,
+60
+],
+"supreme-night": [
+27,
+1,
+32,
+60
+],
+"taqdeer-bazar": [
+27,
+0,
+22,
+60
+],
+"tara-mumbai-day": [
+16,
+0,
+18,
+60
+],
+"tara-mumbai-night": [
+16,
+0,
+20,
+60
+],
+"teen-patti": [
+30,
+0,
+27,
+60
+],
+"time-bazar-day": [
+29,
+1,
+28,
+60
+],
+"time-bazar-morning": [
+18,
+2,
+22,
+60
+],
+"time-bazar": [
+25,
+1,
+20,
+60
+],
+"vaishnavi-day": [
+26,
+0,
+33,
+60
+],
+"worli-morning": [
+34,
+1,
+31,
+60
+],
+"worli-mumbai-day": [
+32,
+0,
+23,
+60
+],
+"worli-mumbai-night": [
+22,
+1,
+24,
+60
+],
+"worli-mumbai": [
+27,
+1,
+24,
+60
+],
+"worli-night": [
+25,
+0,
+25,
+60
+]
+}

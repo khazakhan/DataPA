@@ -1,282 +1,275 @@
 [
-{
-"chart": "dp_tara-mumbai-night",
-"hits": 58,
-"rounds": 1203,
-"rate": 4.82,
-"both": "26/601 + 32/602"
-},
-{
-"chart": "dp_milan-day",
-"hits": 16,
-"rounds": 715,
-"rate": 2.24,
-"both": "7/357 + 9/358"
-},
-{
-"chart": "dp_star-tara-night",
-"hits": 6,
-"rounds": 285,
-"rate": 2.11,
-"both": "3/142 + 3/143"
-},
-{
-"chart": "dp_kamal-night",
-"hits": 8,
-"rounds": 412,
-"rate": 1.94,
-"both": "4/206 + 4/206"
-},
-{
-"chart": "dp_kaali",
-"hits": 11,
-"rounds": 571,
-"rate": 1.93,
-"both": "6/285 + 5/286"
-},
-{
-"chart": "dp_night-janta",
-"hits": 5,
-"rounds": 209,
-"rate": 2.39,
-"both": "2/104 + 3/105"
-},
-{
-"chart": "dp_diamond-night",
-"hits": 11,
-"rounds": 602,
-"rate": 1.83,
-"both": "6/301 + 5/301"
-},
-{
-"chart": "dp_main-mumbai-night",
-"hits": 4,
-"rounds": 220,
-"rate": 1.82,
-"both": "2/110 + 2/110"
-},
-{
-"chart": "dp_chandni-morning",
-"hits": 4,
-"rounds": 234,
-"rate": 1.71,
-"both": "2/117 + 2/117"
-},
-{
-"chart": "dp_ntr-day",
-"hits": 10,
-"rounds": 508,
-"rate": 1.97,
-"both": "6/254 + 4/254"
-},
-{
-"chart": "dp_asha-bazar",
-"hits": 4,
-"rounds": 241,
-"rate": 1.66,
-"both": "2/120 + 2/121"
-},
-{
-"chart": "dp_mahadevi-morning",
-"hits": 6,
-"rounds": 382,
-"rate": 1.57,
-"both": "3/191 + 3/191"
-},
-{
-"chart": "dp_tulsi-morning",
-"hits": 6,
-"rounds": 393,
-"rate": 1.53,
-"both": "3/196 + 3/197"
-},
-{
-"chart": "dp_supreme-day",
-"hits": 18,
-"rounds": 984,
-"rate": 1.83,
-"both": "11/492 + 7/492"
-},
-{
-"chart": "dp_andhra-night",
-"hits": 9,
-"rounds": 409,
-"rate": 2.2,
-"both": "3/204 + 6/205"
-},
-{
-"chart": "dp_bombay-rajshree-day",
-"hits": 13,
-"rounds": 716,
-"rate": 1.82,
-"both": "5/358 + 8/358"
-},
-{
-"chart": "dp_shagun",
-"hits": 8,
-"rounds": 420,
-"rate": 1.9,
-"both": "3/210 + 5/210"
-},
-{
-"chart": "dp_mangal-day",
-"hits": 4,
-"rounds": 273,
-"rate": 1.47,
-"both": "2/136 + 2/137"
-},
-{
-"chart": "dp_ratna-night",
-"hits": 4,
-"rounds": 275,
-"rate": 1.45,
-"both": "2/137 + 2/138"
-},
-{
-"chart": "dp_shri-day",
-"hits": 13,
-"rounds": 582,
-"rate": 2.23,
-"both": "4/291 + 9/291"
-},
-{
-"chart": "dp_ratna-morning",
-"hits": 6,
-"rounds": 282,
-"rate": 2.13,
-"both": "2/141 + 4/141"
-},
-{
-"chart": "dp_rose-bazar-night",
-"hits": 8,
-"rounds": 592,
-"rate": 1.35,
-"both": "4/296 + 4/296"
-},
-{
-"chart": "dp_worli-morning",
-"hits": 6,
-"rounds": 286,
-"rate": 2.1,
-"both": "2/143 + 4/143"
-},
-{
-"chart": "dp_time-bazar-morning",
-"hits": 7,
-"rounds": 445,
-"rate": 1.57,
-"both": "4/222 + 3/223"
-},
-{
-"chart": "dp_srilakshmi",
-"hits": 6,
-"rounds": 447,
-"rate": 1.34,
-"both": "3/223 + 3/224"
-},
-{
-"chart": "dp_teen-patti",
-"hits": 11,
-"rounds": 626,
-"rate": 1.76,
-"both": "7/313 + 4/313"
-},
-{
-"chart": "dp_sridevi-night",
-"hits": 12,
-"rounds": 811,
-"rate": 1.48,
-"both": "7/405 + 5/406"
-},
-{
-"chart": "dp_supreme-night",
-"hits": 12,
-"rounds": 980,
-"rate": 1.22,
-"both": "6/490 + 6/490"
-},
-{
-"chart": "dp_madhuri-night",
-"hits": 11,
-"rounds": 838,
-"rate": 1.31,
-"both": "5/419 + 6/419"
-},
-{
-"chart": "dp_milan-bazar-night",
-"hits": 80,
-"rounds": 677,
-"rate": 11.82,
-"both": "76/338 + 4/339"
-},
-{
-"chart": "dp_rajdhani-day",
-"hits": 22,
-"rounds": 1200,
-"rate": 1.83,
-"both": "15/600 + 7/600"
-},
-{
-"chart": "dp_kalyan-sridevi-night",
-"hits": 4,
-"rounds": 349,
-"rate": 1.15,
-"both": "2/174 + 2/175"
-},
-{
-"chart": "dp_worli-mumbai-night",
-"hits": 5,
-"rounds": 351,
-"rate": 1.42,
-"both": "2/175 + 3/176"
-},
-{
-"chart": "dp_main-sridevi",
-"hits": 5,
-"rounds": 367,
-"rate": 1.36,
-"both": "3/183 + 2/184"
-},
-{
-"chart": "dp_milan-morning",
-"hits": 10,
-"rounds": 746,
-"rate": 1.34,
-"both": "4/373 + 6/373"
-},
-{
-"chart": "dp_kalyan-morning",
-"hits": 10,
-"rounds": 952,
-"rate": 1.05,
-"both": "5/476 + 5/476"
-},
-{
-"chart": "dp_madhur-night",
-"hits": 9,
-"rounds": 768,
-"rate": 1.17,
-"both": "5/384 + 4/384"
-},
-{
-"chart": "dp_mahadevi-night",
-"hits": 6,
-"rounds": 383,
-"rate": 1.57,
-"both": "4/191 + 2/192"
-},
-{
-"chart": "dp_maharani",
-"hits": 11,
-"rounds": 578,
-"rate": 1.9,
-"both": "8/289 + 3/289"
-},
-{
-"chart": "dp_milan-bazar-day",
-"hits": 5,
-"rounds": 386,
-"rate": 1.3,
-"both": "2/193 + 3/193"
-}
+ {
+  "chart": "dp_milan-day",
+  "hits": 16,
+  "rounds": 715,
+  "rate": 2.24,
+  "both": "7/357 + 9/358"
+ },
+ {
+  "chart": "dp_star-tara-night",
+  "hits": 6,
+  "rounds": 285,
+  "rate": 2.11,
+  "both": "3/142 + 3/143"
+ },
+ {
+  "chart": "dp_kamal-night",
+  "hits": 8,
+  "rounds": 412,
+  "rate": 1.94,
+  "both": "4/206 + 4/206"
+ },
+ {
+  "chart": "dp_kaali",
+  "hits": 11,
+  "rounds": 571,
+  "rate": 1.93,
+  "both": "6/285 + 5/286"
+ },
+ {
+  "chart": "dp_night-janta",
+  "hits": 5,
+  "rounds": 209,
+  "rate": 2.39,
+  "both": "2/104 + 3/105"
+ },
+ {
+  "chart": "dp_diamond-night",
+  "hits": 11,
+  "rounds": 602,
+  "rate": 1.83,
+  "both": "6/301 + 5/301"
+ },
+ {
+  "chart": "dp_main-mumbai-night",
+  "hits": 4,
+  "rounds": 220,
+  "rate": 1.82,
+  "both": "2/110 + 2/110"
+ },
+ {
+  "chart": "dp_chandni-morning",
+  "hits": 4,
+  "rounds": 234,
+  "rate": 1.71,
+  "both": "2/117 + 2/117"
+ },
+ {
+  "chart": "dp_ntr-day",
+  "hits": 10,
+  "rounds": 508,
+  "rate": 1.97,
+  "both": "6/254 + 4/254"
+ },
+ {
+  "chart": "dp_asha-bazar",
+  "hits": 4,
+  "rounds": 241,
+  "rate": 1.66,
+  "both": "2/120 + 2/121"
+ },
+ {
+  "chart": "dp_mahadevi-morning",
+  "hits": 6,
+  "rounds": 382,
+  "rate": 1.57,
+  "both": "3/191 + 3/191"
+ },
+ {
+  "chart": "dp_tulsi-morning",
+  "hits": 6,
+  "rounds": 393,
+  "rate": 1.53,
+  "both": "3/196 + 3/197"
+ },
+ {
+  "chart": "dp_supreme-day",
+  "hits": 18,
+  "rounds": 984,
+  "rate": 1.83,
+  "both": "11/492 + 7/492"
+ },
+ {
+  "chart": "dp_andhra-night",
+  "hits": 9,
+  "rounds": 409,
+  "rate": 2.2,
+  "both": "3/204 + 6/205"
+ },
+ {
+  "chart": "dp_bombay-rajshree-day",
+  "hits": 13,
+  "rounds": 716,
+  "rate": 1.82,
+  "both": "5/358 + 8/358"
+ },
+ {
+  "chart": "dp_shagun",
+  "hits": 8,
+  "rounds": 420,
+  "rate": 1.9,
+  "both": "3/210 + 5/210"
+ },
+ {
+  "chart": "dp_mangal-day",
+  "hits": 4,
+  "rounds": 273,
+  "rate": 1.47,
+  "both": "2/136 + 2/137"
+ },
+ {
+  "chart": "dp_ratna-night",
+  "hits": 4,
+  "rounds": 275,
+  "rate": 1.45,
+  "both": "2/137 + 2/138"
+ },
+ {
+  "chart": "dp_shri-day",
+  "hits": 13,
+  "rounds": 582,
+  "rate": 2.23,
+  "both": "4/291 + 9/291"
+ },
+ {
+  "chart": "dp_ratna-morning",
+  "hits": 6,
+  "rounds": 282,
+  "rate": 2.13,
+  "both": "2/141 + 4/141"
+ },
+ {
+  "chart": "dp_rose-bazar-night",
+  "hits": 8,
+  "rounds": 592,
+  "rate": 1.35,
+  "both": "4/296 + 4/296"
+ },
+ {
+  "chart": "dp_worli-morning",
+  "hits": 6,
+  "rounds": 286,
+  "rate": 2.1,
+  "both": "2/143 + 4/143"
+ },
+ {
+  "chart": "dp_time-bazar-morning",
+  "hits": 7,
+  "rounds": 445,
+  "rate": 1.57,
+  "both": "4/222 + 3/223"
+ },
+ {
+  "chart": "dp_srilakshmi",
+  "hits": 6,
+  "rounds": 447,
+  "rate": 1.34,
+  "both": "3/223 + 3/224"
+ },
+ {
+  "chart": "dp_teen-patti",
+  "hits": 11,
+  "rounds": 626,
+  "rate": 1.76,
+  "both": "7/313 + 4/313"
+ },
+ {
+  "chart": "dp_sridevi-night",
+  "hits": 12,
+  "rounds": 811,
+  "rate": 1.48,
+  "both": "7/405 + 5/406"
+ },
+ {
+  "chart": "dp_supreme-night",
+  "hits": 12,
+  "rounds": 980,
+  "rate": 1.22,
+  "both": "6/490 + 6/490"
+ },
+ {
+  "chart": "dp_madhuri-night",
+  "hits": 11,
+  "rounds": 838,
+  "rate": 1.31,
+  "both": "5/419 + 6/419"
+ },
+ {
+  "chart": "dp_milan-bazar-night",
+  "hits": 80,
+  "rounds": 677,
+  "rate": 11.82,
+  "both": "76/338 + 4/339"
+ },
+ {
+  "chart": "dp_rajdhani-day",
+  "hits": 22,
+  "rounds": 1200,
+  "rate": 1.83,
+  "both": "15/600 + 7/600"
+ },
+ {
+  "chart": "dp_kalyan-sridevi-night",
+  "hits": 4,
+  "rounds": 349,
+  "rate": 1.15,
+  "both": "2/174 + 2/175"
+ },
+ {
+  "chart": "dp_worli-mumbai-night",
+  "hits": 5,
+  "rounds": 351,
+  "rate": 1.42,
+  "both": "2/175 + 3/176"
+ },
+ {
+  "chart": "dp_main-sridevi",
+  "hits": 5,
+  "rounds": 367,
+  "rate": 1.36,
+  "both": "3/183 + 2/184"
+ },
+ {
+  "chart": "dp_milan-morning",
+  "hits": 10,
+  "rounds": 746,
+  "rate": 1.34,
+  "both": "4/373 + 6/373"
+ },
+ {
+  "chart": "dp_kalyan-morning",
+  "hits": 10,
+  "rounds": 952,
+  "rate": 1.05,
+  "both": "5/476 + 5/476"
+ },
+ {
+  "chart": "dp_madhur-night",
+  "hits": 9,
+  "rounds": 768,
+  "rate": 1.17,
+  "both": "5/384 + 4/384"
+ },
+ {
+  "chart": "dp_mahadevi-night",
+  "hits": 6,
+  "rounds": 383,
+  "rate": 1.57,
+  "both": "4/191 + 2/192"
+ },
+ {
+  "chart": "dp_maharani",
+  "hits": 11,
+  "rounds": 578,
+  "rate": 1.9,
+  "both": "8/289 + 3/289"
+ },
+ {
+  "chart": "dp_milan-bazar-day",
+  "hits": 5,
+  "rounds": 386,
+  "rate": 1.3,
+  "both": "2/193 + 3/193"
+ }
 ]

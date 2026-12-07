@@ -1,0 +1,12 @@
+{
+ "removed_2026-12-08": [
+  {
+   "chart": "dp_tara-mumbai-night",
+   "hits": 58,
+   "rounds": 1203,
+   "rate": 4.82,
+   "both": "26/601 + 32/602"
+  }
+ ],
+ "why": "fair replay: SPL 0/60, 40-list 16/60; old pattern dead"
+}

@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new: EVERY email shows the laptop system time (subject starts with e.g. "08:39 05 Dec |" and the first line says "Sent: Saturday 05 Dec 2026, 08:39:35 (IST, laptop system time)"); EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-07 - new: the day\'s results come in ONE single email (final + EDRPASS + SPL + review + 4 PDF sheets) the moment all 24 sets are over or closed - no more waiting for 3 AM (section 5); EVERY email shows the laptop system time (subject starts with e.g. "08:39 05 Dec |" and the first line says "Sent: Saturday 05 Dec 2026, 08:39:35 (IST, laptop system time)"); EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -75,16 +75,21 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new
                             'wakes from sleep or starts, a missed check runs at once and emails everything that came in meanwhile. At the '
                             'first check after 06:00 of a new day, the finished day\'s final table is mailed and the new day\'s lists are made. '
                             'Laptop must be on, awake and online.'),
-            ('(automatic, every 5 min)', 'FINAL EMAIL: the moment all 24 results of the day are in, one neat email - date in the title, '
-                                       'colour-coded final results (live + Team A), extra charts and the NEXT day\'s new 40-number lists. Once a day. '
-                                       'A game closed for the day (** on its site) counts as "no result".'),
-            ('(automatic, 06:05 every morning)', 'ENTRY SHEET email "DAY-24 ENTRY SHEET – <date>": the 24 games in the MS app order, each with its '
+            ('(automatic, every 5 min)', 'ALL EMAILS AT ONCE the moment every set of the day is CLOSED (updated 2026-12-07, was 3 AM): every set has its result, or is '
+                                       'closed today - a set regularly closed on this weekday (learned from its chart: Sunday 05 08 09 12 15 18 19 20 21 23, '
+                                       'Saturday 20 21 23) or 90 minutes past its close time with no result (holiday). Then ONE single email '
+                                       '"DAY-24 ALL RESULTS – <date>: N of M passed | EDRPASS a of b | SPL c of d": the final results (colour-coded live + '
+                                       'Team A, extra charts, NEXT day\'s 40-number lists), the EDRPASS + SPL section, the daily review, and 4 PDFs attached '
+                                       '(DAY-24 result sheet + next-day entry sheet, EDRPASS + SPL result sheet + next-day entry sheet). Once a day; '
+                                       '3 AM stays only as a safety net. '
+                                       'A closed set counts as "no result".'),
+            ('(inside the one daily email; 06:05 only if it did not go)', 'ENTRY SHEET (PDF) "DAY-24 ENTRY SHEET – <date>": the 24 games in the MS app order, each with its '
                                                 'close time and 40 numbers on one line, an explanation box (what it is, JODI rule, PASS/MISS, chance, '
                                                 'time the numbers were fixed + fingerprint) and empty Result JODI / PASS-MISS columns; one-page PDF '
                                                 'attached - ready to forward to the university. Once a day.'),
-            ('(automatic, night, after the final email)', 'RESULT SHEET email "DAY-24 RESULT SHEET – <date>: N of 24 passed": the same sheet filled in - '
+            ('(inside the one daily email)', 'RESULT SHEET (PDF) "DAY-24 RESULT SHEET – <date>: N of 24 passed": the same sheet filled in - '
                                                          'each result, PASS (green) / MISS (red), the result highlighted inside its 40 numbers, TOTAL.'),
-            ('(automatic, night, after the result sheet)', 'DAILY REVIEW email "🔎 DAY-24 DAILY REVIEW – <date>": every set\'s rank 1-100 (live and Team A), '
+            ('(inside the one daily email)', 'DAILY REVIEW "🔎 DAY-24 DAILY REVIEW – <date>": every set\'s rank 1-100 (live and Team A), '
                                                           'near misses, why the misses happened, the running record of all days, and the boost '
                                                           'checks R1-R4 (fixed in advance): Team A only after 30+ days with z >= +2; a set under 25% '
                                                           'over 20+ days -> check its data; near misses reported only (40 cap); a pattern the model '
@@ -150,13 +155,14 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-05 - new
      table([('(automatic, night)', 'In the same SPL run: each EDRPASS chart\'s 40 numbers are scored and the next 40 made. The EDRPASS + SPL email shows '
                                    '"EDRPASS 20: N of M passed" first, before SPL: Chart, Tested pass rate, After, 40 numbers for the day '
                                    '(result green), Result, PASS/miss, Next after, Next 40 numbers.'),
-            ('(automatic, right after the final email)', 'OWN EMAIL "🎯 EDRPASS + SPL RESULT – <date>: EDRPASS N of M | SPL N of M": '
+            ('(inside the one daily email)', 'EDRPASS + SPL section (counts also in the email title "EDRPASS N of M | SPL N of M"): '
                                                          'EDRPASS 20, *** SPL TOP 5, SPL STRONG 40, all charts and the next picks.'),
-            ('(automatic, right after that)', 'EDRPASS + SPL RESULT SHEET – <date> (filled: result, PASS/MISS, TOTAL) and EDRPASS + SPL ENTRY SHEET – <next date> '
+            ('(inside the one daily email, PDFs)', 'EDRPASS + SPL RESULT SHEET – <date> (filled: result, PASS/MISS, TOTAL) and EDRPASS + SPL ENTRY SHEET – <next date> '
                                               '(the new numbers), each as email + printable PDF like the DAY-24 sheets: explanation box, After, the 40 numbers / SPL '
                                               'number, fingerprint. Page 1 EDRPASS 20, page 2 SPL for all charts (*** TOP 5, S STRONG 40, LL lottoluck). PDFs in spl/sheets/.'),
             ('python3 tools/spl_entry.py DAY [--results] [--dry]', 'Send the EDRPASS + SPL entry sheet (or with --results the result sheet) of DAY by hand.'),
-            ('python3 tools/spl_mail.py DAY [--dry]', 'Send (or preview the title of) the EDRPASS + SPL email of DAY by hand.'),
+            ('python3 tools/day24_allmail.py DAY [--dry]', 'Send (or preview) the ONE daily email of DAY by hand.'),
+            ('python3 tools/spl_mail.py DAY [--dry]', 'Send (or preview the title of) only the EDRPASS + SPL part of DAY as its own email.'),
             ('python3 tools/edrpass_test.py', 'Re-run the EDRPASS test (one pool v same-kind pools, choose charts on one period, confirm on a later one). '
                                               'Writes spl/edrpass.json and the list spl/edrpass_list.json. About 20 minutes.'),
             ('cat spl/tracker.md', 'Daily counts, including the column "EDRPASS 20 (40 numbers)".')], W)]

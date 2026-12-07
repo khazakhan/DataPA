@@ -300,21 +300,18 @@ def status():
     print(f'lists made for: {", ".join(have) or "none"}\n\n| Set | results | last 3 |\n|---|---|---|')
     for s in SETS: r = results(s); print(f'| {s} | {len(r)} | {" ".join(r[-3:])} |')
 def final_mail(day):
-    """DAY's whole email batch (user 2026-12-06: at 3 AM, nothing missed): final (live + Team A) with the next day's lists, EDRPASS + SPL result,
-    both result sheets, both next-day entry sheets, review.  Every email is ticked off in day24/mailed_steps_DAY.json; one that fails is tried
-    3 times, and a later call (the 5-minute watcher) sends only what is still missing.  Anything still unsent after that -> warning email."""
+    """DAY's ONE email (user 2026-12-07), sent the moment every set is over or closed: SPL/EDRPASS charts read once, then tools/day24_allmail.py =
+    final (live + Team A, next day's lists, EDRPASS + SPL) + review + 4 PDF sheets.  Ticked off in day24/mailed_steps_DAY.json; tried 3 times,
+    then again by the 5-minute watcher; still unsent -> warning email."""
     import time
     nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
     sf = f'{D}/mailed_steps_{day}.json'; done = json.load(open(sf)) if os.path.exists(sf) else {}
     if os.path.exists(f'{D}/mailed_final_{day}'): done.setdefault('final', 'before steps')
-    steps = [('final', ['tools/day24_final.py', day]), ('spl_mail', ['tools/spl_mail.py', day]),
-             ('spl_result_sheet', ['tools/spl_entry.py', day, '--results']), ('spl_entry_sheet', ['tools/spl_entry.py', nxt]),
-             ('result_sheet', ['tools/day24_entry.py', day, '--results']), ('entry_sheet', ['tools/day24_entry.py', nxt]),
-             ('review', ['tools/day24_review.py', day])]
-    if os.path.exists(f'{D}/mailed_entry_{nxt}'): done.setdefault('entry_sheet', 'sent earlier')
-    if all(k in done for k, _ in steps): return
+    # user 2026-12-07: everything in ONE email (final + EDRPASS/SPL + review + the 4 PDF sheets) - tools/day24_allmail.py
+    if 'final' in done or 'all' in done: return                         # this day's email already went (old 7-email days included)
+    steps = [('all', ['tools/day24_allmail.py', day])]
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
-    if 'final' not in done and 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email
+    if 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email
         for t in range(2):
             try:
                 rs = subprocess.run([sys.executable, 'tools/spl_daily.py', 'run'], capture_output=True, text=True, timeout=2400); print(rs.stdout.strip(), rs.stderr.strip()[-300:])
@@ -325,15 +322,13 @@ def final_mail(day):
     failed = []
     for k, cmd in steps:
         if k in done: continue
-        if k != 'final' and 'final' not in done: failed.append(k); continue     # the final email always goes first
         for t in range(3):
             r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True); print(r.stdout.strip(), r.stderr.strip()[-300:])
-            if 'sent' in r.stdout: break
+            if 'all-in-one email sent' in r.stdout: break
             print(f'{k}: not sent (try {t + 1} of 3)'); time.sleep(60)
-        if 'sent' in r.stdout:
+        if 'all-in-one email sent' in r.stdout:
             done[k] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1)
-            if k == 'final': open(f'{D}/mailed_final_{day}', 'w').write(done[k])
-            if k == 'entry_sheet': open(f'{D}/mailed_entry_{nxt}', 'w').write(done[k])
+            open(f'{D}/mailed_final_{day}', 'w').write(done[k]); open(f'{D}/mailed_entry_{nxt}', 'w').write(done[k])
         else: failed.append(k)
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
 def alert(lines, day):
@@ -362,19 +357,47 @@ def problems(out):
     f = f'{D}/last_problems.txt'; prev = set(open(f).read().splitlines()) if os.path.exists(f) else set()
     open(f, 'w').write('\n'.join(sorted({key(l) for l in now})))
     return [l for l in now if key(l) in prev]
+def closed_weekdays(s):
+    """Weekdays (0=Mon) a set is regularly closed, learned from its chart: weekly rows of 7/6/5 columns, plus a column that is ** in 70%+ of weeks."""
+    R = rows(s); n = collections.Counter(len(r) for r in R[-40:]).most_common(1)[0][0]
+    full = [r for r in R[-60:] if len(r) == n][-25:]
+    out = set(range(n, 7))
+    for j in range(n):
+        if full and sum(r[j] == '**' for r in full) >= 0.7 * len(full): out.add(j)
+    return out
+def day_closed(day, T):
+    """User 2026-12-07: send the whole batch the moment every set is closed (not at 3 AM).  A set still without a result counts as closed if
+    it is regularly closed on this weekday, or its game closed more than 90 minutes ago (late/holiday).  Returns (closed, still_waiting)."""
+    wd = datetime.date.fromisoformat(day).weekday(); now = datetime.datetime.now(); shut, wait = [], []
+    closes = {o['set']: o.get('close') for o in json.load(open(f'{D}/app_order.json'))} if os.path.exists(f'{D}/app_order.json') else {}
+    for s in SETS:
+        if T[s].get('result') is not None: continue
+        if wd in closed_weekdays(s): shut.append(s); continue
+        c = closes.get(s)
+        if c:
+            t = datetime.datetime.strptime(f'{day} {c}', '%Y-%m-%d %I:%M %p')
+            if t.hour < 4: t += datetime.timedelta(days=1)
+            if now > t + datetime.timedelta(minutes=90): shut.append(s); continue
+        wait.append(s)
+    return shut, wait
 def watch():
-    """Every 5 minutes (timer): only while the newest day is not complete - read the sites; the moment all 24 are in, send the final email."""
+    """Every 5 minutes (timer): read the sites for the newest days; the moment every set has a result or is closed, close the day and send
+    ALL its emails at once (user 2026-12-07; was 3 AM).  final3() at 3 AM stays as the safety net."""
     days = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/20??-??-??.json'))
     for day in days[-2:]:
         T = json.load(open(f'{LI}/{day}.json'))
-        if os.path.exists(f'{D}/mailed_final_{day}'): continue
+        if os.path.exists(f'{D}/mailed_final_{day}') or os.path.exists(f'{D}/final3_started_{day}'): continue
         if any(T[s].get('result') is None for s in SETS):
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf): score(day, 'site', quiet=True)
             alert(problems(buf.getvalue()), day)
             T = json.load(open(f'{LI}/{day}.json'))
-        # final email batch is sent at 3:00 AM by final3() (user 2026-12-06), not here
-    for day in days[-3:]:                                                  # 3 AM batch started but an email failed -> send what is missing
+        shut, wait = day_closed(day, T)
+        if wait: continue
+        open(f'{D}/final3_started_{day}', 'w').write(datetime.datetime.now().isoformat())
+        if shut: print(f'closing {day}: no result for sets {" ".join(shut)} (closed today)'); score(day, ' '.join(f'{s}=**' for s in shut), quiet=True)
+        print(f'{datetime.datetime.now():%H:%M} {day} - all sets closed, sending all emails now'); final_mail(day)
+    for day in days[-3:]:                                                  # batch started but an email failed -> send what is missing
         if os.path.exists(f'{D}/final3_started_{day}'): final_mail(day)
 def final3():
     """3:00 AM (timer, user 2026-12-06): close yesterday (last site read, ** for sets still missing) and send ALL its emails at once:

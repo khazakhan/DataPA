@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-08 - HONEST CORRECTION: EDRPASS about 46% per chart (not 50-80%), SPL TOP 5 about 1.7% - fair re-check with the newest 60 results held out; Tara Mumbai Night and 7 charts with copied history removed (sections 10-11). SET 22 FIX: its site shows 964 old results twice; the copy is removed (real history 1,348 results) and every morning all 24 charts are checked for copied blocks (warning email if found). Also 2026-12-07: the day\'s results come in ONE single email (final + EDRPASS + SPL + review + 4 PDF sheets) the moment all 24 sets are over or closed - no more waiting for 3 AM (section 5); EVERY email shows the laptop system time (subject starts with e.g. "08:39 05 Dec |" and the first line says "Sent: Saturday 05 Dec 2026, 08:39:35 (IST, laptop system time)"); EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-08 (evening) - NEW: SPECIAL SET TARA DP (section 12): tara567 + dpboss220patti charts; 40 numbers for 6 charts (TOP 3 + Tara Andhra 3) inside the one daily email. MISS STUDY of Sets 1-24 (section 13): no gap fill passed the fair test, SUPREME-40 unchanged. Earlier 2026-12-08 - HONEST CORRECTION: EDRPASS about 46% per chart (not 50-80%), SPL TOP 5 about 1.7% - fair re-check with the newest 60 results held out; Tara Mumbai Night and 7 charts with copied history removed (sections 10-11). SET 22 FIX: its site shows 964 old results twice; the copy is removed (real history 1,348 results) and every morning all 24 charts are checked for copied blocks (warning email if found). Also 2026-12-07: the day\'s results come in ONE single email (final + EDRPASS + SPL + review + 4 PDF sheets) the moment all 24 sets are over or closed - no more waiting for 3 AM (section 5); EVERY email shows the laptop system time (subject starts with e.g. "08:39 05 Dec |" and the first line says "Sent: Saturday 05 Dec 2026, 08:39:35 (IST, laptop system time)"); EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -165,6 +165,28 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-08 - HON
             ('python3 tools/spl_mail.py DAY [--dry]', 'Send (or preview the title of) only the EDRPASS + SPL part of DAY as its own email.'),
             ('python3 tools/edrpass_test.py', 'Re-run the EDRPASS test (one pool v same-kind pools, choose charts on one period, confirm on a later one). '
                                               'Writes spl/edrpass.json and the list spl/edrpass_list.json. About 20 minutes.'),
-            ('cat spl/tracker.md', 'Daily counts, including the column "EDRPASS 20 (40 numbers)".')], W)]
+            ('cat spl/tracker.md', 'Daily counts, including the column "EDRPASS 20 (40 numbers)".')], W),
+     Spacer(1, 8), Paragraph('12. SPECIAL SET TARA DP - tara567 + dpboss220patti charts (automatic, inside the one daily email)', H2),
+     Paragraph('Charts read from tara567.com (24 charts) and dpboss220patti.com (39 charts; India Day and IPL Baazar Night left out - copied blocks). '
+               'Fair test 08 Dec 2026 (last 150 results of each chart held out): the learned model passes 42.1% with 40 numbers (chance 40%) and 4.46% with 4 '
+               '(chance 4%). Sizes 8 / 12 / 16 / 20: 8.5 / 14.0 / 19.2 / 22.9% on the 6 email charts. The OCJP script was worse on these charts '
+               '(FINAL 4 2.68%, below chance), so it is not used. "Best of best" chart picks fell back to about 40% on unseen rounds - no chart is sure. '
+               'In the email: DP220 Main Matka Day, Tara567 Kamal Night, DP220 Big Bazar (most model hits in the test, 50-53%) + Tara567 Andhra Morning / Day / Night '
+               '(your choice, 42-45%). Each night: charts read fresh, last list marked PASS / miss, next 40 made, live tally; title shows "TARA DP N of M". '
+               'Honest level about 41-43% per chart.', N),
+     table([('python3 tools/sptd_mail.py DAY', 'Print the SPECIAL SET TARA DP section by hand (reads the 6 charts, scores, next 40).'),
+            ('python3 tools/sptd_fetch.py [tr|p2|all]', 'Download all tara567 (tr_) and dpboss220patti (p2_) charts into spl/charts/.'),
+            ('python3 tools/sptd_daily.py [--fetch] [--train]', '4 numbers for every one of the 59 charts (spl/sptd/DAY.json); --train retrains spl/sptd_model.pkl.'),
+            ('python3 tools/sptd_test.py 150 40', 'Re-run the fair test (last 150 held out) at any size, e.g. 4 or 40. Result spl/sptd_test40.md.'),
+            ('python3 tools/sptd_ocjp_compare.py', 'OCJP script v model at sizes 4-40 on the 6 email charts (spl/sptd_ocjp_compare.md).'),
+            ('cat spl/sptd_top3.json', 'The 6 charts\' current 40 numbers and the live PASS / miss log.')], W),
+     Spacer(1, 8), Paragraph('13. Miss study - Sets 1-24 (08 Dec 2026, nothing changed)', H2),
+     Paragraph('All 54,709 rounds, each set predicted by a model that never saw it: SUPREME-40 44.41% = 10.66 sets a day. The result lands about 1% at every '
+               'place outside the 40 (places 41-50 1.03%, 31-40 1.05%) - no near-miss group to fill. Pass after a miss 44.7%, after a pass 44.1% (no streaks). '
+               'Ten one-number fills (EP repeat, reverse, cut, follower, OPS-4, most frequent, longest absent, place 41 ...) all LOST on Sets 1-12; '
+               'group re-weighting gave +0.16 on Sets 13-24 (noise). Only a bigger list raises passes: about 85 numbers for 18+ a day.', N),
+     table([('python3 tools/sup40_miss_study.py ...', 'Fair 4-fold SUPREME-40 scores of every round (cache sup40_oof.pkl).'),
+            ('python3 tools/sup40_miss_analyse.py', 'Where misses sit, result types, gaps, per set, streaks, fill tests (holdout_sets/sup40_miss_study.md).'),
+            ('python3 tools/sup40_calib_test.py', 'Group re-weight test learned on Sets 1-12, proved on 13-24 (holdout_sets/sup40_calib_test.md).')], W)]
 SimpleDocTemplate(OUT, pagesize=A4, leftMargin=36, rightMargin=36, topMargin=36, bottomMargin=36, title='DAY-24 Commands Guide').build(S)
 print(OUT)

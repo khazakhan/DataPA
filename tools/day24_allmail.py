@@ -1,5 +1,5 @@
 """ONE email for the whole day (user 2026-12-07): the moment every set is over or closed, everything goes in a single email -
-DAY-24 final (live + Team A, extra charts, next day's lists, EDRPASS + SPL section), the SPECIAL SET TARA DP TOP 3 (40 numbers each), the daily review, and the four PDF sheets
+DAY-24 final (live + Team A, extra charts, next day's lists, EDRPASS + SPL section), the SPECIAL SET TARA DP TOP 3 + MANGALPUSHPA (40 numbers each), the daily review, and the four PDF sheets
 (DAY-24 result + next-day entry, EDRPASS + SPL result + next-day entry) attached.  Each part is built by its own script in
 bundle mode (DAY24_BUNDLE, see mailtime.py), then joined here.  Usage: python3 tools/day24_allmail.py DAY [--dry]"""
 import os, sys, subprocess, datetime, smtplib, tempfile, email
@@ -34,7 +34,11 @@ subject = f"{'✅' if fs.startswith('✅') else '📬'} DAY-24 ALL RESULTS – {
 try:                                                                      # SPECIAL SET TARA DP TOP 3 (user 2026-12-08)
     from sptd_mail import section; tsub, thtml, ttext = section(DAY)
 except Exception as e: tsub, thtml, ttext = '', f'<p>SPECIAL SET TARA DP TOP 3 not made: {e}</p>', f'SPECIAL SET TARA DP TOP 3 not made: {e}'
-if tsub: subject = subject.replace(' | lists + sheets', f' | {tsub} | lists + sheets')
+try:                                                                      # MANGALPUSHPA (user 2026-12-08: only these 3)
+    from sptd_mail import mangalpushpa; msub, mhtml, mtext = mangalpushpa(DAY)
+except Exception as e: msub, mhtml, mtext = '', f'<p>MANGALPUSHPA not made: {e}</p>', f'MANGALPUSHPA not made: {e}'
+for b in (tsub, msub):
+    if b: subject = subject.replace(' | lists + sheets', f' | {b} | lists + sheets')
 att = []
 for k in ('result_sheet', 'entry_sheet', 'spl_result_sheet', 'spl_entry_sheet'):
     if k in got:
@@ -42,11 +46,12 @@ for k in ('result_sheet', 'entry_sheet', 'spl_result_sheet', 'spl_entry_sheet'):
 sec = lambda t: f'<h2 style="margin:28px 0 6px;padding:6px 10px;background:#1f3b63;color:#fff;border-radius:4px;font-family:Arial,sans-serif">{t}</h2>'
 html = (part(got['final'], 'html')
         + sec('🎯 SPECIAL SET TARA DP – TOP 3 + ANDHRA 3 (size 40)') + thtml
+        + sec('🌼 MANGALPUSHPA – Mangal Day · Pushpa Day · Mangal Night (size 40)') + mhtml
         + (sec('🔎 Daily review') + part(got['review'], 'html') if 'review' in got else '')
         + sec('📎 Attached sheets (PDF, ready to forward)') + '<ul style="font-family:Arial,sans-serif">'
         + ''.join(f'<li><b>{n}</b> – {s}</li>' for n, _, s in att) + '</ul>'
         + (f'<p style="color:#a00;font-family:Arial,sans-serif">Not included this time (will be in tomorrow\'s email): {", ".join(missing)}</p>' if missing else ''))
-text = (part(got['final'], 'plain') + '\n\n===== SPECIAL SET TARA DP TOP 3 + ANDHRA 3 =====\n' + ttext + ('\n\n===== DAILY REVIEW =====\n' + part(got['review'], 'plain') if 'review' in got else '')
+text = (part(got['final'], 'plain') + '\n\n===== SPECIAL SET TARA DP TOP 3 + ANDHRA 3 =====\n' + ttext + '\n\n===== MANGALPUSHPA =====\n' + mtext + ('\n\n===== DAILY REVIEW =====\n' + part(got['review'], 'plain') if 'review' in got else '')
         + '\n\n===== ATTACHED SHEETS =====\n' + '\n'.join(f'{n} - {s}' for n, _, s in att) + (f'\n\nNot included: {", ".join(missing)}' if missing else ''))
 if DRY:
     print(subject); print('attachments:', [n for n, _, _ in att]); print('missing:', missing)

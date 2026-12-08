@@ -9,13 +9,16 @@ from spl_model import feats, load
 TOP3 = [('p2_main-matka-day', 'DP220 Main Matka Day', 79), ('tr_kamal-night', 'Tara567 Kamal Night', 76), ('p2_big-bazar', 'DP220 Big Bazar', 75),
         ('tr_andhra-morning', 'Tara567 Andhra Morning', 63), ('tr_andhra-day', 'Tara567 Andhra Day', 65), ('tr_andhra-night', 'Tara567 Andhra Night', 68)]  # Andhra 3: user request 2026-12-08
 STATE = 'spl/sptd_top3.json'
-def refresh():
+def refresh(charts=TOP3):
     import sptd_fetch_one
-    for c, *_ in TOP3:
+    for c, *_ in charts:
         try: sptd_fetch_one.fetch(c)
         except Exception as e: print('sptd fetch failed', c, e)
-def section(DAY):
-    try: refresh()
+INTRO = ('3 best charts from the fair size-40 test (50-53% over 150 held-out rounds). '
+         'Honest level: best-chart picks fell back to about 41% on unseen rounds (chance 40%) — not sure hits. ')
+def section(DAY, charts=TOP3, STATE=STATE, tag='TARA DP', intro=INTRO, title='SPECIAL SET TARA DP TOP 3 + ANDHRA 3 (size 40; tested ~41% on unseen rounds, chance 40%'):
+    TOP3 = charts
+    try: refresh(charts)
     except Exception as e: print('sptd fetch failed:', e)
     st = json.load(open(STATE)) if os.path.exists(STATE) else {}
     m = pickle.load(open('spl/sptd_model.pkl', 'rb')); rows = []; hit = tot = 0
@@ -32,14 +35,20 @@ def section(DAY):
     json.dump(st, open(STATE, 'w'), indent=0)
     L = st.get('log', []); lh = sum(x[3] for x in L)
     live = f'live so far {lh} of {len(L)}' if L else 'live tally starts with the next results'
-    subj = f'TARA DP {hit} of {tot}' if tot else ''
+    subj = f'{tag} {hit} of {tot}' if tot else ''
     nx = (datetime.date.fromisoformat(DAY) + datetime.timedelta(days=1)).strftime('%a %d %b %Y')
     td = 'style="border:1px solid #bbb;padding:4px 6px;font-family:Arial,sans-serif;font-size:13px"'
-    html = ('<p style="font-family:Arial,sans-serif">3 best charts from the fair size-40 test (50-53% over 150 held-out rounds). '
-            'Honest level: best-chart picks fell back to about 41% on unseen rounds (chance 40%) — not sure hits. ' + live + '.</p>'
+    html = ('<p style="font-family:Arial,sans-serif">' + intro + live + '.</p>'
             f'<table style="border-collapse:collapse"><tr><th {td}>Chart</th><th {td}>Test hits /150</th><th {td}>Last result</th><th {td}>Next 40 numbers – for {nx} (or the chart\'s next open day)</th></tr>'
             + ''.join(f'<tr><td {td}><b>{n}</b></td><td {td}>{h}</td><td {td}>{r}</td><td {td}>{" ".join(f"{v:02d}" for v in l)}</td></tr>' for n, h, r, l in rows) + '</table>')
-    text = f'SPECIAL SET TARA DP TOP 3 + ANDHRA 3 (size 40; tested ~41% on unseen rounds, chance 40%; {live})\n' + '\n'.join(
+    text = f'{title}; {live})\n' + '\n'.join(
         f'  {n:24s} test {h}/150 | last: {r} | next 40 for {nx}: {" ".join(f"{v:02d}" for v in l)}' for n, h, r, l in rows)
     return subj, html, text
-if __name__ == '__main__': print(section(sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat())[2])
+MP3 = [('dp_mangal-day', 'Mangal Day', 78), ('mg_pushpa-day', 'Pushpa Day (mangalgames)', 75), ('dp_mangal-night', 'Mangal Night', 73)]
+MP_INTRO = ('MANGALPUSHPA (user 2026-12-08: only these 3): best 3 of 15 mangalgames + Mangal + Mahadevi charts in the fair test (tools/chart_pick_test.py, '
+            'last 150 held out: 52.0 / 50.0 / 48.7%). Chosen on the older 75 they held 45.8% on the unseen newer 75 (chance 40%) — expect about 45-48%, not sure hits. ')
+def mangalpushpa(DAY):
+    return section(DAY, MP3, 'spl/mangalpushpa.json', 'MANGALPUSHPA', MP_INTRO, 'MANGALPUSHPA (size 40; expect about 45-48%, chance 40%')
+if __name__ == '__main__':
+    if 'mp' in sys.argv: print(mangalpushpa(sys.argv[1] if len(sys.argv) > 2 else datetime.date.today().isoformat())[2]); sys.exit()
+    print(section(sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat())[2])

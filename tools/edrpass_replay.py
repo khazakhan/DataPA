@@ -29,10 +29,10 @@ print('charts', len(TEST), 'skipped (copied history):', skipped, flush=True)
 m = HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, max_leaf_nodes=15, min_samples_leaf=500, random_state=1).fit(np.vstack(Xd), np.concatenate(yd))
 E = json.load(open('spl/edrpass_list.json'))['edrpass'][:20]; out = {}
 for c, rounds in TEST.items():
-    h40 = h1 = f40 = 0
+    h40 = h1 = f40 = 0; sq = []
     for X, y, fr in rounds:
-        o = np.argsort(-m.predict_proba(X)[:, 1]); h40 += y in o[:40]; h1 += o[0] == y; f40 += y in fr
-    out[c] = [int(h40), int(h1), int(f40), len(rounds)]
+        o = np.argsort(-m.predict_proba(X)[:, 1]); h40 += y in o[:40]; h1 += o[0] == y; f40 += y in fr; sq.append(int(y in o[:40]))
+    out[c] = [int(h40), int(h1), int(f40), len(rounds), sq]   # sq = per-round 40-list hits, oldest first (halves check)
 json.dump(out, open('spl/replay.json', 'w'), indent=0)
 def line(tag, cs):
     a = [out[c] for c in cs if c in out]; n = sum(x[3] for x in a)

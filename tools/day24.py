@@ -307,8 +307,16 @@ def final_mail(day):
     nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
     sf = f'{D}/mailed_steps_{day}.json'; done = json.load(open(sf)) if os.path.exists(sf) else {}
     if os.path.exists(f'{D}/mailed_final_{day}'): done.setdefault('final', 'before steps')
+    if 'oma' not in done:                        # ONE MEN ARMY (user 2026-12-08): its own separate email, once per day
+        for t in range(3):
+            try:
+                r = subprocess.run([sys.executable, 'tools/oma_mail.py', day], capture_output=True, text=True, timeout=900); print(r.stdout.strip()[-400:], r.stderr.strip()[-300:])
+                if 'ONE MEN ARMY email sent' in r.stdout:
+                    done['oma'] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1); break
+            except Exception as e: print('ONE MEN ARMY failed:', e)
+            time.sleep(30)
     # user 2026-12-07: everything in ONE email (final + EDRPASS/SPL + review + the 4 PDF sheets) - tools/day24_allmail.py
-    if 'final' in done or 'all' in done: return                         # this day's email already went (old 7-email days included)
+    if 'final' in done or 'all' in done: return                        # this day's email already went (old 7-email days included)
     steps = [('all', ['tools/day24_allmail.py', day])]
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     if 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email

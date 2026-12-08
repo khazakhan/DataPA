@@ -1,0 +1,72 @@
+{
+"dp_central-mumbai": {
+"n": 1044,
+"open": 6,
+"close": 0,
+"made": "2026-12-08",
+"after": 36
+},
+"dp_milan-bazar-night": {
+"n": 2106,
+"open": 0,
+"close": 6,
+"made": "2026-12-08",
+"after": 87
+},
+"dp_night-janta": {
+"n": 798,
+"open": 8,
+"close": 2,
+"made": "2026-12-08",
+"after": 76
+},
+"dp_old-main-mumbai": {
+"n": 1863,
+"open": 9,
+"close": 1,
+"made": "2026-12-08",
+"after": 71
+},
+"dp_bombay-day": {
+"n": 2076,
+"open": 9,
+"close": 0,
+"made": "2026-12-08",
+"after": 31
+},
+"dp_worli-mumbai-day": {
+"n": 2784,
+"open": 1,
+"close": 2,
+"made": "2026-12-08",
+"after": 65
+},
+"dp_kamal-morning": {
+"n": 1476,
+"open": 9,
+"close": 0,
+"made": "2026-12-08",
+"after": 18
+},
+"dp_mangal-day": {
+"n": 1014,
+"open": 0,
+"close": 0,
+"made": "2026-12-08",
+"after": 27
+},
+"dp_kamal-day": {
+"n": 1483,
+"open": 8,
+"close": 6,
+"made": "2026-12-08",
+"after": 37
+},
+"dp_lucky-day": {
+"n": 839,
+"open": 3,
+"close": 9,
+"made": "2026-12-08",
+"after": 45
+}
+}

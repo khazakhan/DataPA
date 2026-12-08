@@ -6,6 +6,8 @@ SPL = HGB scorer (spl/spl_final.pkl), unseen-test top-1 1.279% v 1% chance on 72
 import sys, os, json, re, datetime, pickle, numpy as np
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import importlib.util as _u
+def _nx(day):   # the day the 'next' lists are for (user 2026-12-08: 'no date for next 40, how can we know')
+    return (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).strftime('%a %d %b %Y')
 def _mod(n, p):
     sp = _u.spec_from_file_location(n, p); m = _u.module_from_spec(sp); a = sys.argv; sys.argv = ['x']; sp.loader.exec_module(m); sys.argv = a; return m
 F = _mod('spl_fetch_mod', 'tools/spl_fetch.py') if False else None
@@ -153,26 +155,28 @@ def html_section(day):
         if v and 'top40' in v:
             nums = ' '.join(f'<b style="background:#7ed37e">{x:02d}</b>' if x == int(v['result']) else f'{x:02d}' for x in v['top40']); res = f'<b>{v["result"]}</b>'; st = '<b>PASS</b>' if v['ok40'] else '<b style="color:#b00">MISS</b><br><span style="font-size:10px;color:#b00">not in the 40</span>'
         else: nums, res, st = '-', 'waiting', ''
-        nxt = ' '.join(f'{x:02d}' for x in o['top40']) if o and 'top40' in o and v else '-'
+        nxt = ' '.join(f'{x:02d}' for x in o['top40']) if o and 'top40' in o and v else '<span style="font-size:10px;color:#555">no result yet – the 40 on the left stay for its next result</span>'
         if not v and o and 'top40' in o: nums = ' '.join(f'{x:02d}' for x in o['top40'])                     # day still waiting: its 40 are the open list
         er += (f'<tr style="background:{"#c9efc9" if v and v.get("ok40") else ("#fde4e4" if v and "top40" in v else "#fff")}"><td {td}>{i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td><td {td}>{rate}</td><td {td}><b>{aft}</b></td>'
                f'<td {td}><span style="font-family:monospace;font-size:11px">{nums}</span></td><td {td}>{res}</td><td {td}>{st}</td>'
                f'<td {td}><b>{o["after"] if o and v else "-"}</b></td><td {td}><span style="font-family:monospace;font-size:11px">{nxt}</span></td></tr>')
     ep = sum(1 for c in ER if D.get('dp_' + c, {}).get('ok40')); en = sum(1 for c in ER if 'top40' in D.get('dp_' + c, {}))
     edr = (f'<h2 style="margin-top:28px">EDRPASS 20 – charts that pass most often with 40 numbers: {ep} of {en} passed</h2>'
+           f'<p style="font-size:14px;background:#fff3cd;border:2px solid #e0a800;padding:8px"><b>HOW TO READ:</b> the LEFT 40 numbers were for <b>{datetime.date.fromisoformat(day).strftime("%a %d %b %Y")}</b> (already checked: PASS / MISS). '
+           f'The RIGHT column <b>"Next 40 numbers" is the NEW list for {_nx(day)}</b> – use these. A chart still "waiting" keeps its left 40 until its result comes.</p>'
            f'<p style="font-size:12px;color:#555">HONEST LEVEL (fair re-check 08 Dec 2026: model trained without the last 60 results of every chart, then those 60 replayed like live): '
            f'EDRPASS 20 about 46% per chart per day, all charts 42.6%, random 40 numbers 40%. So about 9 passes from 20 charts on an average day (random: 8). '
            f'Charts whose site history has copied blocks are left out. No chart passes every day. The rate column = that chart\'s own replay (60 results, so +/- about 6%).</p>'
            f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#cfe2ff"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Fair replay pass rate (40)</b></td><td {td}><b>After</b></td>'
-           f'<td {td}><b>40 numbers for {day} (result green)</b></td><td {td}><b>Result of {day}</b></td><td {td}><b>PASS = result inside the 40</b></td><td {td}><b>Next after<br><span style="font-weight:normal;font-size:10px">(= latest result, starts tomorrow\'s 40)</span></b></td><td {td}><b>Next 40 numbers</b></td></tr>{er}</table>')
-    etext = f'\n\nEDRPASS 20: {ep} of {en} passed\n' + '\n'.join(f'{i}. {nice_name("dp_" + c)}: next 40: ' + (f'after {P["dp_" + c]["after"]}: ' + ' '.join(f'{x:02d}' for x in P["dp_" + c]["top40"]) if "top40" in P.get("dp_" + c, {}) else '-') for i, c in enumerate(ER, 1))
+           f'<td {td}><b>40 numbers for {day} (result green)</b></td><td {td}><b>Result of {day}</b></td><td {td}><b>PASS = result inside the 40</b></td><td {td}><b>Next after<br><span style="font-weight:normal;font-size:10px">(= latest result, the 40 for {_nx(day)} start after it)</span></b></td><td {td}><b>Next 40 numbers – for {_nx(day)}</b><br><span style="font-weight:normal;font-size:10px">(or the chart\'s next open day)</span></td></tr>{er}</table>')
+    etext = f'\n\nEDRPASS 20: {ep} of {en} passed\n' + '\n'.join(f'{i}. {nice_name("dp_" + c)}: next 40 for {_nx(day)}: ' + (f'after {P["dp_" + c]["after"]}: ' + ' '.join(f'{x:02d}' for x in P["dp_" + c]["top40"]) if "top40" in P.get("dp_" + c, {}) else '-') for i, c in enumerate(ER, 1))
     top5 = (f'<h3 style="margin-top:18px">⭐⭐⭐ SPL TOP 5 – the *** charts for SPL</h3><table style="border-collapse:collapse;font-size:14px;border:2px solid #e0a800">'
-            f'<tr style="background:#ffd966"><td {td}><b>***</b></td><td {td}><b>Chart</b></td><td {td}><b>SPL {day} → result</b></td><td {td}><b>Last result</b></td><td {td}><b>Next SPL</b></td><td {td}><b>Tested rate</b></td><td {td}><b>How sure</b></td></tr>{t5}</table>'
+            f'<tr style="background:#ffd966"><td {td}><b>***</b></td><td {td}><b>Chart</b></td><td {td}><b>SPL {day} → result</b></td><td {td}><b>Last result</b></td><td {td}><b>Next SPL – for {_nx(day)}</b></td><td {td}><b>Tested rate</b></td><td {td}><b>How sure</b></td></tr>{t5}</table>'
             f'<p style="font-size:12px;color:#555">Honest level (fair re-check 08 Dec 2026): these 5 charts about 1.7% per pick, all charts 1.28%, chance 1%. One number misses on almost every day; a hit is rare on any chart.</p>')
     stbl = (f'<h3>🎯 SPL STRONG 40 – the charts where SPL tested best: {sp} of {sn} passed</h3><p style="font-size:12px;color:#555">Chosen fairly: SPL beat chance on each chart in BOTH halves of results it never trained on (ranked by the weaker half). '
             f'Honest level (fair re-check 08 Dec 2026): as a group about 1.4% per pick (chance 1%). Tara Mumbai Night removed (its old pattern died: 0 of 60). One number can still miss on most days.</p>'
             f'<table style="border-collapse:collapse;font-size:13px"><tr style="background:#ffe9b3"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested SPL rate (hits/results, two halves)</b></td>'
-            f'<td {td}><b>SPL for {day}</b></td><td {td}><b>Result</b></td><td {td}><b></b></td><td {td}><b>Next SPL</b></td></tr>{srows}</table>')
+            f'<td {td}><b>SPL for {day}</b></td><td {td}><b>Result</b></td><td {td}><b></b></td><td {td}><b>Next SPL – for {_nx(day)}</b></td></tr>{srows}</table>')
     nt = f'<h3>SPL – next pick for every chart ({len(P)})</h3><table style="border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>After</b></td><td {td}><b>SPL</b></td></tr>{nxt}</table>'
     text = f'\n\nSPL {day}: {p} of {n} charts passed (dpboss {dpp}/{dpn}, lottoluck {p - dpp}/{n - dpn}; chance about {n / 100:.1f})\n' + '\n'.join(
         f'{v["name"]}: SPL {v["pick"]:02d} result {v["result"]} {"PASS" if v["ok"] else "miss"}' for v in D.values())

@@ -33,12 +33,13 @@ def section(DAY):
     L = st.get('log', []); lh = sum(x[3] for x in L)
     live = f'live so far {lh} of {len(L)}' if L else 'live tally starts with the next results'
     subj = f'TARA DP {hit} of {tot}' if tot else ''
+    nx = (datetime.date.fromisoformat(DAY) + datetime.timedelta(days=1)).strftime('%a %d %b %Y')
     td = 'style="border:1px solid #bbb;padding:4px 6px;font-family:Arial,sans-serif;font-size:13px"'
     html = ('<p style="font-family:Arial,sans-serif">3 best charts from the fair size-40 test (50-53% over 150 held-out rounds). '
             'Honest level: best-chart picks fell back to about 41% on unseen rounds (chance 40%) — not sure hits. ' + live + '.</p>'
-            f'<table style="border-collapse:collapse"><tr><th {td}>Chart</th><th {td}>Test hits /150</th><th {td}>Last result</th><th {td}>Next 40 numbers</th></tr>'
+            f'<table style="border-collapse:collapse"><tr><th {td}>Chart</th><th {td}>Test hits /150</th><th {td}>Last result</th><th {td}>Next 40 numbers – for {nx} (or the chart\'s next open day)</th></tr>'
             + ''.join(f'<tr><td {td}><b>{n}</b></td><td {td}>{h}</td><td {td}>{r}</td><td {td}>{" ".join(f"{v:02d}" for v in l)}</td></tr>' for n, h, r, l in rows) + '</table>')
     text = f'SPECIAL SET TARA DP TOP 3 + ANDHRA 3 (size 40; tested ~41% on unseen rounds, chance 40%; {live})\n' + '\n'.join(
-        f'  {n:24s} test {h}/150 | last: {r} | next 40: {" ".join(f"{v:02d}" for v in l)}' for n, h, r, l in rows)
+        f'  {n:24s} test {h}/150 | last: {r} | next 40 for {nx}: {" ".join(f"{v:02d}" for v in l)}' for n, h, r, l in rows)
     return subj, html, text
 if __name__ == '__main__': print(section(sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat())[2])

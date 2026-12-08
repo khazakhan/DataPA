@@ -50,6 +50,10 @@ def freq_day(D, day):
         if fr1 is not None: f1 += int(v['result']) == fr1
         if 'top40' in v and fr40 is not None and k[3:] in E: f40 += int(v['result']) in fr40
     return f1, f40
+def _rtail(tok):   # last 12 tokens up to the latest real result (trailing ** placeholders left out)
+    t = list(tok)
+    while t and t[-1] == '**': t.pop()
+    return t[-12:]
 def dayfile(day):
     f = f'{DD}/{day}.json'; return json.load(open(f)) if os.path.exists(f) else {}
 def run():
@@ -65,7 +69,9 @@ def run():
                 open(f'spl/charts/{key}.txt', 'w').write('\n'.join(tok) + '\n')
                 o = P.get(key)
                 if o:                                                          # score the open pick: the token right after its history
-                    tail = o['tail']; k = len(tail); pos = [i + k for i in range(len(tok) - k + 1) if tok[i:i + k] == tail]
+                    tail = list(o['tail'])
+                    while tail and tail[-1] == '**': tail.pop()           # site dropped its trailing ** placeholders (2026-12-09): match on real results only
+                    k = len(tail); pos = [i + k for i in range(len(tok) - k + 1) if tok[i:i + k] == tail]
                     if len(pos) != 1: bad.append(f'{key}: history not lined up - pick dropped'); P.pop(key)
                     elif pos[0] < len(tok):
                         j = pos[0]
@@ -80,7 +86,7 @@ def run():
                             P.pop(key)
                 if key not in P:
                     dig = [int(x) for x in tok if x.isdigit()]
-                    if len(dig) >= 100: P[key] = dict(pick=pick_for(dig), tail=tok[-12:], made=now.strftime('%Y-%m-%d %H:%M'), after=f'{dig[-1]:02d}')
+                    if len(dig) >= 100: P[key] = dict(pick=pick_for(dig), tail=_rtail(tok), made=now.strftime('%Y-%m-%d %H:%M'), after=f'{dig[-1]:02d}')
                     if key in P: P[key]['freq1'] = freqk(dig, 1)[0]
                     if key in P and key[3:] in EDR(): P[key]['top40'] = top40_for(dig); P[key]['freq40'] = freqk(dig, 40)
             else:

@@ -1,0 +1,8 @@
+[Unit]
+Description=DAY-24 1 AM check: read the sites once, close the day, send the one email
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/khazakhan/DataScinceAnal
+ExecStart=/usr/bin/systemd-inhibit --what=sleep:idle:handle-lid-switch:handle-suspend-key --why="DAY-24 1 AM check + email" /usr/bin/flock /home/khazakhan/DataScinceAnal/day24/.lock /bin/sh -c '/usr/bin/python3 tools/day24.py final3 >> day24/watch.log 2>&1'
+TimeoutStartSec=75min

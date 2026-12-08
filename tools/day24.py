@@ -400,10 +400,16 @@ def watch():
     for day in days[-3:]:                                                  # batch started but an email failed -> send what is missing
         if os.path.exists(f'{D}/final3_started_{day}'): final_mail(day)
 def final3():
-    """3:00 AM (timer, user 2026-12-06): close yesterday (last site read, ** for sets still missing) and send ALL its emails at once:
-    final (live + Team A), EDRPASS + SPL result, result sheets, next day's entry sheets, review."""
-    day = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
-    if not os.path.exists(f'{LI}/{day}.json') or os.path.exists(f'{D}/mailed_final_{day}'): return
+    """1:00 AM (timer, user 2026-12-08: no hourly emails, no reading the sites all day - ONE check at 1 AM, then ONE email).
+    For every recent day not mailed yet (oldest first; covers a laptop that was off or asleep): read the sites once, close the day
+    (** for sets still missing), daily copied-block check, then the one email (final + Team A + EDRPASS/SPL + TARA DP + MANGALPUSHPA
+    + review + 4 PDF sheets) and the next day's lists.  Persistent timer: if the laptop sleeps at 1 AM it runs right after it wakes."""
+    days = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/20??-??-??.json'))
+    today = datetime.date.today().isoformat()
+    for day in [d for d in days[-3:] if d < today and not os.path.exists(f'{D}/mailed_final_{d}')]: final3_day(day)
+    for day in days[-3:]:                                                  # batch started but the email failed -> try again
+        if day < today and os.path.exists(f'{D}/final3_started_{day}') and not os.path.exists(f'{D}/mailed_final_{day}'): final_mail(day)
+def final3_day(day):
     import time
     for t in range(4):                                                     # a site not read is checked again (up to 4 reads, 3 min apart) before **
         if os.path.exists(f'{D}/last_fetch.json'): os.remove(f'{D}/last_fetch.json')   # no 15-minute pause at 3 AM
@@ -413,11 +419,29 @@ def final3():
         T = json.load(open(f'{LI}/{day}.json')); left = [s for s in SETS if T[s].get('result') is None]
         bad = [s for s in left if any(l.startswith(f'set {s}') and 'not read' in l for l in out.splitlines())]
         if not bad: break
+        if t == 3: alert([f'set {x}: site could not be read at the 1 AM check - closed as **; send it yourself if you have it' for x in bad], day); break
         print(f'sets {" ".join(bad)}: site not read - checking again in 3 minutes'); time.sleep(180)
     open(f'{D}/final3_started_{day}', 'w').write(datetime.datetime.now().isoformat())
     T = json.load(open(f'{LI}/{day}.json')); left = [s for s in SETS if T[s].get('result') is None]
-    if left: print(f'closing {day} at 3 AM: no result for sets {" ".join(left)}'); score(day, ' '.join(f'{s}=**' for s in left), quiet=True)
-    print(f'{datetime.datetime.now():%H:%M} {day} - 3 AM final batch'); final_mail(day)
+    now = datetime.datetime.now(); dupcheck(now.date().isoformat(), now, day)
+    if left: print(f'closing {day} at 1 AM: no result for sets {" ".join(left)}'); score(day, ' '.join(f'{s}=**' for s in left), quiet=True)
+    print(f'{datetime.datetime.now():%H:%M} {day} - 1 AM check: one email'); final_mail(day)
+def dupcheck(today, now, day):
+    """Once a day: no chart may hold a copied block (Set 22, 2026-12-08)."""
+    dc = f'{D}/dupcheck_{today}'
+    if not os.path.exists(dc):                                                  # once a day: a chart must never hold a copied block (Set 22, 2026-12-08)
+        open(dc, 'w').write(now.isoformat()); bad = []
+        for s in SETS:
+            t = results(s); seen = set(); k = 0
+            for i in range(len(t) - 6):
+                w = tuple(t[i:i + 7]); k += w in seen; seen.add(w)
+            if k > 0.01 * max(1, len(t)): bad.append(f'set {s}: chart has a copied block ({k} repeated 7-result runs) - the 40 would be built from doubled history; check the site/chart')
+        for xf in sorted(glob.glob(f'{D}/extra/X*.txt')):                       # the 7 extra charts too (Super King Night, 2026-12-08)
+            t = re.findall(r'\b\d\d\b', open(xf).read()); seen = set(); k = 0
+            for i in range(len(t) - 6):
+                w = tuple(t[i:i + 7]); k += w in seen; seen.add(w)
+            if k: bad.append(f'extra chart {os.path.basename(xf)[:-4]}: copied block ({k} repeated 7-result runs) - check the site/chart')
+        if bad: alert(bad, day)
 def cron():
     """Hourly (crontab): read the sites, close yesterday at a new day, make today's lists, email the table if anything changed."""
     import hashlib, contextlib, io
@@ -442,20 +466,7 @@ def cron():
         try:
             rs = subprocess.run([sys.executable, 'tools/spl_daily.py', 'run'], capture_output=True, text=True, timeout=2400); print(rs.stdout.strip(), rs.stderr.strip()[-300:])
         except Exception as e: print('SPL run failed:', e)
-    dc = f'{D}/dupcheck_{today}'
-    if not os.path.exists(dc):                                                  # once a day: a chart must never hold a copied block (Set 22, 2026-12-08)
-        open(dc, 'w').write(now.isoformat()); bad = []
-        for s in SETS:
-            t = results(s); seen = set(); k = 0
-            for i in range(len(t) - 6):
-                w = tuple(t[i:i + 7]); k += w in seen; seen.add(w)
-            if k > 0.01 * max(1, len(t)): bad.append(f'set {s}: chart has a copied block ({k} repeated 7-result runs) - the 40 would be built from doubled history; check the site/chart')
-        for xf in sorted(glob.glob(f'{D}/extra/X*.txt')):                       # the 7 extra charts too (Super King Night, 2026-12-08)
-            t = re.findall(r'\b\d\d\b', open(xf).read()); seen = set(); k = 0
-            for i in range(len(t) - 6):
-                w = tuple(t[i:i + 7]); k += w in seen; seen.add(w)
-            if k: bad.append(f'extra chart {os.path.basename(xf)[:-4]}: copied block ({k} repeated 7-result runs) - check the site/chart')
-        if bad: alert(bad, day)
+    dupcheck(today, now, day)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf): score(day, 'site')
     print(buf.getvalue()); alert(problems(buf.getvalue()), day)

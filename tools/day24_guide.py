@@ -19,7 +19,7 @@ def table(rows, widths):
                            ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 4), ('RIGHTPADDING', (0, 0), (-1, -1), 4)]))
     return t
 W = [8.2 * 28.35, 9.8 * 28.35]
-S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-08 - NEW: MANGALPUSHPA (section 14): Mangal Day, Pushpa Day (mangalgames), Mangal Night - 40 numbers each inside the one daily email. CLEAR DATES: in the email every "Next" list now says the day it is for (e.g. "Next 40 numbers – for Tue 08 Dec 2026"), and a yellow HOW TO READ box above EDRPASS says: LEFT 40 = the checked day, RIGHT = the NEW list to use. ALSO NEW: SPECIAL SET TARA DP (section 12): tara567 + dpboss220patti charts; 40 numbers for 6 charts (TOP 3 + Tara Andhra 3) inside the one daily email. MISS STUDY of Sets 1-24 (section 13): no gap fill passed the fair test, SUPREME-40 unchanged. Earlier 2026-12-08 - HONEST CORRECTION: EDRPASS about 46% per chart (not 50-80%), SPL TOP 5 about 1.7% - fair re-check with the newest 60 results held out; Tara Mumbai Night and 7 charts with copied history removed (sections 10-11). SET 22 FIX: its site shows 964 old results twice; the copy is removed (real history 1,348 results) and every morning all 24 charts are checked for copied blocks (warning email if found). Also 2026-12-07: the day\'s results come in ONE single email (final + EDRPASS + SPL + review + 4 PDF sheets) the moment all 24 sets are over or closed - no more waiting for 3 AM (section 5); EVERY email shows the laptop system time (subject starts with e.g. "08:39 05 Dec |" and the first line says "Sent: Saturday 05 Dec 2026, 08:39:35 (IST, laptop system time)"); EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
+S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-08 - ONE NIGHTLY CHECK: no hourly emails; the sites are read once at 1:00 AM and ONE email is sent (section 5). MANGALPUSHPA (section 14): Mangal Day, Pushpa Day (mangalgames), Mangal Night - 40 numbers each inside the one daily email. CLEAR DATES: in the email every "Next" list now says the day it is for (e.g. "Next 40 numbers – for Tue 08 Dec 2026"), and a yellow HOW TO READ box above EDRPASS says: LEFT 40 = the checked day, RIGHT = the NEW list to use. ALSO NEW: SPECIAL SET TARA DP (section 12): tara567 + dpboss220patti charts; 40 numbers for 6 charts (TOP 3 + Tara Andhra 3) inside the one daily email. MISS STUDY of Sets 1-24 (section 13): no gap fill passed the fair test, SUPREME-40 unchanged. Earlier 2026-12-08 - HONEST CORRECTION: EDRPASS about 46% per chart (not 50-80%), SPL TOP 5 about 1.7% - fair re-check with the newest 60 results held out; Tara Mumbai Night and 7 charts with copied history removed (sections 10-11). SET 22 FIX: its site shows 964 old results twice; the copy is removed (real history 1,348 results) and every morning all 24 charts are checked for copied blocks (warning email if found). Also 2026-12-07: the day\'s results come in ONE single email (final + EDRPASS + SPL + review + 4 PDF sheets) the moment all 24 sets are over or closed - no more waiting for 3 AM (section 5); EVERY email shows the laptop system time (subject starts with e.g. "08:39 05 Dec |" and the first line says "Sent: Saturday 05 Dec 2026, 08:39:35 (IST, laptop system time)"); EDRPASS + SPL OWN email, plus EDRPASS + SPL ENTRY SHEET and RESULT SHEET (email + PDF) every day (section 11); also: section 10 SPL (one number for every chart, *** TOP 5, STRONG 40) and section 11 EDRPASS 20 (charts that pass most often with 40 numbers).', N),
      Paragraph('Daily SUPREME-40 lists for the 24 sets, results, passes per day, Team A, email and WhatsApp. '
                'Open a terminal and first go to the project folder: <font face="Courier">cd ~/DataScinceAnal</font>. '
                'DAY is a date like <font face="Courier">2026-12-03</font>; when it is left out, today is used.', N), Spacer(1, 8),
@@ -68,22 +68,16 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-08 - NEW
             ('python3 tools/day24_send.py [DAY] [--teamA] [--dry]', 'Send a day\'s table by email + WhatsApp; --teamA sends Team A\'s table; '
                                                                    '--dry only shows what would be sent.'),
             ('python3 tools/day24_guide.py', 'Rebuild this PDF guide.')], W),
-     Spacer(1, 8), Paragraph('5. Hourly email (automatic, on this laptop)', H2),
-     Paragraph('Time stamp: every email from this laptop (hourly, final, entry/result sheets, review, check-needed, EDRPASS + SPL) starts its subject with the laptop system time (HH:MM DD Mon) and its first line says the full send time (tools/mailtime.py).', N),
-     table([('(automatic)', 'Every hour at :05 the laptop reads the 24 sets (and the 7 extra charts) from the sites and EMAILS the pass/fail '
-                            'table - every hour, also when nothing is new (subject then says "(no new results)"). Right after the laptop '
-                            'wakes from sleep or starts, a missed check runs at once and emails everything that came in meanwhile. At the '
-                            'first check after 06:00 of a new day, the finished day\'s final table is mailed and the new day\'s lists are made. '
-                            'Laptop must be on, awake and online.'),
-            ('(automatic, every 5 min)', 'ALL EMAILS AT ONCE the moment every set of the day is CLOSED (updated 2026-12-07, was 3 AM): every set has its result, or is '
-                                       'closed today - a set regularly closed on this weekday (learned from its chart: Sunday 05 08 09 12 15 18 19 20 21 23, '
-                                       'Saturday 20 21 23) or 90 minutes past its close time with no result (holiday). Then ONE single email '
-                                       '"DAY-24 ALL RESULTS – <date>: N of M passed | EDRPASS a of b | SPL c of d": the final results (colour-coded live + '
-                                       'Team A, extra charts, NEXT day\'s 40-number lists), the EDRPASS + SPL section, the daily review, and 4 PDFs attached '
-                                       '(DAY-24 result sheet + next-day entry sheet, EDRPASS + SPL result sheet + next-day entry sheet). Once a day; '
-                                       '3 AM stays only as a safety net. '
-                                       'A closed set counts as "no result".'),
-            ('(inside the one daily email; 06:05 only if it did not go)', 'ENTRY SHEET (PDF) "DAY-24 ENTRY SHEET – <date>": the 24 games in the MS app order, each with its '
+     Spacer(1, 8), Paragraph('5. ONE nightly check at 1:00 AM and ONE email (automatic, on this laptop)', H2),
+     Paragraph('Time stamp: every email from this laptop starts its subject with the laptop system time (HH:MM DD Mon) and its first line says the full send time (tools/mailtime.py).', N),
+     table([('(automatic, 1:00 AM)', 'UPDATED 08 Dec 2026 (your choice): NO hourly emails and NO reading the sites all day. Once a night at 1:00 AM '
+                                   '(all 24 sets close by 11:59 PM) the laptop reads the sites ONCE, closes the finished day (a set with no result = ** / closed; '
+                                   'a site that cannot be read is tried 4 times, 3 minutes apart, then a short warning email), checks every chart for copied blocks, '
+                                   'makes the next day\'s lists and sends ONE email "DAY-24 ALL RESULTS – <date>: N of M passed | EDRPASS | SPL | TARA DP | MANGALPUSHPA": '
+                                   'final results (live + Team A, extra charts, next day\'s 40-number lists), EDRPASS + SPL, SPECIAL SET TARA DP, MANGALPUSHPA, the daily review '
+                                   'and 4 PDF sheets. If the laptop is asleep or off at 1 AM, it runs right after the laptop wakes or starts (up to 3 missed days are sent, oldest first). '
+                                   'EDRPASS/SPL charts that close after 1 AM (e.g. Kaali 01:35) show "waiting" and are scored in the next night\'s email.'),
+            ('(inside the one daily email)', 'ENTRY SHEET (PDF) "DAY-24 ENTRY SHEET – <date>": the 24 games in the MS app order, each with its '
                                                 'close time and 40 numbers on one line, an explanation box (what it is, JODI rule, PASS/MISS, chance, '
                                                 'time the numbers were fixed + fingerprint) and empty Result JODI / PASS-MISS columns; one-page PDF '
                                                 'attached - ready to forward to the university. Once a day.'),
@@ -99,14 +93,11 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-08 - NEW
             ('(automatic, warning)', 'WARNING EMAIL "⚠️ DAY-24 CHECK NEEDED": if a site cannot be read or a set\'s results do not line up '
                                     'in two checks in a row, one short email names the set and the command to send its result yourself. '
                                     'Sites are read gently: only games already closed, a pause between pages, one retry.'),
-            ('systemctl --user list-timers \'day24*\'', 'Shows when the next hourly check and the next 5-minute watch run.'),
-            ('systemctl --user disable --now day24-watch.timer', 'STOP the 5-minute final-email watcher (enable --now to start it again).'),
+            ('systemctl --user list-timers \'day24*\'', 'Shows when the next 1 AM check runs.'),
+            ('systemctl --user start day24-final3.service', 'Run the 1 AM check now (only days that are finished and not yet mailed).'),
+            ('tail -30 ~/DataScinceAnal/day24/watch.log', 'What the 1 AM checks did (log).'),
             ('python3 tools/day24_final.py DAY [--dry]', 'Send (or preview) the final email of DAY by hand.'),
-            ('systemctl --user start day24.service', 'Run the hourly check now (reads the sites + emails).'),
-            ('tail -20 ~/DataScinceAnal/day24/cron.log', 'What the hourly checks did (log).'),
-            ('systemctl --user disable --now day24.timer', 'STOP the hourly emails.'),
-            ('systemctl --user enable --now day24.timer', 'START them again.'),
-            ('python3 tools/day24.py cron', 'The hourly step by hand: read sites, close/make days, email the table.'),
+            ('systemctl --user enable --now day24.timer day24-watch.timer', 'OLD hourly emails + 5-minute watcher - switched OFF 08 Dec 2026; this turns them back on.'),
             ('python3 tools/day24_send.py DAY --mail-only', 'Email only (no WhatsApp) the table of DAY.')], W),
      Spacer(1, 8), Paragraph('6. Sending settings (private, on this laptop only)', H2),
      table([('nano ~/.config/day24/send.env', 'WHATSAPP_NUMBER, MAIL_TO, MAIL_USER, MAIL_APP_PASSWORD (16-letter Gmail app password), '

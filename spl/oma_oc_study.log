@@ -1,0 +1,5 @@
+232 charts (>= 400 results, duplicates removed)
+open train rows 1452360
+open {'freq': np.float64(10.28), 'freq30': np.float64(9.35), 'step': np.float64(10.93), 'robust': np.float64(10.59), 'model': np.float64(11.97)}
+close train rows 1452360
+close {'freq': np.float64(10.63), 'freq30': np.float64(9.7), 'step': np.float64(10.77), 'robust': np.float64(10.49), 'model': np.float64(11.03)}

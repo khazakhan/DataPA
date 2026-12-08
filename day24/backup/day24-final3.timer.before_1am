@@ -1,0 +1,10 @@
+[Unit]
+Description=DAY-24 final batch at 3:00 AM
+
+[Timer]
+OnCalendar=*-*-* 03:00:00
+Persistent=true
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

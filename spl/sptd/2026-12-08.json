@@ -1,0 +1,592 @@
+{
+ "p2_20-20-day": {
+  "last": 43,
+  "n": 1679,
+  "four": [
+   76,
+   72,
+   78,
+   71
+  ]
+ },
+ "p2_20-20-night": {
+  "last": 29,
+  "n": 1369,
+  "four": [
+   57,
+   48,
+   54,
+   38
+  ]
+ },
+ "p2_220-patti-day": {
+  "last": 10,
+  "n": 1279,
+  "four": [
+   16,
+   56,
+   86,
+   36
+  ]
+ },
+ "p2_220-patti-night": {
+  "last": 21,
+  "n": 1161,
+  "four": [
+   49,
+   28,
+   44,
+   73
+  ]
+ },
+ "p2_big-bazar": {
+  "last": 63,
+  "n": 1158,
+  "four": [
+   64,
+   26,
+   4,
+   24
+  ]
+ },
+ "p2_dehli-bazar": {
+  "last": 48,
+  "n": 1305,
+  "four": [
+   64,
+   68,
+   62,
+   65
+  ]
+ },
+ "p2_i-p-l-bazar": {
+  "last": 64,
+  "n": 1328,
+  "four": [
+   54,
+   56,
+   52,
+   57
+  ]
+ },
+ "p2_india-night": {
+  "last": 41,
+  "n": 1190,
+  "four": [
+   35,
+   85,
+   26,
+   67
+  ]
+ },
+ "p2_kalyan": {
+  "last": 31,
+  "n": 1548,
+  "four": [
+   74,
+   34,
+   51,
+   4
+  ]
+ },
+ "p2_kohinoor-day": {
+  "last": 49,
+  "n": 1667,
+  "four": [
+   85,
+   36,
+   79,
+   21
+  ]
+ },
+ "p2_kohinoor-night": {
+  "last": 79,
+  "n": 1459,
+  "four": [
+   88,
+   83,
+   16,
+   12
+  ]
+ },
+ "p2_kuber-syndicate": {
+  "last": 36,
+  "n": 996,
+  "four": [
+   56,
+   54,
+   53,
+   50
+  ]
+ },
+ "p2_mahakaushal-day": {
+  "last": 14,
+  "n": 2171,
+  "four": [
+   41,
+   6,
+   56,
+   4
+  ]
+ },
+ "p2_mahakaushal-night": {
+  "last": 97,
+  "n": 855,
+  "four": [
+   49,
+   42,
+   46,
+   45
+  ]
+ },
+ "p2_main-bazar": {
+  "last": 42,
+  "n": 1289,
+  "four": [
+   51,
+   42,
+   4,
+   25
+  ]
+ },
+ "p2_main-matka-day": {
+  "last": 14,
+  "n": 1794,
+  "four": [
+   49,
+   47,
+   54,
+   55
+  ]
+ },
+ "p2_main-matka-night": {
+  "last": 23,
+  "n": 1577,
+  "four": [
+   14,
+   19,
+   11,
+   94
+  ]
+ },
+ "p2_maruti": {
+  "last": 2,
+  "n": 1336,
+  "four": [
+   52,
+   53,
+   85,
+   51
+  ]
+ },
+ "p2_milan-bazar-day": {
+  "last": 27,
+  "n": 1278,
+  "four": [
+   96,
+   68,
+   94,
+   99
+  ]
+ },
+ "p2_milan-bazar": {
+  "last": 13,
+  "n": 1448,
+  "four": [
+   93,
+   51,
+   43,
+   54
+  ]
+ },
+ "p2_milan-syndicate-night": {
+  "last": 48,
+  "n": 1277,
+  "four": [
+   44,
+   39,
+   34,
+   4
+  ]
+ },
+ "p2_milan-syndicate": {
+  "last": 58,
+  "n": 1796,
+  "four": [
+   49,
+   47,
+   54,
+   57
+  ]
+ },
+ "p2_morning-syndicate": {
+  "last": 23,
+  "n": 1010,
+  "four": [
+   81,
+   23,
+   9,
+   2
+  ]
+ },
+ "p2_mumbai-king": {
+  "last": 46,
+  "n": 1317,
+  "four": [
+   54,
+   52,
+   58,
+   57
+  ]
+ },
+ "p2_national-day": {
+  "last": 75,
+  "n": 1347,
+  "four": [
+   76,
+   52,
+   42,
+   74
+  ]
+ },
+ "p2_national-night": {
+  "last": 9,
+  "n": 1980,
+  "four": [
+   9,
+   79,
+   67,
+   95
+  ]
+ },
+ "p2_raj-ratan-day": {
+  "last": 16,
+  "n": 1448,
+  "four": [
+   45,
+   54,
+   58,
+   57
+  ]
+ },
+ "p2_raj-ratan-night": {
+  "last": 81,
+  "n": 1192,
+  "four": [
+   86,
+   25,
+   15,
+   63
+  ]
+ },
+ "p2_rajdhani-night": {
+  "last": 96,
+  "n": 1289,
+  "four": [
+   3,
+   1,
+   8,
+   83
+  ]
+ },
+ "p2_sahara-day": {
+  "last": 91,
+  "n": 1193,
+  "four": [
+   59,
+   53,
+   71,
+   74
+  ]
+ },
+ "p2_sahara-night": {
+  "last": 18,
+  "n": 1192,
+  "four": [
+   54,
+   84,
+   64,
+   34
+  ]
+ },
+ "p2_suparking-day": {
+  "last": 33,
+  "n": 1279,
+  "four": [
+   14,
+   64,
+   54,
+   15
+  ]
+ },
+ "p2_superking-night": {
+  "last": 40,
+  "n": 1279,
+  "four": [
+   44,
+   23,
+   38,
+   15
+  ]
+ },
+ "p2_syndicate-night": {
+  "last": 18,
+  "n": 962,
+  "four": [
+   9,
+   44,
+   10,
+   41
+  ]
+ },
+ "tr_andhra-day": {
+  "last": 24,
+  "n": 700,
+  "four": [
+   10,
+   90,
+   70,
+   13
+  ]
+ },
+ "tr_andhra-morning": {
+  "last": 18,
+  "n": 700,
+  "four": [
+   1,
+   23,
+   11,
+   51
+  ]
+ },
+ "tr_andhra-night": {
+  "last": 5,
+  "n": 700,
+  "four": [
+   40,
+   20,
+   43,
+   26
+  ]
+ },
+ "tr_kalyan-night": {
+  "last": 61,
+  "n": 484,
+  "four": [
+   11,
+   0,
+   2,
+   22
+  ]
+ },
+ "tr_kalyan": {
+  "last": 31,
+  "n": 585,
+  "four": [
+   82,
+   74,
+   31,
+   14
+  ]
+ },
+ "tr_kamal-day": {
+  "last": 37,
+  "n": 700,
+  "four": [
+   46,
+   40,
+   38,
+   45
+  ]
+ },
+ "tr_kamal-morning": {
+  "last": 54,
+  "n": 700,
+  "four": [
+   31,
+   13,
+   93,
+   3
+  ]
+ },
+ "tr_kamal-night": {
+  "last": 75,
+  "n": 700,
+  "four": [
+   80,
+   50,
+   40,
+   20
+  ]
+ },
+ "tr_madhur-day": {
+  "last": 90,
+  "n": 681,
+  "four": [
+   60,
+   90,
+   0,
+   10
+  ]
+ },
+ "tr_madhur-night": {
+  "last": 66,
+  "n": 585,
+  "four": [
+   43,
+   23,
+   62,
+   63
+  ]
+ },
+ "tr_mahadevi": {
+  "last": 58,
+  "n": 700,
+  "four": [
+   1,
+   9,
+   81,
+   69
+  ]
+ },
+ "tr_main-bazar": {
+  "last": 61,
+  "n": 488,
+  "four": [
+   76,
+   66,
+   83,
+   63
+  ]
+ },
+ "tr_milan-day": {
+  "last": 2,
+  "n": 583,
+  "four": [
+   42,
+   46,
+   48,
+   47
+  ]
+ },
+ "tr_milan-night": {
+  "last": 76,
+  "n": 580,
+  "four": [
+   4,
+   3,
+   24,
+   9
+  ]
+ },
+ "tr_rajdhani-day": {
+  "last": 90,
+  "n": 585,
+  "four": [
+   20,
+   50,
+   60,
+   0
+  ]
+ },
+ "tr_rajdhani-night": {
+  "last": 5,
+  "n": 489,
+  "four": [
+   42,
+   47,
+   48,
+   43
+  ]
+ },
+ "tr_sita-day": {
+  "last": 6,
+  "n": 700,
+  "four": [
+   3,
+   2,
+   9,
+   23
+  ]
+ },
+ "tr_sita-morning": {
+  "last": 98,
+  "n": 700,
+  "four": [
+   12,
+   22,
+   10,
+   14
+  ]
+ },
+ "tr_sita-night": {
+  "last": 63,
+  "n": 699,
+  "four": [
+   19,
+   10,
+   17,
+   99
+  ]
+ },
+ "tr_sridevi-night": {
+  "last": 49,
+  "n": 700,
+  "four": [
+   52,
+   49,
+   8,
+   51
+  ]
+ },
+ "tr_sridevi": {
+  "last": 64,
+  "n": 700,
+  "four": [
+   90,
+   97,
+   99,
+   91
+  ]
+ },
+ "tr_star-tara-day": {
+  "last": 86,
+  "n": 700,
+  "four": [
+   2,
+   9,
+   7,
+   6
+  ]
+ },
+ "tr_star-tara-morning": {
+  "last": 7,
+  "n": 700,
+  "four": [
+   19,
+   15,
+   10,
+   11
+  ]
+ },
+ "tr_star-tara-night": {
+  "last": 27,
+  "n": 700,
+  "four": [
+   1,
+   41,
+   6,
+   40
+  ]
+ },
+ "tr_time-bazar": {
+  "last": 83,
+  "n": 582,
+  "four": [
+   3,
+   41,
+   83,
+   61
+  ]
+ }
+}

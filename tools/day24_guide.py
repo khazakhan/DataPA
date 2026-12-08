@@ -76,7 +76,9 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-08 - ONE
                                    'makes the next day\'s lists and sends ONE email "DAY-24 ALL RESULTS – <date>: N of M passed | EDRPASS | SPL | TARA DP | MANGALPUSHPA": '
                                    'final results (live + Team A, extra charts, next day\'s 40-number lists), EDRPASS + SPL, SPECIAL SET TARA DP, MANGALPUSHPA, the daily review '
                                    'and 4 PDF sheets. If the laptop is asleep or off at 1 AM, it runs right after the laptop wakes or starts (up to 3 missed days are sent, oldest first). '
-                                   'EDRPASS/SPL charts that close after 1 AM (e.g. Kaali 01:35) show "waiting" and are scored in the next night\'s email.'),
+                                   'EDRPASS/SPL charts that close after 1 AM (e.g. Kaali 01:35) show "waiting" and are scored in the next night\'s email. '
+                                   'BEFORE SENDING a COMPLETENESS CHECK runs (a part not made is tried 3 times): the email starts with a green box "✅ everything is included" listing 10 items '
+                                   '(24 results, 24 new lists, 7 extra lists, final, EDRPASS, SPL, TARA DP 6, MANGALPUSHPA 3, review, 4 PDFs); if anything is missing the box is red with ❌ and the subject starts "⚠️ INCOMPLETE".'),
             ('(inside the one daily email)', 'ENTRY SHEET (PDF) "DAY-24 ENTRY SHEET – <date>": the 24 games in the MS app order, each with its '
                                                 'close time and 40 numbers on one line, an explanation box (what it is, JODI rule, PASS/MISS, chance, '
                                                 'time the numbers were fixed + fingerprint) and empty Result JODI / PASS-MISS columns; one-page PDF '

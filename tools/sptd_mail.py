@@ -32,7 +32,7 @@ def section(DAY, charts=TOP3, STATE=STATE, tag='TARA DP', intro=INTRO, title='SP
             for _, X in feats(seq): pass
             st[c] = {'n': len(seq), 'list': sorted(int(v) for v in np.argsort(-m.predict_proba(X)[:, 1])[:40]), 'made': DAY}
         rows.append((name, h150, res or 'no new result yet', st[c]['list']))
-    json.dump(st, open(STATE, 'w'), indent=0)
+    if not os.environ.get('SPTD_DRY'): json.dump(st, open(STATE, 'w'), indent=0)   # test builds (--dry) never use up a result
     L = st.get('log', []); lh = sum(x[3] for x in L)
     live = f'live so far {lh} of {len(L)}' if L else 'live tally starts with the next results'
     subj = f'{tag} {hit} of {tot}' if tot else ''

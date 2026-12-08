@@ -7,7 +7,9 @@ from email import policy
 from email.message import EmailMessage
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, 'tools')
 from mailtime import stamp
-DAY = sys.argv[1]; DRY = '--dry' in sys.argv; SAMPLE = '--sample' in sys.argv
+DAY = sys.argv[1]; DRY = '--dry' in sys.argv
+if DRY: os.environ['SPTD_DRY'] = '1'                                     # TARA DP / MANGALPUSHPA: preview only, state untouched
+SAMPLE = '--sample' in sys.argv
 NXT = (datetime.date.fromisoformat(DAY) + datetime.timedelta(days=1)).isoformat()
 nice = lambda x: datetime.date.fromisoformat(x).strftime('%A %d %b %Y')
 PARTS = [('final', ['tools/day24_final.py', DAY], True), ('spl', ['tools/spl_mail.py', DAY], False),
@@ -15,15 +17,21 @@ PARTS = [('final', ['tools/day24_final.py', DAY], True), ('spl', ['tools/spl_mai
          ('result_sheet', ['tools/day24_entry.py', DAY, '--results'], False), ('entry_sheet', ['tools/day24_entry.py', NXT], False),
          ('spl_result_sheet', ['tools/spl_entry.py', DAY, '--results'], False), ('spl_entry_sheet', ['tools/spl_entry.py', NXT], False)]
 tmp = tempfile.mkdtemp(prefix='day24_all_'); got, missing = {}, []
-for k, cmd, body in PARTS:
-    f = f'{tmp}/{k}.eml'
-    run = ("import sys, runpy, smtplib\n"                                     # no Gmail login while bundling: a stand-in SMTP
-           "class S:\n    def __init__(s, *a, **k): pass\n    def __enter__(s): return s\n    def __exit__(s, *a): return False\n"
-           "    def login(s, *a): pass\n    def send_message(s, m): __import__('mailtime').stamp(m)\n"
-           "smtplib.SMTP_SSL = S; sys.path.insert(0, 'tools'); sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')")
-    r = subprocess.run([sys.executable, '-c', run] + cmd, capture_output=True, text=True, env=dict(os.environ, DAY24_BUNDLE=f), timeout=900)
-    if os.path.exists(f): got[k] = email.message_from_bytes(open(f, 'rb').read(), policy=policy.default)
-    else: missing.append(k); print(f'{k}: part not made', r.stdout[-300:], r.stderr[-300:])
+import time
+for attempt in range(3):                                                  # user 2026-12-08: never miss data - a part not made is tried again (3 tries)
+  todo = [x for x in PARTS if x[0] not in got]
+  if not todo: break
+  if attempt: print('retrying parts:', [x[0] for x in todo]); time.sleep(30)
+  missing = []
+  for k, cmd, body in todo:
+      f = f'{tmp}/{k}.eml'
+      run = ("import sys, runpy, smtplib\n"                                     # no Gmail login while bundling: a stand-in SMTP
+             "class S:\n    def __init__(s, *a, **k): pass\n    def __enter__(s): return s\n    def __exit__(s, *a): return False\n"
+             "    def login(s, *a): pass\n    def send_message(s, m): __import__('mailtime').stamp(m)\n"
+             "smtplib.SMTP_SSL = S; sys.path.insert(0, 'tools'); sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')")
+      r = subprocess.run([sys.executable, '-c', run] + cmd, capture_output=True, text=True, env=dict(os.environ, DAY24_BUNDLE=f), timeout=900)
+      if os.path.exists(f): got[k] = email.message_from_bytes(open(f, 'rb').read(), policy=policy.default)
+      else: missing.append(k); print(f'{k}: part not made', r.stdout[-300:], r.stderr[-300:])
 def part(m, kind):
     p = m.get_body(preferencelist=(kind,)); return p.get_content() if p else ''
 sub = lambda k: str(got[k]['Subject']) if k in got else ''
@@ -53,6 +61,35 @@ html = (part(got['final'], 'html')
         + (f'<p style="color:#a00;font-family:Arial,sans-serif">Not included this time (will be in tomorrow\'s email): {", ".join(missing)}</p>' if missing else ''))
 text = (part(got['final'], 'plain') + '\n\n===== SPECIAL SET TARA DP TOP 3 + ANDHRA 3 =====\n' + ttext + '\n\n===== MANGALPUSHPA =====\n' + mtext + ('\n\n===== DAILY REVIEW =====\n' + part(got['review'], 'plain') if 'review' in got else '')
         + '\n\n===== ATTACHED SHEETS =====\n' + '\n'.join(f'{n} - {s}' for n, _, s in att) + (f'\n\nNot included: {", ".join(missing)}' if missing else ''))
+# ---- COMPLETENESS CHECK (user 2026-12-08: 'it should not miss any data, check before sending') ----
+import json as _j, re as _re
+def _check():
+    C = []
+    T = _j.load(open(f'day24/lists/{DAY}.json')) if os.path.exists(f'day24/lists/{DAY}.json') else {}
+    S24 = [f'{i:02d}' for i in range(1, 25)]
+    scored = [x for x in S24 if x in T and T[x].get('result') is not None]
+    C.append(('DAY-24 results: all 24 sets have a result or are marked closed (**)', len(scored) == 24, f'{len(scored)} of 24'))
+    N = _j.load(open(f'day24/lists/{NXT}.json')) if os.path.exists(f'day24/lists/{NXT}.json') else {}
+    ok40 = [x for x in S24 if x in N and len(N[x].get('list', [])[:40]) == 40]
+    C.append((f'New 40-number lists for {nice(NXT)}: all 24 sets', len(ok40) == 24, f'{len(ok40)} of 24'))
+    xe = N.get('extras', {}); C.append((f'Extra charts: new Team A lists for {nice(NXT)}', len(xe) >= 7 and all(len(v.get('listA', [])) == 40 for v in xe.values()), f'{len(xe)} of 7'))
+    C.append(('DAY-24 final results section', 'final' in got, ''))
+    sp = part(got['spl'], 'html') if 'spl' in got else ''
+    C.append(('EDRPASS 20 section (with HOW TO READ + dated Next 40)', 'EDRPASS 20' in html and 'HOW TO READ' in html and 'Next 40 numbers – for' in html, ''))
+    C.append(('SPL section (TOP 5, STRONG 40, all charts, next picks)', all(k in html for k in ('SPL TOP 5', 'SPL STRONG 40', 'next pick for every chart')), ''))
+    tr = len(_re.findall(r'<tr><td [^>]*><b>(?:DP220|Tara567)', thtml)); C.append(('SPECIAL SET TARA DP: 6 charts with 40 numbers', tr == 6, f'{tr} of 6'))
+    mr = len(_re.findall(r'<tr><td [^>]*><b>(?:Mangal|Pushpa)', mhtml)); C.append(('MANGALPUSHPA: 3 charts with 40 numbers', mr == 3, f'{mr} of 3'))
+    C.append(('Daily review', 'review' in got, ''))
+    C.append(('4 PDF sheets attached (DAY-24 result + entry, EDRPASS/SPL result + entry)', len(att) == 4 and all(len(d) > 1000 for _, d, _ in att), f'{len(att)} of 4'))
+    return C
+CHK = _check(); bad = [c for c in CHK if not c[1]]
+box = ('<div style="font-family:Arial,sans-serif;border:2px solid ' + ('#0a8a2a' if not bad else '#c00') + ';padding:8px;margin:8px 0;background:' + ('#eefbea' if not bad else '#fdecec') + '">'
+       + f'<b>{"✅ COMPLETENESS CHECK: everything is included" if not bad else "⚠️ COMPLETENESS CHECK: " + str(len(bad)) + " item(s) missing – see ❌"}</b><br>'
+       + '<br>'.join(f'{"✅" if ok else "❌"} {nm}' + (f' ({info})' if info else '') for nm, ok, info in CHK) + '</div>')
+html = box + html
+text = ('COMPLETENESS CHECK: ' + ('everything is included' if not bad else f'{len(bad)} item(s) missing') + '\n' + '\n'.join(f'{"OK " if ok else "MISSING "} {nm} {info}' for nm, ok, info in CHK) + '\n\n') + text
+if bad: subject = '⚠️ INCOMPLETE ' + subject
+print('completeness:', 'ALL OK' if not bad else 'MISSING: ' + '; '.join(c[0] for c in bad))
 if DRY:
     print(subject); print('attachments:', [n for n, _, _ in att]); print('missing:', missing)
     open(os.path.expanduser('~/.cache/day24_all_preview.html'), 'w').write(html); sys.exit()

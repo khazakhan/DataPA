@@ -52,10 +52,11 @@ for k in ('result_sheet', 'entry_sheet', 'spl_result_sheet', 'spl_entry_sheet'):
     if k in got:
         for a in got[k].iter_attachments(): att.append((a.get_filename(), a.get_content(), sub(k)))
 sec = lambda t: f'<h2 style="margin:28px 0 6px;padding:6px 10px;background:#1f3b63;color:#fff;border-radius:4px;font-family:Arial,sans-serif">{t}</h2>'
-html = (part(got['final'], 'html')
-        + sec('🎯 SPECIAL SET TARA DP – TOP 3 + ANDHRA 3 (size 40)') + thtml
+_mid = (sec('🎯 SPECIAL SET TARA DP – TOP 3 + ANDHRA 3 (size 40)') + thtml
         + sec('🌼 MANGALPUSHPA – Mangal Day · Pushpa Day · Mangal Night (size 40)') + mhtml
-        + (sec('🔎 Daily review') + part(got['review'], 'html') if 'review' in got else '')
+        + (sec('🔎 Daily review') + part(got['review'], 'html') if 'review' in got else ''))
+_fh = part(got['final'], 'html'); _at = _fh.find('<h2 style="margin-top:28px">EDRPASS 20')   # user 2026-12-10: Gmail clipped them at the end -> right after the 24 sets
+html = (((_fh[:_at] + _mid + _fh[_at:]) if _at > 0 else (_fh + _mid))
         + sec('📎 Attached sheets (PDF, ready to forward)') + '<ul style="font-family:Arial,sans-serif">'
         + ''.join(f'<li><b>{n}</b> – {s}</li>' for n, _, s in att) + '</ul>'
         + (f'<p style="color:#a00;font-family:Arial,sans-serif">Not included this time (will be in tomorrow\'s email): {", ".join(missing)}</p>' if missing else ''))
@@ -80,6 +81,7 @@ def _check():
     tr = len(_re.findall(r'<tr><td [^>]*><b>(?:DP220|Tara567)', thtml)); C.append(('SPECIAL SET TARA DP: 6 charts with 40 numbers', tr == 6, f'{tr} of 6'))
     mr = len(_re.findall(r'<tr><td [^>]*><b>(?:Mangal|Pushpa)', mhtml)); C.append(('MANGALPUSHPA: 3 charts with 40 numbers', mr == 3, f'{mr} of 3'))
     C.append(('Daily review', 'review' in got, ''))
+    C.append(('Email size under the Gmail cut-off (~102 KB), so nothing is hidden behind "View entire message"', len(html.encode()) < 97000, f'{len(html.encode()) // 1024} KB'))
     C.append(('4 PDF sheets attached (DAY-24 result + entry, EDRPASS/SPL result + entry)', len(att) == 4 and all(len(d) > 1000 for _, d, _ in att), f'{len(att)} of 4'))
     return C
 CHK = _check(); bad = [c for c in CHK if not c[1]]

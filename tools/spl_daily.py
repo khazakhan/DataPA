@@ -127,7 +127,7 @@ def tracker():
 def html_section(day):
     """SPL block for the DAY-24 final email: DAY's scored charts (passes first) + the open picks."""
     D, n, p, dpn, dpp = summary(day); P = json.load(open(PK)) if os.path.exists(PK) else {}
-    td = 'style="border:1px solid #bbb;padding:3px 6px"'
+    td = ''   # cell borders/padding come from the table (Gmail clips emails over ~102 KB; per-cell styles made this section 138 KB)
     rows = ''.join(f'<tr style="background:{"#e3f6e3" if v["ok"] else "#fff"}"><td {td}>{v["name"]}</td><td {td}><b>{v["pick"]:02d}</b></td><td {td}>{v["result"]}</td><td {td}><b>{"PASS" if v["ok"] else "miss"}</b></td></tr>'
                    for k, v in sorted(D.items(), key=lambda x: (not x[1]['ok'], x[1]['name'])))
     nxt = ''.join(f'<tr><td {td}>{nice_name(k)}</td><td {td}>{v["after"]}</td><td {td}><b>{v["pick"]:02d}</b></td></tr>' for k, v in sorted(P.items(), key=lambda x: nice_name(x[0])))
@@ -137,7 +137,7 @@ def html_section(day):
             + (lambda f, E: f'<p style="margin:4px 0 10px;padding:6px 10px;background:#eef3fb;border-left:4px solid #6b8fc9"><b>vs most-frequent</b> (the plain yardstick): '
                f'SPL <b>{p}</b> v most-frequent-1 <b>{f[0]}</b> of {n} charts · EDRPASS <b>{sum(1 for c in E if D.get("dp_" + c, {}).get("ok40"))}</b> v most-frequent-40 <b>{f[1]}</b> '
                f'of {sum(1 for c in E if "top40" in D.get("dp_" + c, {}))} charts</p>')(freq_day(D, day), EDR(day)))
-    tbl = f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>SPL</b></td><td {td}><b>Result</b></td><td {td}><b></b></td></tr>{rows}</table>' if D else '<p><i>No SPL results scored yet for this day.</i></p>'
+    tbl = f'<table border="1" cellpadding="3" style="border-color:#bbb;border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>SPL</b></td><td {td}><b>Result</b></td><td {td}><b></b></td></tr>{rows}</table>' if D else '<p><i>No SPL results scored yet for this day.</i></p>'
     ST = json.load(open('spl/strong.json')) if os.path.exists('spl/strong.json') else []
     srows = ''
     for i, x in enumerate(ST, 1):
@@ -173,17 +173,17 @@ def html_section(day):
            f'<p style="font-size:12px;color:#555">HONEST LEVEL (fair re-check 08 Dec 2026: model trained without the last 60 results of every chart, then those 60 replayed like live): '
            f'EDRPASS 20 about 46% per chart per day, all charts 42.6%, random 40 numbers 40%. So about 9 passes from 20 charts on an average day (random: 8). '
            f'Charts whose site history has copied blocks are left out. No chart passes every day. The rate column = that chart\'s own replay (60 results, so +/- about 6%).</p>'
-           f'<table style="border-collapse:collapse;font-size:12px"><tr style="background:#cfe2ff"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Fair replay pass rate (40)</b></td><td {td}><b>After</b></td>'
+           f'<table border="1" cellpadding="3" style="border-color:#bbb;border-collapse:collapse;font-size:12px"><tr style="background:#cfe2ff"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Fair replay pass rate (40)</b></td><td {td}><b>After</b></td>'
            f'<td {td}><b>40 numbers for {day} (result green)</b></td><td {td}><b>Result of {day}</b></td><td {td}><b>PASS = result inside the 40</b></td><td {td}><b>Next after<br><span style="font-weight:normal;font-size:10px">(= latest result, the 40 for {_nx(day)} start after it)</span></b></td><td {td}><b>Next 40 numbers – for {_nx(day)}</b><br><span style="font-weight:normal;font-size:10px">(or the chart\'s next open day)</span></td></tr>{er}</table>')
     etext = f'\n\nEDRPASS 20: {ep} of {en} passed\n' + '\n'.join(f'{i}. {nice_name("dp_" + c)}: next 40 for {_nx(day)}: ' + (f'after {P["dp_" + c]["after"]}: ' + ' '.join(f'{x:02d}' for x in P["dp_" + c]["top40"]) if "top40" in P.get("dp_" + c, {}) else '-') for i, c in enumerate(ER, 1))
-    top5 = (f'<h3 style="margin-top:18px">⭐⭐⭐ SPL TOP 5 – the *** charts for SPL</h3><table style="border-collapse:collapse;font-size:14px;border:2px solid #e0a800">'
+    top5 = (f'<h3 style="margin-top:18px">⭐⭐⭐ SPL TOP 5 – the *** charts for SPL</h3><table border="1" cellpadding="3" style="border-color:#bbb;border-collapse:collapse;font-size:14px;border:2px solid #e0a800">'
             f'<tr style="background:#ffd966"><td {td}><b>***</b></td><td {td}><b>Chart</b></td><td {td}><b>SPL {day} → result</b></td><td {td}><b>Last result</b></td><td {td}><b>Next SPL – for {_nx(day)}</b></td><td {td}><b>Tested rate</b></td><td {td}><b>How sure</b></td></tr>{t5}</table>'
             f'<p style="font-size:12px;color:#555">Honest level (fair re-check 08 Dec 2026): these 5 charts about 1.7% per pick, all charts 1.28%, chance 1%. One number misses on almost every day; a hit is rare on any chart.</p>')
     stbl = (f'<h3>🎯 SPL STRONG 40 – the charts where SPL tested best: {sp} of {sn} passed</h3><p style="font-size:12px;color:#555">Chosen fairly: SPL beat chance on each chart in BOTH halves of results it never trained on (ranked by the weaker half). '
             f'Honest level (fair re-check 08 Dec 2026): as a group about 1.4% per pick (chance 1%). Tara Mumbai Night removed (its old pattern died: 0 of 60). One number can still miss on most days.</p>'
-            f'<table style="border-collapse:collapse;font-size:13px"><tr style="background:#ffe9b3"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested SPL rate (hits/results, two halves)</b></td>'
+            f'<table border="1" cellpadding="3" style="border-color:#bbb;border-collapse:collapse;font-size:13px"><tr style="background:#ffe9b3"><td {td}><b>#</b></td><td {td}><b>Chart</b></td><td {td}><b>Tested SPL rate (hits/results, two halves)</b></td>'
             f'<td {td}><b>SPL for {day}</b></td><td {td}><b>Result</b></td><td {td}><b></b></td><td {td}><b>Next SPL – for {_nx(day)}</b></td></tr>{srows}</table>')
-    nt = f'<h3>SPL – next pick for every chart ({len(P)})</h3><table style="border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>After</b></td><td {td}><b>SPL</b></td></tr>{nxt}</table>'
+    nt = f'<h3>SPL – next pick for every chart ({len(P)})</h3><table border="1" cellpadding="3" style="border-color:#bbb;border-collapse:collapse;font-size:12px"><tr style="background:#dfe8f5"><td {td}><b>Chart</b></td><td {td}><b>After</b></td><td {td}><b>SPL</b></td></tr>{nxt}</table>'
     text = f'\n\nSPL {day}: {p} of {n} charts passed (dpboss {dpp}/{dpn}, lottoluck {p - dpp}/{n - dpn}; chance about {n / 100:.1f})\n' + '\n'.join(
         f'{v["name"]}: SPL {v["pick"]:02d} result {v["result"]} {"PASS" if v["ok"] else "miss"}' for v in D.values())
     text = text.replace('\n', f'\nSPL STRONG 40: {sp} of {sn} passed\n' + '\n'.join(f'{i}. {nice_name(x["chart"])} ({x["rate"]}%): next SPL {P[x["chart"]]["pick"]:02d}' for i, x in enumerate(ST, 1) if x['chart'] in P) + '\n', 1) if False else text

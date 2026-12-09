@@ -101,6 +101,15 @@ def site_update(day):
             at = [i + 12 for i in range(len(site) - 11) if site[i:i + 12] == key]   # where our latest 12 sit on this page
             if len(at) != 1: why.append(f'{src.split("/")[-1]}: latest results found {len(at)} times'); continue
             c = pos[at[0] - 1] + 1; why = []; nxt = ''                              # this page lines up (one good read is enough)
+            # a closed day (**) already taken for an EARLIER day after this same history must not be taken again
+            # (bug 07-09 Dec 2026: sattamatkajodi's Sunday ** for Time Bazar / Milan Day was re-used as Mon, Tue, Wed)
+            taken = 0
+            for pf in sorted(glob.glob(f'{LI}/20??-??-??.json')):
+                if os.path.basename(pf)[:10] >= day: continue
+                try: pr = json.load(open(pf)).get(s, {})
+                except Exception: continue
+                taken += pr.get('n_results') == r['n_results'] and pr.get('result') == '**'
+            while taken and c < len(cells) and cells[c] == '**': c += 1; taken -= 1
             if c >= len(cells): break                                               # nothing new yet
             v = cells[c]
             if v == '**' and not any(re.fullmatch(r'\d\d', x) for x in cells[c + 1:]): break   # trailing ** = maybe pending

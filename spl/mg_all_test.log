@@ -1,0 +1,39 @@
+tested 28 of 29 ['mg_subhodaya']
+ALL tested, size 40: 43.02% (chance 40%, z +4.0)
+ALL tested, size 4: 4.71% (chance 4%, z +2.4)
+
+| chart | size 40 all 150 | first 75 | last 75 | size 4 |
+|---|---|---|---|---|
+| mg_mangal-day | 51.3% | 57.3% | 45.3% | 5.3% |
+| mg_pushpa-day | 49.3% | 50.7% | 48.0% | 4.7% |
+| mg_mahalaxmi | 48.7% | 49.3% | 48.0% | 4.0% |
+| mg_pushpa | 48.7% | 42.7% | 54.7% | 8.7% |
+| mg_kalyan-night | 48.0% | 44.0% | 52.0% | 6.7% |
+| mg_sitara-bazar | 48.0% | 54.7% | 41.3% | 4.7% |
+| mg_sridevi-night | 46.7% | 41.3% | 52.0% | 6.7% |
+| mg_madhyana | 46.0% | 45.3% | 46.7% | 6.0% |
+| mg_milan-morning | 45.3% | 53.3% | 37.3% | 3.3% |
+| mg_kalyan | 44.7% | 41.3% | 48.0% | 6.7% |
+| mg_milan-night | 44.0% | 42.7% | 45.3% | 3.3% |
+| mg_rajdhani-night | 44.0% | 37.3% | 50.7% | 4.7% |
+| mg_sridevi | 43.3% | 42.7% | 44.0% | 6.7% |
+| mg_supreme-night | 43.3% | 42.7% | 44.0% | 6.7% |
+| mg_mangal-bazar | 42.7% | 46.7% | 38.7% | 2.0% |
+| mg_mangal-night | 42.0% | 42.7% | 41.3% | 6.0% |
+| mg_supreme-day | 42.0% | 40.0% | 44.0% | 4.0% |
+| mg_madhur-night | 41.3% | 42.7% | 40.0% | 1.3% |
+| mg_pushpa-night | 41.3% | 49.3% | 33.3% | 3.3% |
+| mg_triveni-morning | 40.7% | 41.3% | 40.0% | 4.0% |
+| mg_milan-day | 40.0% | 37.3% | 42.7% | 4.7% |
+| mg_time-bazar | 40.0% | 41.3% | 38.7% | 3.3% |
+| mg_madhur-day | 39.3% | 41.3% | 37.3% | 6.0% |
+| mg_bahubali | 38.7% | 37.3% | 40.0% | 4.0% |
+| mg_rajdhani-day | 38.0% | 40.0% | 36.0% | 4.0% |
+| mg_triveni-day | 38.0% | 32.0% | 44.0% | 6.0% |
+| mg_main-bazar | 36.7% | 40.0% | 33.3% | 3.3% |
+| mg_mangal-morning | 32.7% | 33.3% | 32.0% | 2.0% |
+
+Best of best (chosen on first half, judged on unseen second half):
+  top 1: looked 57.3% -> unseen 45.3%   (mg_mangal-day)
+  top 3: looked 55.1% -> unseen 41.3%   (mg_mangal-day, mg_sitara-bazar, mg_milan-morning)
+  top 5: looked 53.1% -> unseen 44.0%   (mg_mangal-day, mg_sitara-bazar, mg_milan-morning, mg_pushpa-day, mg_mahalaxmi)

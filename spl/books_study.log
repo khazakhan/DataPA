@@ -1,0 +1,56 @@
+set 1 width 7 rounds 1262
+set 2 width 7 rounds 4277
+set 3 width 7 rounds 5538
+set 4 width 7 rounds 7455
+set 5 width 7 rounds 10304
+set 6 width 7 rounds 13313
+set 7 width 7 rounds 14570
+set 8 width 7 rounds 16950
+set 9 width 6 rounds 20943
+set 10 width 7 rounds 22222
+set 11 width 7 rounds 25493
+set 12 width 6 rounds 29549
+set 13 width 7 rounds 31471
+set 14 width 7 rounds 34164
+set 15 width 6 rounds 36717
+set 16 width 7 rounds 37969
+set 17 width 7 rounds 41224
+set 18 width 6 rounds 43591
+set 19 width 6 rounds 45828
+set 20 width 5 rounds 48354
+set 21 width 5 rounds 50204
+set 22 width 7 rounds 51050
+set 23 width 5 rounds 53621
+set 24 width 7 rounds 54709
+| Sets 1-12 | Sets 13-24 | 44.31% | 44.77% | 42.72% |
+| Sets 13-24 | Sets 1-12 | 44.49% | 44.58% | 43.51% |
+
+## Each idea alone (top 40 by the feature, ties by SUPREME score), all 54,709 rounds; chance 40%
+
+| idea | pass rate |
+|---|---|
+| EP_cross_o (low first) | 44.56% |
+| up1_pm1 (low first) | 44.50% |
+| up1_fam (low first) | 44.48% |
+| EP_open+1 (low first) | 44.46% |
+| up1_rev (low first) | 44.44% |
+| book_open_total (low first) | 44.39% |
+| ROOT_rev | 44.39% |
+| up1_cutclose (low first) | 44.38% |
+| up1_cutopen (low first) | 44.37% |
+| book_open_sum2 (low first) | 44.37% |
+| up2_rev (low first) | 44.37% |
+| up1_eq | 44.37% |
+| EP_rev | 44.37% |
+| day | 44.35% |
+| up2_eq | 44.35% |
+| up2_pm1 (low first) | 44.34% |
+| book_jodi_last_oc (low first) | 44.34% |
+| EP_rev (low first) | 44.34% |
+| day (low first) | 44.34% |
+| ROOT_close_eq (low first) | 44.33% |
+| book_close_total (low first) | 44.33% |
+| up2_pm1 | 44.32% |
+| up1_rev | 44.31% |
+| up1_eq (low first) | 44.31% |
+| ROOT_cross_o (low first) | 44.31% |

@@ -38,13 +38,36 @@ def section(DAY, charts=TOP3, STATE=STATE, tag='TARA DP', intro=INTRO, title='SP
     live = f'live so far {lh} of {len(L)}' if L else 'live tally starts with the next results'
     subj = f'{tag} {hit} of {tot}' if tot else ''
     nx = (datetime.date.fromisoformat(DAY) + datetime.timedelta(days=1)).strftime('%a %d %b %Y')
-    td = 'style="border:1px solid #bbb;padding:4px 6px;font-family:Arial,sans-serif;font-size:13px"'
-    html = ('<p style="font-family:Arial,sans-serif">' + intro + live + '.</p>'
-            f'<table style="border-collapse:collapse"><tr><th {td}>Chart</th><th {td}>Test hits /150</th><th {td}>Result of {dn}</th><th {td}>Next 40 numbers – for {nx}<br><span style="font-weight:normal;font-size:11px">(or the chart\'s next open day)</span></th></tr>'
-            + ''.join(f'<tr><td {td}><b>{n}</b></td><td {td}>{h}</td><td {td}>{r}</td><td {td}>{" ".join(f"{v:02d}" for v in l)}</td></tr>' for n, h, r, l in rows) + '</table>')
+    html = cards(rows, dn, nx, intro + live + '.', tag)
     text = f'{title}; {live})\n' + '\n'.join(
         f'  {n:24s} test {h}/150 | result of {dn}: {r} | next 40 for {nx}: {" ".join(f"{v:02d}" for v in l)}' for n, h, r, l in rows)
     return subj, html, text
+def _grid(l):                     # user 2026-12-10: 40 numbers set horizontally, 5 neat rows of 8
+    return '<br>'.join(' '.join(f'{v:02d}' for v in l[i:i + 8]) for i in range(0, len(l), 8))
+def _badge(r):
+    if 'PASS' in r: c, bg = '#0a6b2b', '#d9f5e1'
+    elif 'miss' in r: c, bg = '#9b1c1c', '#fde2e2'
+    else: c, bg, r = '#6b6b6b', '#f0f0f0', '⏳ no new result (site not updated / closed)'
+    return f'<span style="background:{bg};color:{c};padding:3px 9px;border-radius:12px;font-weight:bold;white-space:nowrap">{r}</span>'
+def cards(rows, dn, nx, intro, tag):
+    """Beautiful card layout (user 2026-12-10): count strip, one card per chart, 40 numbers as a 5 x 8 grid."""
+    F = 'font-family:Arial,sans-serif'
+    np_ = sum('PASS' in r for _, _, r, _ in rows); nm = sum('miss' in r for _, _, r, _ in rows); nw = len(rows) - np_ - nm
+    out = (f'<p style="{F};font-size:13px;color:#444;margin:4px 0 8px">{intro}</p>'
+           f'<table cellpadding="0" cellspacing="6" style="{F};font-size:13px;margin-bottom:6px"><tr>'
+           + ''.join(f'<td style="background:{bg};color:{fg};padding:6px 12px;border-radius:6px"><b style="font-size:16px">{n}</b> {t}</td>'
+                     for n, t, bg, fg in ((len(rows), 'charts', '#1f3b63', '#fff'), (np_, '✅ PASS', '#d9f5e1', '#0a6b2b'),
+                                          (nm, '❌ miss', '#fde2e2', '#9b1c1c'), (nw, '⏳ no new result', '#f0f0f0', '#555')))
+           + f'</tr></table><p style="{F};font-size:12px;color:#555;margin:0 0 4px">Result day: <b>{dn}</b> &nbsp;·&nbsp; New 40 numbers for: <b>{nx}</b> (or the chart\'s next open day)</p>')
+    for i, (n, h, r, l) in enumerate(rows, 1):
+        out += (f'<div style="display:inline-block;vertical-align:top;width:360px;margin:8px 10px 2px 0">'
+                f'<table cellpadding="0" cellspacing="0" style="{F};width:100%;border:1px solid #cdd6e4;border-radius:8px;border-collapse:separate">'
+                f'<tr><td style="background:#eef3fa;padding:8px 12px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:15px">{i}. {n}</b>'
+                f' <span style="color:#777;font-size:12px">· tested {h}/150</span></td></tr>'
+                f'<tr><td style="padding:6px 12px;font-size:13px;height:34px">Result of {dn}:<br>{_badge(r)}</td></tr>'
+                f'<tr><td style="padding:2px 12px 10px"><div style="font-size:11px;color:#777;margin-bottom:3px">NEXT 40 – for {nx}</div>'
+                f'<div style="font:bold 15px/1.75 Consolas,Menlo,monospace;letter-spacing:2px;color:#1a1a1a;background:#f7f9fc;padding:6px 10px;border-radius:6px">{_grid(l)}</div></td></tr></table></div>')
+    return out
 MP3 = [('dp_mangal-day', 'Mangal Day', 78), ('mg_pushpa-day', 'Pushpa Day (mangalgames)', 75), ('dp_mangal-night', 'Mangal Night', 73)]
 MP_INTRO = ('MANGALPUSHPA (user 2026-12-08: only these 3): best 3 of 15 mangalgames + Mangal + Mahadevi charts in the fair test (tools/chart_pick_test.py, '
             'last 150 held out: 52.0 / 50.0 / 48.7%). Chosen on the older 75 they held 45.8% on the unseen newer 75 (chance 40%) — expect about 45-48%, not sure hits. ')

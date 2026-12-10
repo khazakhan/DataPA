@@ -22,8 +22,8 @@ for s in d.SETS:
 X = T.get('extras', {}); xp = sum(1 for r in X.values() if r.get('result') not in (None, '**') and int(r['result']) in r['listA'])
 xn = sum(1 for r in X.values() if r.get('result') not in (None, '**'))
 subject = f"{'✅' if p >= 18 else '📊'} DAY-24 FINAL RESULT – {nice(DAY)}: {p} of {n} passed" + (f" | New lists for {nice(NXT)}" if N else '')
-td = 'style="border:1px solid #bbb;padding:4px 7px"'
-def tr(cells, bg=''): return '<tr' + (f' style="background:{bg}"' if bg else '') + '>' + ''.join(f'<td {td}>{c}</td>' for c in cells) + '</tr>'
+td = ''   # 2026-12-10 size: borders come from the <table border> attribute (Gmail clips emails over ~102 KB)
+def tr(cells, bg=''): return '<tr' + (f' style="background:{bg}"' if bg and bg.lower() not in ('#fff', '#ffffff') else '') + '>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
 rows = ''.join(tr([s, d.NAMES.get(s, ''), f'<b>{v}</b>', f'<b>{st}</b> {rk}', ta], '#e3f6e3' if st == 'PASS' else '#fbe4e4' if st == 'MISS' else '#eee')
                for s, v, st, rk, ta in res)
 xrows = ''.join(tr([r['name'], f"<b>{int(r['result']):02d}</b>" if r.get('result') not in (None, '**') else '-',
@@ -43,10 +43,10 @@ html = f"""<div style="font-family:Arial,sans-serif;font-size:14px">
 <td style="padding:10px 16px;background:#e3f6e3;border-radius:6px"><b style="font-size:22px">{p} of {n}</b><br>sets passed (SUPREME-40)</td>
 <td style="width:10px"></td><td style="padding:10px 16px;background:#eef;border-radius:6px"><b style="font-size:22px">{pa}</b><br>Team A passes</td>
 <td style="width:10px"></td><td style="padding:10px 16px;background:#f4f4f4;border-radius:6px">target <b>18+</b> of 24<br>chance with 40 numbers about 9.6</td></tr></table>
-<h3>Results – {nice(DAY)}</h3><table style="border-collapse:collapse">{tr(['<b>Set</b>', '<b>Name</b>', '<b>Result</b>', '<b>SUPREME-40</b>', '<b>Team A</b>'], '#dfe8f5')}{rows}</table>
-{f'<h3>Extra charts (Team A) – {xp} of {xn} passed</h3><table style="border-collapse:collapse">' + tr(['<b>Chart</b>', '<b>Result</b>', '<b>Team A</b>'], '#dfe8f5') + xrows + '</table>' if X else ''}
-{f'<h3 style="margin-top:22px">New lists for {nice(NXT)} (40 numbers each)</h3><table style="border-collapse:collapse">' + tr(['<b>Set</b>', '<b>Name</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nrows + '</table>' if N else '<p><i>Next day lists not made yet.</i></p>'}
-{f'<h3>Extra charts – new Team A lists for {nice(NXT)}</h3><table style="border-collapse:collapse">' + tr(['<b>Chart</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nxrows + '</table>' if N and N.get('extras') else ''}
+<h3>Results – {nice(DAY)}</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">{tr(['<b>Set</b>', '<b>Name</b>', '<b>Result</b>', '<b>SUPREME-40</b>', '<b>Team A</b>'], '#dfe8f5')}{rows}</table>
+{f'<h3>Extra charts (Team A) – {xp} of {xn} passed</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Chart</b>', '<b>Result</b>', '<b>Team A</b>'], '#dfe8f5') + xrows + '</table>' if X else ''}
+{f'<h3 style="margin-top:22px">New lists for {nice(NXT)} (40 numbers each)</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Set</b>', '<b>Name</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nrows + '</table>' if N else '<p><i>Next day lists not made yet.</i></p>'}
+{f'<h3>Extra charts – new Team A lists for {nice(NXT)}</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Chart</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nxrows + '</table>' if N and N.get('extras') else ''}
 {SPLH}
 <p style="color:#777;font-size:12px">Sent automatically by your laptop (DAY-24). No result is promised.</p></div>"""
 text = f"DAY-24 FINAL RESULT - {nice(DAY)}\n{p} of {n} sets passed (Team A {pa}); target 18+\n\n" + '\n'.join(

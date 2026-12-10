@@ -22,6 +22,7 @@ def section(DAY, charts=TOP3, STATE=STATE, tag='TARA DP', intro=INTRO, title='SP
     except Exception as e: print('sptd fetch failed:', e)
     st = json.load(open(STATE)) if os.path.exists(STATE) else {}
     m = pickle.load(open('spl/sptd_model.pkl', 'rb')); rows = []; hit = tot = 0
+    dn = datetime.date.fromisoformat(DAY).strftime('%a %d %b %Y')   # user 2026-12-10: every column shows its date
     for c, name, h150 in TOP3:
         seq = load(f'spl/charts/{c}.txt'); old = st.get(c); res = ''
         if old and len(seq) > old['n']:
@@ -31,7 +32,7 @@ def section(DAY, charts=TOP3, STATE=STATE, tag='TARA DP', intro=INTRO, title='SP
             X = None
             for _, X in feats(seq): pass
             st[c] = {'n': len(seq), 'list': sorted(int(v) for v in np.argsort(-m.predict_proba(X)[:, 1])[:40]), 'made': DAY}
-        rows.append((name, h150, res or 'no new result yet', st[c]['list']))
+        rows.append((name, h150, res or f'no new result on {dn} (site not updated / closed)', st[c]['list']))
     if not os.environ.get('SPTD_DRY'): json.dump(st, open(STATE, 'w'), indent=0)   # test builds (--dry) never use up a result
     L = st.get('log', []); lh = sum(x[3] for x in L)
     live = f'live so far {lh} of {len(L)}' if L else 'live tally starts with the next results'
@@ -39,10 +40,10 @@ def section(DAY, charts=TOP3, STATE=STATE, tag='TARA DP', intro=INTRO, title='SP
     nx = (datetime.date.fromisoformat(DAY) + datetime.timedelta(days=1)).strftime('%a %d %b %Y')
     td = 'style="border:1px solid #bbb;padding:4px 6px;font-family:Arial,sans-serif;font-size:13px"'
     html = ('<p style="font-family:Arial,sans-serif">' + intro + live + '.</p>'
-            f'<table style="border-collapse:collapse"><tr><th {td}>Chart</th><th {td}>Test hits /150</th><th {td}>Last result</th><th {td}>Next 40 numbers – for {nx} (or the chart\'s next open day)</th></tr>'
+            f'<table style="border-collapse:collapse"><tr><th {td}>Chart</th><th {td}>Test hits /150</th><th {td}>Result of {dn}</th><th {td}>Next 40 numbers – for {nx}<br><span style="font-weight:normal;font-size:11px">(or the chart\'s next open day)</span></th></tr>'
             + ''.join(f'<tr><td {td}><b>{n}</b></td><td {td}>{h}</td><td {td}>{r}</td><td {td}>{" ".join(f"{v:02d}" for v in l)}</td></tr>' for n, h, r, l in rows) + '</table>')
     text = f'{title}; {live})\n' + '\n'.join(
-        f'  {n:24s} test {h}/150 | last: {r} | next 40 for {nx}: {" ".join(f"{v:02d}" for v in l)}' for n, h, r, l in rows)
+        f'  {n:24s} test {h}/150 | result of {dn}: {r} | next 40 for {nx}: {" ".join(f"{v:02d}" for v in l)}' for n, h, r, l in rows)
     return subj, html, text
 MP3 = [('dp_mangal-day', 'Mangal Day', 78), ('mg_pushpa-day', 'Pushpa Day (mangalgames)', 75), ('dp_mangal-night', 'Mangal Night', 73)]
 MP_INTRO = ('MANGALPUSHPA (user 2026-12-08: only these 3): best 3 of 15 mangalgames + Mangal + Mahadevi charts in the fair test (tools/chart_pick_test.py, '

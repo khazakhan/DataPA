@@ -1,10 +1,10 @@
 {
 "dp_central-mumbai": {
-"n": 1044,
-"open": 6,
+"n": 1045,
+"open": 9,
 "close": 0,
-"made": "2026-12-08",
-"after": 36
+"made": "2026-12-09",
+"after": 28
 },
 "dp_milan-bazar-night": {
 "n": 2107,
@@ -14,60 +14,60 @@
 "after": 45
 },
 "dp_night-janta": {
-"n": 799,
-"open": 0,
-"close": 0,
-"made": "2026-12-08",
-"after": 61
+"n": 800,
+"open": 2,
+"close": 2,
+"made": "2026-12-09",
+"after": 49
 },
 "dp_old-main-mumbai": {
-"n": 1864,
-"open": 9,
+"n": 1865,
+"open": 1,
 "close": 1,
-"made": "2026-12-08",
-"after": 4
+"made": "2026-12-09",
+"after": 63
 },
 "dp_bombay-day": {
-"n": 2076,
-"open": 9,
+"n": 2077,
+"open": 6,
 "close": 0,
-"made": "2026-12-08",
-"after": 31
+"made": "2026-12-09",
+"after": 19
 },
 "dp_worli-mumbai-day": {
-"n": 2784,
-"open": 1,
+"n": 2785,
+"open": 3,
 "close": 2,
-"made": "2026-12-08",
-"after": 65
+"made": "2026-12-09",
+"after": 16
 },
 "dp_kamal-morning": {
-"n": 1476,
-"open": 9,
+"n": 1477,
+"open": 6,
 "close": 0,
-"made": "2026-12-08",
-"after": 18
+"made": "2026-12-09",
+"after": 93
 },
 "dp_mangal-day": {
-"n": 1015,
+"n": 1016,
 "open": 3,
 "close": 0,
-"made": "2026-12-08",
-"after": 14
+"made": "2026-12-09",
+"after": 5
 },
 "dp_kamal-day": {
-"n": 1484,
-"open": 6,
+"n": 1485,
+"open": 8,
 "close": 6,
-"made": "2026-12-08",
-"after": 48
+"made": "2026-12-09",
+"after": 73
 },
 "dp_lucky-day": {
-"n": 839,
-"open": 3,
+"n": 840,
+"open": 1,
 "close": 9,
-"made": "2026-12-08",
-"after": 45
+"made": "2026-12-09",
+"after": 60
 },
 "log": [
 [
@@ -102,6 +102,69 @@
 "2026-12-08",
 "dp_kamal-day",
 48,
+0,
+0
+],
+[
+"2026-12-09",
+"dp_central-mumbai",
+28,
+0,
+0
+],
+[
+"2026-12-09",
+"dp_night-janta",
+49,
+0,
+0
+],
+[
+"2026-12-09",
+"dp_old-main-mumbai",
+63,
+0,
+0
+],
+[
+"2026-12-09",
+"dp_bombay-day",
+19,
+0,
+0
+],
+[
+"2026-12-09",
+"dp_worli-mumbai-day",
+16,
+1,
+0
+],
+[
+"2026-12-09",
+"dp_kamal-morning",
+93,
+1,
+0
+],
+[
+"2026-12-09",
+"dp_mangal-day",
+5,
+0,
+0
+],
+[
+"2026-12-09",
+"dp_kamal-day",
+73,
+0,
+0
+],
+[
+"2026-12-09",
+"dp_lucky-day",
+60,
 0,
 0
 ]

@@ -324,8 +324,17 @@ def final_mail(day):
                     done['oma'] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1); break
             except Exception as e: print('ONE MEN ARMY failed:', e)
             time.sleep(30)
+    def mpseq():                                 # user 2026-12-10: MANGALPUSHPA + Sets 01-24 (user's sequence) - own separate email after the main one
+        if 'all' not in done and 'final' not in done or 'mpseq' in done: return
+        for t in range(3):
+            try:
+                r = subprocess.run([sys.executable, 'tools/mp_seq_mail.py', nxt], capture_output=True, text=True, timeout=300); print(r.stdout.strip()[-300:], r.stderr.strip()[-300:])
+                if 'MANGALPUSHPA + 1-24 email sent' in r.stdout:
+                    done['mpseq'] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1); return
+            except Exception as e: print('MANGALPUSHPA + 1-24 email failed:', e)
+            time.sleep(30)
     # user 2026-12-07: everything in ONE email (final + EDRPASS/SPL + review + the 4 PDF sheets) - tools/day24_allmail.py
-    if 'final' in done or 'all' in done: return                        # this day's email already went (old 7-email days included)
+    if 'final' in done or 'all' in done: mpseq(); return                        # this day's email already went (old 7-email days included)
     steps = [('all', ['tools/day24_allmail.py', day])]
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     if 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email
@@ -347,6 +356,7 @@ def final_mail(day):
             done[k] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1)
             open(f'{D}/mailed_final_{day}', 'w').write(done[k]); open(f'{D}/mailed_entry_{nxt}', 'w').write(done[k])
         else: failed.append(k)
+    mpseq()
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
 def alert(lines, day):
     """Email a short warning once per distinct problem (site not read, results not lining up, a differing result)."""

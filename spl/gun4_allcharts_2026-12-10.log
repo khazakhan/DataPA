@@ -1,0 +1,301 @@
+2026-12-10: 299 charts, 299 to do
+1/299 dp_amar-bazar miss 90 [3, 8, 11, 12]  | so far 0/1  8s
+2/299 dp_anant-day miss 46 [1, 5, 6, 26]  | so far 0/2  8s
+3/299 dp_anant-night miss 60 [2, 6, 35, 9]  | so far 0/3  8s
+4/299 dp_andhra-day miss 02 [33, 3, 24, 22]  | so far 0/4  8s
+5/299 dp_andhra-morning miss 46 [22, 12, 11, 18]  | so far 0/5  14s
+6/299 dp_andhra-night miss 47 [81, 88, 70, 71]  | so far 0/6  14s
+7/299 dp_anna-bazar miss 71 [28, 46, 7, 8]  | so far 0/7  14s
+8/299 dp_balaji miss 06 [11, 21, 49, 41]  | so far 0/8  14s
+9/299 dp_bangalore-night miss 45 [68, 0, 11, 61]  | so far 0/9  20s
+10/299 dp_bhagya-day miss 63 [65, 24, 8, 4]  | so far 0/10  20s
+11/299 dp_bhagya-night miss 09 [22, 27, 28, 84]  | so far 0/11  21s
+12/299 dp_bombay-day miss 49 [82, 84, 87, 88]  | so far 0/12  21s
+13/299 dp_bombay-night miss 22 [19, 16, 43, 45]  | so far 0/13  26s
+14/299 dp_bombay-rajshree-day miss 79 [70, 49, 97, 32]  | so far 0/14  27s
+15/299 dp_bombay-rajshree-night miss 38 [94, 13, 8, 5]  | so far 0/15  27s
+16/299 dp_cb miss 38 [8, 2, 32, 0]  | so far 0/16  27s
+17/299 dp_central-bombay miss 85 [77, 6, 33, 50]  | so far 0/17  32s
+18/299 dp_central-mumbai miss 90 [0, 91, 80, 50]  | so far 0/18  33s
+19/299 dp_chandni-morning miss 79 [4, 3, 0, 5]  | so far 0/19  33s
+20/299 dp_country-bazar miss 14 [6, 59, 51, 22]  | so far 0/20  34s
+21/299 dp_day-janta miss 17 [51, 31, 39, 30]  | so far 0/21  37s
+22/299 dp_diamond-night miss 80 [3, 7, 57, 14]  | so far 0/22  39s
+23/299 dp_diamond miss 69 [71, 1, 48, 0]  | so far 0/23  39s
+24/299 dp_durga-night miss 36 [11, 1, 13, 51]  | so far 0/24  40s
+25/299 dp_gama-day miss 92 [38, 19, 29, 16]  | so far 0/25  43s
+26/299 dp_gama-morning miss 46 [33, 76, 0, 77]  | so far 0/26  44s
+27/299 dp_gama-night miss 31 [28, 21, 24, 34]  | so far 0/27  45s
+28/299 dp_geeta-morning miss 34 [77, 14, 18, 46]  | so far 0/28  45s
+29/299 dp_gowa miss 36 [18, 78, 94, 0]  | so far 0/29  49s
+30/299 dp_gujrat-morning miss 27 [79, 56, 22, 52]  | so far 0/30  49s
+31/299 dp_gujrat-night miss 67 [28, 26, 4, 0]  | so far 0/31  52s
+32/299 dp_janta-morning miss 55 [17, 77, 24, 84]  | so far 0/32  52s
+33/299 dp_jay-shree-day miss 78 [0, 7, 70, 4]  | so far 0/33  54s
+34/299 dp_jio-day miss 19 [8, 49, 1, 0]  | so far 0/34  54s
+35/299 dp_jio-morning miss 25 [20, 30, 34, 50]  | so far 0/35  58s
+36/299 dp_jio-night miss 95 [10, 11, 69, 36]  | so far 0/36  59s
+37/299 dp_kaali miss 07 [11, 18, 17, 19]  | so far 0/37  60s
+38/299 dp_kalyan-morning miss 70 [98, 95, 11, 92]  | so far 0/38  60s
+39/299 dp_kalyan-night miss 49 [51, 0, 53, 3]  | so far 0/39  63s
+40/299 dp_kalyan-sridevi-night miss 67 [27, 5, 20, 25]  | so far 0/40  64s
+41/299 dp_kalyan-sridevi miss 50 [25, 48, 11, 22]  | so far 0/41  67s
+42/299 dp_kalyan miss 77 [1, 45, 49, 99]  | so far 0/42  67s
+43/299 dp_kamal-day miss 96 [28, 29, 16, 21]  | so far 0/43  67s
+44/299 dp_kamal-morning miss 74 [44, 8, 49, 48]  | so far 0/44  71s
+45/299 dp_kamal-night miss 96 [83, 82, 1, 3]  | so far 0/45  73s
+46/299 dp_kamdhenu-night miss 87 [85, 15, 14, 66]  | so far 0/46  73s
+47/299 dp_kamdhenu miss 56 [32, 39, 31, 10]  | so far 0/47  73s
+48/299 dp_karnataka-day miss 21 [2, 4, 0, 66]  | so far 0/48  78s
+49/299 dp_karnataka-evening miss 12 [37, 20, 28, 21]  | so far 0/49  78s
+50/299 dp_kohinoor-day miss 10 [55, 51, 52, 1]  | so far 0/50  79s
+51/299 dp_kohinoor-night miss 43 [31, 5, 14, 65]  | so far 0/51  79s
+52/299 dp_lucky-day miss 93 [14, 15, 92, 11]  | so far 0/52  82s
+53/299 dp_madhur-day miss 05 [34, 19, 90, 0]  | so far 0/53  84s
+54/299 dp_madhur-morning miss 96 [84, 86, 88, 44]  | so far 0/54  85s
+55/299 dp_madhur-night miss 68 [48, 66, 41, 49]  | so far 0/55  85s
+56/299 dp_madhuri-night miss 62 [10, 78, 80, 15]  | so far 0/56  89s
+57/299 dp_madhuri miss 00 [37, 72, 24, 36]  | so far 0/57  89s
+58/299 dp_mahadevi-morning miss 02 [60, 62, 20, 67]  | so far 0/58  90s
+59/299 dp_mahadevi-night miss 93 [53, 50, 57, 52]  | so far 0/59  91s
+60/299 dp_mahadevi miss 38 [40, 10, 82, 11]  | so far 0/60  96s
+61/299 dp_mahakal-morning HIT 16 [69, 60, 8, 16]  | so far 1/61  96s
+62/299 dp_mahakal-night miss 61 [54, 22, 52, 55]  | so far 1/62  96s
+63/299 dp_mahakal miss 08 [19, 17, 51, 66]  | so far 1/63  96s
+64/299 dp_maharani-day miss 70 [15, 19, 11, 17]  | so far 1/64  101s
+65/299 dp_maharani-night miss 38 [12, 18, 16, 36]  | so far 1/65  102s
+66/299 dp_maharani miss 52 [14, 9, 6, 26]  | so far 1/66  102s
+67/299 dp_main-bazar-day miss 71 [0, 1, 44, 18]  | so far 1/67  102s
+68/299 dp_main-bazar-morning miss 77 [95, 58, 99, 59]  | so far 1/68  107s
+69/299 dp_main-bazar miss 26 [22, 25, 20, 27]  | so far 1/69  109s
+70/299 dp_main-mumbai-night miss 26 [22, 41, 39, 49]  | so far 1/70  109s
+71/299 dp_main-sridevi-day HIT 04 [0, 4, 3, 6]  | so far 2/71  109s
+72/299 dp_main-sridevi miss 33 [3, 61, 54, 4]  | so far 2/72  114s
+73/299 dp_malwa-morning miss 89 [0, 7, 2, 9]  | so far 2/73  114s
+74/299 dp_mangal-bazar miss 27 [35, 12, 31, 38]  | so far 2/74  114s
+75/299 dp_mangal-day miss 61 [23, 27, 21, 50]  | so far 2/75  114s
+76/299 dp_mangal-morning miss 95 [21, 90, 64, 22]  | so far 2/76  119s
+77/299 dp_mangal-night miss 95 [6, 33, 8, 77]  | so far 2/77  120s
+78/299 dp_maya-bazar miss 43 [96, 27, 0, 85]  | so far 2/78  120s
+79/299 dp_meena-bazar miss 54 [95, 6, 4, 27]  | so far 2/79  120s
+80/299 dp_meena-morning miss 03 [30, 32, 29, 57]  | so far 2/80  124s
+81/299 dp_metro miss 68 [71, 72, 77, 27]  | so far 2/81  124s
+82/299 dp_milan-bazar-day HIT 24 [49, 24, 92, 35]  | so far 3/82  127s
+83/299 dp_milan-bazar-morning miss 32 [13, 10, 15, 11]  | so far 3/83  127s
+84/299 dp_milan-bazar-night miss 73 [18, 14, 7, 9]  | so far 3/84  130s
+85/299 dp_milan-day miss 79 [38, 77, 27, 17]  | so far 3/85  131s
+86/299 dp_milan-morning miss 55 [87, 33, 6, 70]  | so far 3/86  132s
+87/299 dp_milan-night miss 21 [0, 83, 50, 85]  | so far 3/87  133s
+88/299 dp_money-bazar miss 33 [65, 24, 27, 63]  | so far 3/88  136s
+89/299 dp_mumbai-day miss 73 [2, 3, 11, 17]  | so far 3/89  137s
+90/299 dp_mumbai-morning miss 09 [24, 22, 20, 21]  | so far 3/90  137s
+91/299 dp_new-ratan-day miss 71 [8, 20, 27, 28]  | so far 3/91  139s
+92/299 dp_new-ratan-night miss 60 [50, 97, 17, 26]  | so far 3/92  143s
+93/299 dp_night-janta miss 28 [52, 20, 4, 25]  | so far 3/93  143s
+94/299 dp_night-time-bazar miss 08 [24, 40, 23, 26]  | so far 3/94  143s
+95/299 dp_ntr-day miss 51 [27, 66, 61, 28]  | so far 3/95  144s
+96/299 dp_ntr-morning miss 34 [3, 5, 50, 94]  | so far 3/96  149s
+97/299 dp_ntr-night miss 48 [0, 95, 55, 93]  | so far 3/97  149s
+98/299 dp_old-main-mumbai miss 34 [5, 30, 37, 11]  | so far 3/98  149s
+99/299 dp_old-mumbai miss 35 [49, 81, 33, 86]  | so far 3/99  149s
+100/299 dp_padmavathi-night miss 65 [22, 42, 30, 27]  | so far 3/100  156s
+101/299 dp_padmavathi miss 09 [60, 88, 85, 68]  | so far 3/101  156s
+102/299 dp_paisa-bazar miss 20 [16, 18, 19, 11]  | so far 3/102  156s
+103/299 dp_paras-day miss 48 [44, 41, 43, 42]  | so far 3/103  156s
+104/299 dp_paras-night miss 12 [31, 77, 24, 76]  | so far 3/104  158s
+105/299 dp_parel-day miss 35 [60, 2, 43, 1]  | so far 3/105  159s
+106/299 dp_prabhat-night miss 71 [31, 59, 1, 39]  | so far 3/106  160s
+107/299 dp_prabhat miss 34 [8, 32, 0, 77]  | so far 3/107  163s
+108/299 dp_puna-bazar miss 66 [77, 68, 71, 22]  | so far 3/108  163s
+109/299 dp_puna-night-main miss 66 [24, 62, 26, 4]  | so far 3/109  166s
+110/299 dp_radha-mumbai-day miss 35 [1, 14, 13, 11]  | so far 3/110  166s
+111/299 dp_radha-mumbai-night miss 40 [75, 70, 69, 0]  | so far 3/111  170s
+112/299 dp_radio-bazar miss 55 [60, 68, 61, 69]  | so far 3/112  170s
+113/299 dp_radio-night miss 46 [49, 87, 94, 1]  | so far 3/113  170s
+114/299 dp_rajdhani-day miss 35 [61, 29, 23, 64]  | so far 3/114  173s
+115/299 dp_rajdhani-night miss 76 [6, 5, 1, 2]  | so far 3/115  176s
+116/299 dp_rajshree miss 24 [50, 54, 22, 45]  | so far 3/116  176s
+117/299 dp_rakhi-morning miss 70 [18, 26, 11, 50]  | so far 3/117  177s
+118/299 dp_ratan-day miss 28 [56, 53, 63, 54]  | so far 3/118  179s
+119/299 dp_ratan-khatri miss 43 [29, 35, 33, 66]  | so far 3/119  180s
+120/299 dp_ratna-day miss 41 [80, 94, 92, 17]  | so far 3/120  182s
+121/299 dp_ratna-morning miss 61 [22, 71, 28, 25]  | so far 3/121  182s
+122/299 dp_ratna-night miss 07 [30, 2, 35, 1]  | so far 3/122  184s
+123/299 dp_rose-bazar-day miss 01 [47, 35, 34, 60]  | so far 3/123  187s
+124/299 dp_rose-bazar-night miss 54 [24, 12, 16, 4]  | so far 3/124  187s
+125/299 dp_shagun miss 26 [2, 7, 37, 18]  | so far 3/125  187s
+126/299 dp_shri-day miss 24 [26, 5, 12, 2]  | so far 3/126  190s
+127/299 dp_shri-night miss 34 [21, 18, 99, 15]  | so far 3/127  193s
+128/299 dp_sita-day miss 18 [31, 22, 38, 27]  | so far 3/128  193s
+129/299 dp_sita-morning miss 87 [11, 13, 31, 61]  | so far 3/129  193s
+130/299 dp_sita-night miss 37 [82, 3, 83, 81]  | so far 3/130  196s
+131/299 dp_sitara-bazar miss 68 [24, 20, 66, 26]  | so far 3/131  198s
+132/299 dp_sri-dhanalaxmi miss 30 [11, 35, 88, 81]  | so far 3/132  199s
+133/299 dp_sridevi-day miss 63 [99, 44, 83, 0]  | so far 3/133  200s
+134/299 dp_sridevi-morning miss 36 [28, 43, 5, 49]  | so far 3/134  202s
+135/299 dp_sridevi-night miss 64 [27, 76, 73, 32]  | so far 3/135  206s
+136/299 dp_sridevi miss 96 [17, 13, 5, 9]  | so far 3/136  206s
+137/299 dp_srilakshmi miss 33 [77, 55, 48, 5]  | so far 3/137  206s
+138/299 dp_srilaxmi-day miss 35 [53, 55, 51, 56]  | so far 3/138  209s
+139/299 dp_star-tara-day miss 70 [11, 12, 86, 16]  | so far 3/139  210s
+140/299 dp_star-tara-morning miss 24 [66, 61, 94, 38]  | so far 3/140  210s
+141/299 dp_star-tara-night miss 09 [14, 24, 19, 27]  | so far 3/141  210s
+142/299 dp_sunday-bazar miss 73 [4, 80, 49, 31]  | so far 3/142  216s
+143/299 dp_super-day miss 19 [98, 12, 47, 43]  | so far 3/143  216s
+144/299 dp_super-king-night miss 34 [27, 24, 25, 21]  | so far 3/144  216s
+145/299 dp_super-king miss 63 [28, 85, 29, 22]  | so far 3/145  216s
+146/299 dp_super-night miss 99 [77, 97, 95, 4]  | so far 3/146  220s
+147/299 dp_super-time miss 30 [50, 58, 11, 55]  | so far 3/147  222s
+148/299 dp_supreme-day miss 59 [27, 67, 63, 61]  | so far 3/148  222s
+149/299 dp_supreme-night miss 40 [71, 88, 11, 19]  | so far 3/149  223s
+150/299 dp_taqdeer-bazar miss 80 [88, 22, 11, 29]  | so far 3/150  226s
+151/299 dp_tara-mumbai-day miss 21 [55, 50, 54, 63]  | so far 3/151  229s
+152/299 dp_tara-mumbai-night miss 80 [72, 11, 29, 28]  | so far 3/152  229s
+153/299 dp_teen-patti miss 50 [36, 73, 33, 92]  | so far 3/153  229s
+154/299 dp_time-bazar-day miss 10 [19, 16, 11, 21]  | so far 3/154  233s
+155/299 dp_time-bazar-morning miss 32 [31, 36, 28, 39]  | so far 3/155  233s
+156/299 dp_time-bazar miss 07 [32, 0, 33, 41]  | so far 3/156  235s
+157/299 dp_time-night miss 96 [82, 94, 13, 99]  | so far 3/157  235s
+158/299 dp_tulsi-morning miss 16 [74, 48, 46, 32]  | so far 3/158  239s
+159/299 dp_vaishnavi-day miss 74 [99, 31, 97, 11]  | so far 3/159  239s
+160/299 dp_worli-morning miss 60 [81, 24, 86, 80]  | so far 3/160  240s
+161/299 dp_worli-mumbai-day miss 51 [25, 0, 20, 4]  | so far 3/161  241s
+162/299 dp_worli-mumbai-night miss 31 [36, 50, 77, 6]  | so far 3/162  244s
+163/299 dp_worli-mumbai miss 94 [11, 8, 66, 0]  | so far 3/163  244s
+164/299 dp_worli-night miss 09 [64, 65, 63, 60]  | so far 3/164  245s
+165/299 ll_1000-dollar-day history not found / short  | so far 3/164  245s
+166/299 ll_1000-dollar-night history not found / short  | so far 3/164  245s
+167/299 ll_amar-bazar history not found / short  | so far 3/164  245s
+168/299 ll_andhra-day history not found / short  | so far 3/164  245s
+169/299 ll_andhra-morning history not found / short  | so far 3/164  245s
+170/299 ll_andhra-night history not found / short  | so far 3/164  245s
+171/299 ll_asha-bazar history not found / short  | so far 3/164  245s
+172/299 ll_bombay-day history not found / short  | so far 3/164  245s
+173/299 ll_bombay-rajshree-day history not found / short  | so far 3/164  245s
+174/299 ll_bombay-rajshree-night history not found / short  | so far 3/164  245s
+175/299 ll_cb history not found / short  | so far 3/164  245s
+176/299 ll_central-bombay history not found / short  | so far 3/164  245s
+177/299 ll_central-mumbai history not found / short  | so far 3/164  245s
+178/299 ll_chandni-morning history not found / short  | so far 3/164  245s
+179/299 ll_country-bazar history not found / short  | so far 3/164  245s
+180/299 ll_day-bombay history not found / short  | so far 3/164  245s
+181/299 ll_delhi-bazar history not found / short  | so far 3/164  245s
+182/299 ll_diamond history not found / short  | so far 3/164  245s
+183/299 ll_gama-day history not found / short  | so far 3/164  245s
+184/299 ll_gama-morning history not found / short  | so far 3/164  245s
+185/299 ll_gama-night history not found / short  | so far 3/164  245s
+186/299 ll_geeta-morning history not found / short  | so far 3/164  245s
+187/299 ll_gowa history not found / short  | so far 3/164  245s
+188/299 ll_gujrat-morning history not found / short  | so far 3/164  245s
+189/299 ll_gujrat-night history not found / short  | so far 3/164  245s
+190/299 ll_janta-morning history not found / short  | so far 3/164  245s
+191/299 ll_jay-shree-day history not found / short  | so far 3/164  245s
+192/299 ll_kalyan-morning history not found / short  | so far 3/164  245s
+193/299 ll_kalyan-night history not found / short  | so far 3/164  245s
+194/299 ll_kalyan-sridevi-night history not found / short  | so far 3/164  245s
+195/299 ll_kalyan-sridevi history not found / short  | so far 3/164  245s
+196/299 ll_kalyan history not found / short  | so far 3/164  245s
+197/299 ll_kamal-day history not found / short  | so far 3/164  245s
+198/299 ll_kamal-morning history not found / short  | so far 3/164  245s
+199/299 ll_kamal-night history not found / short  | so far 3/164  245s
+200/299 ll_karnataka-day history not found / short  | so far 3/164  245s
+201/299 ll_khatri-morning history not found / short  | so far 3/164  245s
+202/299 ll_kohinoor-day history not found / short  | so far 3/164  245s
+203/299 ll_kohinoor-night history not found / short  | so far 3/164  245s
+204/299 ll_kuber-morning history not found / short  | so far 3/164  245s
+205/299 ll_lucky-day history not found / short  | so far 3/164  245s
+206/299 ll_madhur-day history not found / short  | so far 3/164  245s
+207/299 ll_madhur-morning history not found / short  | so far 3/164  245s
+208/299 ll_madhur-night history not found / short  | so far 3/164  245s
+209/299 ll_madhuri-night history not found / short  | so far 3/164  245s
+210/299 ll_madhuri history not found / short  | so far 3/164  245s
+211/299 ll_mahadevi-morning history not found / short  | so far 3/164  245s
+212/299 ll_mahadevi-night history not found / short  | so far 3/164  245s
+213/299 ll_mahadevi history not found / short  | so far 3/164  245s
+214/299 ll_mahakal history not found / short  | so far 3/164  245s
+215/299 ll_maharani-day history not found / short  | so far 3/164  245s
+216/299 ll_maharani history not found / short  | so far 3/164  245s
+217/299 ll_main-bazar-day history not found / short  | so far 3/164  245s
+218/299 ll_main-bazar-morning history not found / short  | so far 3/164  245s
+219/299 ll_main-mumbai-night history not found / short  | so far 3/164  245s
+220/299 ll_main-mumbai-rk history not found / short  | so far 3/164  245s
+221/299 ll_main-sridevi-day history not found / short  | so far 3/164  245s
+222/299 ll_main-sridevi history not found / short  | so far 3/164  245s
+223/299 ll_mangal-bazar history not found / short  | so far 3/164  245s
+224/299 ll_mangal-day history not found / short  | so far 3/164  245s
+225/299 ll_mangal-morning history not found / short  | so far 3/164  245s
+226/299 ll_mangal-night history not found / short  | so far 3/164  245s
+227/299 ll_maya-bazar history not found / short  | so far 3/164  245s
+228/299 ll_meena-bazar-day history not found / short  | so far 3/164  245s
+229/299 ll_meena-bazar history not found / short  | so far 3/164  245s
+230/299 ll_meena-morning history not found / short  | so far 3/164  245s
+231/299 ll_milan-bazar-day history not found / short  | so far 3/164  245s
+232/299 ll_milan-bazar-morning history not found / short  | so far 3/164  245s
+233/299 ll_milan-bazar-night history not found / short  | so far 3/164  245s
+234/299 ll_milan-day history not found / short  | so far 3/164  245s
+235/299 ll_milan-morning history not found / short  | so far 3/164  245s
+236/299 ll_milan-night history not found / short  | so far 3/164  245s
+237/299 ll_mohini history not found / short  | so far 3/164  245s
+238/299 ll_mumbai-day history not found / short  | so far 3/164  245s
+239/299 ll_new-time-bazar history not found / short  | so far 3/164  245s
+240/299 ll_night-bombay history not found / short  | so far 3/164  245s
+241/299 ll_night-time-bazar history not found / short  | so far 3/164  245s
+242/299 ll_ntr-day history not found / short  | so far 3/164  245s
+243/299 ll_ntr-morning history not found / short  | so far 3/164  245s
+244/299 ll_ntr-night history not found / short  | so far 3/164  245s
+245/299 ll_old-main-mumbai history not found / short  | so far 3/164  246s
+246/299 ll_padmavathi-night history not found / short  | so far 3/164  246s
+247/299 ll_padmavathi history not found / short  | so far 3/164  246s
+248/299 ll_parel-day history not found / short  | so far 3/164  246s
+249/299 ll_prabhat-night history not found / short  | so far 3/164  246s
+250/299 ll_prabhat history not found / short  | so far 3/164  246s
+251/299 ll_puna-bazar history not found / short  | so far 3/164  246s
+252/299 ll_rajdhani-day history not found / short  | so far 3/164  246s
+253/299 ll_rajdhani-morning history not found / short  | so far 3/164  246s
+254/299 ll_rajdhani-night history not found / short  | so far 3/164  246s
+255/299 ll_rakhi-morning history not found / short  | so far 3/164  246s
+256/299 ll_ratan-day history not found / short  | so far 3/164  246s
+257/299 ll_ratan-khatri history not found / short  | so far 3/164  246s
+258/299 ll_ratna-day history not found / short  | so far 3/164  246s
+259/299 ll_ratna-morning history not found / short  | so far 3/164  246s
+260/299 ll_ratna-night history not found / short  | so far 3/164  246s
+261/299 ll_rose-bazar-day history not found / short  | so far 3/164  246s
+262/299 ll_sangam history not found / short  | so far 3/164  246s
+263/299 ll_shri-day history not found / short  | so far 3/164  246s
+264/299 ll_shri-night history not found / short  | so far 3/164  246s
+265/299 ll_sita-day history not found / short  | so far 3/164  246s
+266/299 ll_sita-morning history not found / short  | so far 3/164  246s
+267/299 ll_sita-night history not found / short  | so far 3/164  246s
+268/299 ll_sitara-bazar history not found / short  | so far 3/164  246s
+269/299 ll_sri-dhanalaxmi history not found / short  | so far 3/164  246s
+270/299 ll_sridevi-day history not found / short  | so far 3/164  246s
+271/299 ll_sridevi-morning history not found / short  | so far 3/164  246s
+272/299 ll_sridevi-night history not found / short  | so far 3/164  246s
+273/299 ll_sridevi history not found / short  | so far 3/164  246s
+274/299 ll_srilakshmi history not found / short  | so far 3/164  246s
+275/299 ll_srilaxmi-day history not found / short  | so far 3/164  246s
+276/299 ll_star-tara-day history not found / short  | so far 3/164  246s
+277/299 ll_star-tara-morning history not found / short  | so far 3/164  246s
+278/299 ll_star-tara-night history not found / short  | so far 3/164  246s
+279/299 ll_sunday-bazar history not found / short  | so far 3/164  246s
+280/299 ll_super-goa-day history not found / short  | so far 3/164  246s
+281/299 ll_super-king-night history not found / short  | so far 3/164  246s
+282/299 ll_super-king history not found / short  | so far 3/164  246s
+283/299 ll_super-matka history not found / short  | so far 3/164  246s
+284/299 ll_super-time history not found / short  | so far 3/164  246s
+285/299 ll_supreme-day history not found / short  | so far 3/164  246s
+286/299 ll_supreme-night history not found / short  | so far 3/164  246s
+287/299 ll_tara-mumbai-day history not found / short  | so far 3/164  246s
+288/299 ll_tara-mumbai-night history not found / short  | so far 3/164  246s
+289/299 ll_teen-patti history not found / short  | so far 3/164  246s
+290/299 ll_time-bazar-day history not found / short  | so far 3/164  246s
+291/299 ll_time-bazar-morning history not found / short  | so far 3/164  246s
+292/299 ll_time-bazar history not found / short  | so far 3/164  246s
+293/299 ll_time-night history not found / short  | so far 3/164  246s
+294/299 ll_tulsi-morning history not found / short  | so far 3/164  246s
+295/299 ll_worli-morning history not found / short  | so far 3/164  246s
+296/299 ll_worli-mumbai-day history not found / short  | so far 3/164  246s
+297/299 ll_worli-mumbai-night history not found / short  | so far 3/164  246s
+298/299 ll_worli-mumbai history not found / short  | so far 3/164  246s
+299/299 ll_worli-night history not found / short  | so far 3/164  246s
+DONE 2026-12-10: 4 GUN BULLETS passed 3 of 164 charts (1.8%, chance 4% = 6.6)

@@ -1,0 +1,3359 @@
+{
+"dp_amar-bazar": {
+"name": "Amar Bazar (dpboss)",
+"result": "90",
+"gun4": [
+3,
+8,
+11,
+12
+],
+"hit": false,
+"sup4": [
+8,
+3,
+11,
+53
+],
+"n": 2088
+},
+"dp_anant-day": {
+"name": "Anant Day (dpboss)",
+"result": "46",
+"gun4": [
+1,
+5,
+6,
+26
+],
+"hit": false,
+"sup4": [
+1,
+26,
+6,
+5
+],
+"n": 120
+},
+"dp_anant-night": {
+"name": "Anant Night (dpboss)",
+"result": "60",
+"gun4": [
+2,
+6,
+35,
+9
+],
+"hit": false,
+"sup4": [
+2,
+6,
+35,
+9
+],
+"n": 119
+},
+"dp_andhra-day": {
+"name": "Andhra Day (dpboss)",
+"result": "02",
+"gun4": [
+33,
+3,
+24,
+22
+],
+"hit": false,
+"sup4": [
+33,
+32,
+3,
+24
+],
+"n": 1472
+},
+"dp_andhra-morning": {
+"name": "Andhra Morning (dpboss)",
+"result": "46",
+"gun4": [
+22,
+12,
+11,
+18
+],
+"hit": false,
+"sup4": [
+22,
+31,
+12,
+11
+],
+"n": 1473
+},
+"dp_andhra-night": {
+"name": "Andhra Night (dpboss)",
+"result": "47",
+"gun4": [
+81,
+88,
+70,
+71
+],
+"hit": false,
+"sup4": [
+81,
+88,
+70,
+71
+],
+"n": 1468
+},
+"dp_anna-bazar": {
+"name": "Anna Bazar (dpboss)",
+"result": "71",
+"gun4": [
+28,
+46,
+7,
+8
+],
+"hit": false,
+"sup4": [
+28,
+46,
+8,
+7
+],
+"n": 356
+},
+"dp_balaji": {
+"name": "Balaji (dpboss)",
+"result": "06",
+"gun4": [
+11,
+21,
+49,
+41
+],
+"hit": false,
+"sup4": [
+11,
+21,
+49,
+48
+],
+"n": 570
+},
+"dp_bangalore-night": {
+"name": "Bangalore Night (dpboss)",
+"result": "45",
+"gun4": [
+68,
+0,
+11,
+61
+],
+"hit": false,
+"sup4": [
+68,
+0,
+11,
+64
+],
+"n": 1697
+},
+"dp_bhagya-day": {
+"name": "Bhagya Day (dpboss)",
+"result": "63",
+"gun4": [
+65,
+24,
+8,
+4
+],
+"hit": false,
+"sup4": [
+65,
+24,
+8,
+4
+],
+"n": 678
+},
+"dp_bhagya-night": {
+"name": "Bhagya Night (dpboss)",
+"result": "09",
+"gun4": [
+22,
+27,
+28,
+84
+],
+"hit": false,
+"sup4": [
+22,
+28,
+27,
+84
+],
+"n": 596
+},
+"dp_bombay-day": {
+"name": "Bombay Day (dpboss)",
+"result": "49",
+"gun4": [
+82,
+84,
+87,
+88
+],
+"hit": false,
+"sup4": [
+82,
+88,
+84,
+87
+],
+"n": 2077
+},
+"dp_bombay-night": {
+"name": "Bombay Night (dpboss)",
+"result": "22",
+"gun4": [
+19,
+16,
+43,
+45
+],
+"hit": false,
+"sup4": [
+19,
+16,
+43,
+77
+],
+"n": 1397
+},
+"dp_bombay-rajshree-day": {
+"name": "Bombay Rajshree Day (dpboss)",
+"result": "79",
+"gun4": [
+70,
+49,
+97,
+32
+],
+"hit": false,
+"sup4": [
+70,
+49,
+97,
+32
+],
+"n": 2491
+},
+"dp_bombay-rajshree-night": {
+"name": "Bombay Rajshree Night (dpboss)",
+"result": "38",
+"gun4": [
+94,
+13,
+8,
+5
+],
+"hit": false,
+"sup4": [
+94,
+13,
+8,
+5
+],
+"n": 2108
+},
+"dp_cb": {
+"name": "Cb (dpboss)",
+"result": "38",
+"gun4": [
+8,
+2,
+32,
+0
+],
+"hit": false,
+"sup4": [
+8,
+2,
+0,
+32
+],
+"n": 1057
+},
+"dp_central-bombay": {
+"name": "Central Bombay (dpboss)",
+"result": "85",
+"gun4": [
+77,
+6,
+33,
+50
+],
+"hit": false,
+"sup4": [
+77,
+33,
+6,
+50
+],
+"n": 2645
+},
+"dp_central-mumbai": {
+"name": "Central Mumbai (dpboss)",
+"result": "90",
+"gun4": [
+0,
+91,
+80,
+50
+],
+"hit": false,
+"sup4": [
+0,
+80,
+91,
+95
+],
+"n": 1045
+},
+"dp_chandni-morning": {
+"name": "Chandni Morning (dpboss)",
+"result": "79",
+"gun4": [
+4,
+3,
+0,
+5
+],
+"hit": false,
+"sup4": [
+0,
+4,
+3,
+5
+],
+"n": 885
+},
+"dp_country-bazar": {
+"name": "Country Bazar (dpboss)",
+"result": "14",
+"gun4": [
+6,
+59,
+51,
+22
+],
+"hit": false,
+"sup4": [
+59,
+6,
+51,
+0
+],
+"n": 2279
+},
+"dp_day-janta": {
+"name": "Day Janta (dpboss)",
+"result": "17",
+"gun4": [
+51,
+31,
+39,
+30
+],
+"hit": false,
+"sup4": [
+51,
+31,
+30,
+39
+],
+"n": 813
+},
+"dp_diamond-night": {
+"name": "Diamond Night (dpboss)",
+"result": "80",
+"gun4": [
+3,
+7,
+57,
+14
+],
+"hit": false,
+"sup4": [
+3,
+0,
+8,
+7
+],
+"n": 2110
+},
+"dp_diamond": {
+"name": "Diamond (dpboss)",
+"result": "69",
+"gun4": [
+71,
+1,
+48,
+0
+],
+"hit": false,
+"sup4": [
+71,
+1,
+48,
+93
+],
+"n": 2801
+},
+"dp_durga-night": {
+"name": "Durga Night (dpboss)",
+"result": "36",
+"gun4": [
+11,
+1,
+13,
+51
+],
+"hit": false,
+"sup4": [
+11,
+13,
+1,
+51
+],
+"n": 919
+},
+"dp_gama-day": {
+"name": "Gama Day (dpboss)",
+"result": "92",
+"gun4": [
+38,
+19,
+29,
+16
+],
+"hit": false,
+"sup4": [
+38,
+19,
+24,
+11
+],
+"n": 1062
+},
+"dp_gama-morning": {
+"name": "Gama Morning (dpboss)",
+"result": "46",
+"gun4": [
+33,
+76,
+0,
+77
+],
+"hit": false,
+"sup4": [
+76,
+33,
+94,
+0
+],
+"n": 1067
+},
+"dp_gama-night": {
+"name": "Gama Night (dpboss)",
+"result": "31",
+"gun4": [
+28,
+21,
+24,
+34
+],
+"hit": false,
+"sup4": [
+28,
+85,
+21,
+24
+],
+"n": 1050
+},
+"dp_geeta-morning": {
+"name": "Geeta Morning (dpboss)",
+"result": "34",
+"gun4": [
+77,
+14,
+18,
+46
+],
+"hit": false,
+"sup4": [
+77,
+10,
+18,
+14
+],
+"n": 1418
+},
+"dp_gowa": {
+"name": "Gowa (dpboss)",
+"result": "36",
+"gun4": [
+18,
+78,
+94,
+0
+],
+"hit": false,
+"sup4": [
+18,
+78,
+94,
+0
+],
+"n": 1703
+},
+"dp_gujrat-morning": {
+"name": "Gujrat Morning (dpboss)",
+"result": "27",
+"gun4": [
+79,
+56,
+22,
+52
+],
+"hit": false,
+"sup4": [
+56,
+22,
+79,
+52
+],
+"n": 1011
+},
+"dp_gujrat-night": {
+"name": "Gujrat Night (dpboss)",
+"result": "67",
+"gun4": [
+28,
+26,
+4,
+0
+],
+"hit": false,
+"sup4": [
+28,
+4,
+25,
+26
+],
+"n": 860
+},
+"dp_janta-morning": {
+"name": "Janta Morning (dpboss)",
+"result": "55",
+"gun4": [
+17,
+77,
+24,
+84
+],
+"hit": false,
+"sup4": [
+77,
+17,
+84,
+24
+],
+"n": 2113
+},
+"dp_jay-shree-day": {
+"name": "Jay Shree Day (dpboss)",
+"result": "78",
+"gun4": [
+0,
+7,
+70,
+4
+],
+"hit": false,
+"sup4": [
+0,
+7,
+4,
+58
+],
+"n": 2438
+},
+"dp_jio-day": {
+"name": "Jio Day (dpboss)",
+"result": "19",
+"gun4": [
+8,
+49,
+1,
+0
+],
+"hit": false,
+"sup4": [
+67,
+8,
+61,
+0
+],
+"n": 672
+},
+"dp_jio-morning": {
+"name": "Jio Morning (dpboss)",
+"result": "25",
+"gun4": [
+20,
+30,
+34,
+50
+],
+"hit": false,
+"sup4": [
+50,
+52,
+20,
+30
+],
+"n": 664
+},
+"dp_jio-night": {
+"name": "Jio Night (dpboss)",
+"result": "95",
+"gun4": [
+10,
+11,
+69,
+36
+],
+"hit": false,
+"sup4": [
+11,
+10,
+50,
+44
+],
+"n": 595
+},
+"dp_kaali": {
+"name": "Kaali (dpboss)",
+"result": "07",
+"gun4": [
+11,
+18,
+17,
+19
+],
+"hit": false,
+"sup4": [
+11,
+18,
+17,
+19
+],
+"n": 2008
+},
+"dp_kalyan-morning": {
+"name": "Kalyan Morning (dpboss)",
+"result": "70",
+"gun4": [
+98,
+95,
+11,
+92
+],
+"hit": false,
+"sup4": [
+98,
+95,
+15,
+11
+],
+"n": 1431
+},
+"dp_kalyan-night": {
+"name": "Kalyan Night (dpboss)",
+"result": "49",
+"gun4": [
+51,
+0,
+53,
+3
+],
+"hit": false,
+"sup4": [
+51,
+0,
+53,
+61
+],
+"n": 1959
+},
+"dp_kalyan-sridevi-night": {
+"name": "Kalyan Sridevi Night (dpboss)",
+"result": "67",
+"gun4": [
+27,
+5,
+20,
+25
+],
+"hit": false,
+"sup4": [
+27,
+5,
+20,
+82
+],
+"n": 1269
+},
+"dp_kalyan-sridevi": {
+"name": "Kalyan Sridevi (dpboss)",
+"result": "50",
+"gun4": [
+25,
+48,
+11,
+22
+],
+"hit": false,
+"sup4": [
+63,
+48,
+11,
+25
+],
+"n": 1267
+},
+"dp_kalyan": {
+"name": "Kalyan (dpboss)",
+"result": "77",
+"gun4": [
+1,
+45,
+49,
+99
+],
+"hit": false,
+"sup4": [
+1,
+45,
+99,
+5
+],
+"n": 4164
+},
+"dp_kamal-day": {
+"name": "Kamal Day (dpboss)",
+"result": "96",
+"gun4": [
+28,
+29,
+16,
+21
+],
+"hit": false,
+"sup4": [
+28,
+29,
+25,
+21
+],
+"n": 1485
+},
+"dp_kamal-morning": {
+"name": "Kamal Morning (dpboss)",
+"result": "74",
+"gun4": [
+44,
+8,
+49,
+48
+],
+"hit": false,
+"sup4": [
+48,
+44,
+8,
+22
+],
+"n": 1477
+},
+"dp_kamal-night": {
+"name": "Kamal Night (dpboss)",
+"result": "96",
+"gun4": [
+83,
+82,
+1,
+3
+],
+"hit": false,
+"sup4": [
+83,
+3,
+89,
+82
+],
+"n": 1477
+},
+"dp_kamdhenu-night": {
+"name": "Kamdhenu Night (dpboss)",
+"result": "87",
+"gun4": [
+85,
+15,
+14,
+66
+],
+"hit": false,
+"sup4": [
+85,
+15,
+14,
+12
+],
+"n": 1262
+},
+"dp_kamdhenu": {
+"name": "Kamdhenu (dpboss)",
+"result": "56",
+"gun4": [
+32,
+39,
+31,
+10
+],
+"hit": false,
+"sup4": [
+39,
+32,
+31,
+30
+],
+"n": 1260
+},
+"dp_karnataka-day": {
+"name": "Karnataka Day (dpboss)",
+"result": "21",
+"gun4": [
+2,
+4,
+0,
+66
+],
+"hit": false,
+"sup4": [
+2,
+4,
+66,
+0
+],
+"n": 2172
+},
+"dp_karnataka-evening": {
+"name": "Karnataka Evening (dpboss)",
+"result": "12",
+"gun4": [
+37,
+20,
+28,
+21
+],
+"hit": false,
+"sup4": [
+37,
+24,
+28,
+21
+],
+"n": 1484
+},
+"dp_kohinoor-day": {
+"name": "Kohinoor Day (dpboss)",
+"result": "10",
+"gun4": [
+55,
+51,
+52,
+1
+],
+"hit": false,
+"sup4": [
+55,
+1,
+51,
+52
+],
+"n": 1074
+},
+"dp_kohinoor-night": {
+"name": "Kohinoor Night (dpboss)",
+"result": "43",
+"gun4": [
+31,
+5,
+14,
+65
+],
+"hit": false,
+"sup4": [
+31,
+14,
+5,
+10
+],
+"n": 1074
+},
+"dp_lucky-day": {
+"name": "Lucky Day (dpboss)",
+"result": "93",
+"gun4": [
+14,
+15,
+92,
+11
+],
+"hit": false,
+"sup4": [
+15,
+92,
+95,
+14
+],
+"n": 840
+},
+"dp_madhur-day": {
+"name": "Madhur Day (dpboss)",
+"result": "05",
+"gun4": [
+34,
+19,
+90,
+0
+],
+"hit": false,
+"sup4": [
+34,
+19,
+0,
+90
+],
+"n": 1139
+},
+"dp_madhur-morning": {
+"name": "Madhur Morning (dpboss)",
+"result": "96",
+"gun4": [
+84,
+86,
+88,
+44
+],
+"hit": false,
+"sup4": [
+84,
+86,
+44,
+88
+],
+"n": 2815
+},
+"dp_madhur-night": {
+"name": "Madhur Night (dpboss)",
+"result": "68",
+"gun4": [
+48,
+66,
+41,
+49
+],
+"hit": false,
+"sup4": [
+48,
+49,
+66,
+41
+],
+"n": 2665
+},
+"dp_madhuri-night": {
+"name": "Madhuri Night (dpboss)",
+"result": "62",
+"gun4": [
+10,
+78,
+80,
+15
+],
+"hit": false,
+"sup4": [
+80,
+78,
+10,
+66
+],
+"n": 1725
+},
+"dp_madhuri": {
+"name": "Madhuri (dpboss)",
+"result": "00",
+"gun4": [
+37,
+72,
+24,
+36
+],
+"hit": false,
+"sup4": [
+37,
+36,
+24,
+72
+],
+"n": 3206
+},
+"dp_mahadevi-morning": {
+"name": "Mahadevi Morning (dpboss)",
+"result": "02",
+"gun4": [
+60,
+62,
+20,
+67
+],
+"hit": false,
+"sup4": [
+60,
+62,
+20,
+67
+],
+"n": 1379
+},
+"dp_mahadevi-night": {
+"name": "Mahadevi Night (dpboss)",
+"result": "93",
+"gun4": [
+53,
+50,
+57,
+52
+],
+"hit": false,
+"sup4": [
+53,
+50,
+52,
+57
+],
+"n": 1381
+},
+"dp_mahadevi": {
+"name": "Mahadevi (dpboss)",
+"result": "38",
+"gun4": [
+40,
+10,
+82,
+11
+],
+"hit": false,
+"sup4": [
+40,
+10,
+11,
+82
+],
+"n": 1400
+},
+"dp_mahakal-morning": {
+"name": "Mahakal Morning (dpboss)",
+"result": "16",
+"gun4": [
+69,
+60,
+8,
+16
+],
+"hit": true,
+"sup4": [
+69,
+60,
+8,
+63
+],
+"n": 407
+},
+"dp_mahakal-night": {
+"name": "Mahakal Night (dpboss)",
+"result": "61",
+"gun4": [
+54,
+22,
+52,
+55
+],
+"hit": false,
+"sup4": [
+54,
+22,
+52,
+55
+],
+"n": 406
+},
+"dp_mahakal": {
+"name": "Mahakal (dpboss)",
+"result": "08",
+"gun4": [
+19,
+17,
+51,
+66
+],
+"hit": false,
+"sup4": [
+19,
+17,
+51,
+66
+],
+"n": 406
+},
+"dp_maharani-day": {
+"name": "Maharani Day (dpboss)",
+"result": "70",
+"gun4": [
+15,
+19,
+11,
+17
+],
+"hit": false,
+"sup4": [
+19,
+15,
+11,
+17
+],
+"n": 2036
+},
+"dp_maharani-night": {
+"name": "Maharani Night (dpboss)",
+"result": "38",
+"gun4": [
+12,
+18,
+16,
+36
+],
+"hit": false,
+"sup4": [
+12,
+18,
+16,
+36
+],
+"n": 1671
+},
+"dp_maharani": {
+"name": "Maharani (dpboss)",
+"result": "52",
+"gun4": [
+14,
+9,
+6,
+26
+],
+"hit": false,
+"sup4": [
+14,
+9,
+26,
+6
+],
+"n": 2032
+},
+"dp_main-bazar-day": {
+"name": "Main Bazar Day (dpboss)",
+"result": "71",
+"gun4": [
+0,
+1,
+44,
+18
+],
+"hit": false,
+"sup4": [
+0,
+1,
+45,
+44
+],
+"n": 516
+},
+"dp_main-bazar-morning": {
+"name": "Main Bazar Morning (dpboss)",
+"result": "77",
+"gun4": [
+95,
+58,
+99,
+59
+],
+"hit": false,
+"sup4": [
+95,
+58,
+99,
+59
+],
+"n": 1635
+},
+"dp_main-bazar": {
+"name": "Main Bazar (dpboss)",
+"result": "26",
+"gun4": [
+22,
+25,
+20,
+27
+],
+"hit": false,
+"sup4": [
+22,
+25,
+27,
+20
+],
+"n": 2678
+},
+"dp_main-mumbai-night": {
+"name": "Main Mumbai Night (dpboss)",
+"result": "26",
+"gun4": [
+22,
+41,
+39,
+49
+],
+"hit": false,
+"sup4": [
+18,
+22,
+49,
+39
+],
+"n": 837
+},
+"dp_main-sridevi-day": {
+"name": "Main Sridevi Day (dpboss)",
+"result": "04",
+"gun4": [
+0,
+4,
+3,
+6
+],
+"hit": true,
+"sup4": [
+0,
+4,
+3,
+53
+],
+"n": 2424
+},
+"dp_main-sridevi": {
+"name": "Main Sridevi (dpboss)",
+"result": "33",
+"gun4": [
+3,
+61,
+54,
+4
+],
+"hit": false,
+"sup4": [
+9,
+3,
+61,
+54
+],
+"n": 1327
+},
+"dp_malwa-morning": {
+"name": "Malwa Morning (dpboss)",
+"result": "89",
+"gun4": [
+0,
+7,
+2,
+9
+],
+"hit": false,
+"sup4": [
+7,
+8,
+0,
+2
+],
+"n": 596
+},
+"dp_mangal-bazar": {
+"name": "Mangal Bazar (dpboss)",
+"result": "27",
+"gun4": [
+35,
+12,
+31,
+38
+],
+"hit": false,
+"sup4": [
+8,
+38,
+35,
+31
+],
+"n": 862
+},
+"dp_mangal-day": {
+"name": "Mangal Day (dpboss)",
+"result": "61",
+"gun4": [
+23,
+27,
+21,
+50
+],
+"hit": false,
+"sup4": [
+23,
+50,
+27,
+21
+],
+"n": 1016
+},
+"dp_mangal-morning": {
+"name": "Mangal Morning (dpboss)",
+"result": "95",
+"gun4": [
+21,
+90,
+64,
+22
+],
+"hit": false,
+"sup4": [
+21,
+27,
+90,
+64
+],
+"n": 1017
+},
+"dp_mangal-night": {
+"name": "Mangal Night (dpboss)",
+"result": "95",
+"gun4": [
+6,
+33,
+8,
+77
+],
+"hit": false,
+"sup4": [
+6,
+33,
+8,
+77
+],
+"n": 1003
+},
+"dp_maya-bazar": {
+"name": "Maya Bazar (dpboss)",
+"result": "43",
+"gun4": [
+96,
+27,
+0,
+85
+],
+"hit": false,
+"sup4": [
+96,
+85,
+99,
+20
+],
+"n": 943
+},
+"dp_meena-bazar": {
+"name": "Meena Bazar (dpboss)",
+"result": "54",
+"gun4": [
+95,
+6,
+4,
+27
+],
+"hit": false,
+"sup4": [
+95,
+6,
+7,
+4
+],
+"n": 992
+},
+"dp_meena-morning": {
+"name": "Meena Morning (dpboss)",
+"result": "03",
+"gun4": [
+30,
+32,
+29,
+57
+],
+"hit": false,
+"sup4": [
+30,
+32,
+29,
+22
+],
+"n": 1410
+},
+"dp_metro": {
+"name": "Metro (dpboss)",
+"result": "68",
+"gun4": [
+71,
+72,
+77,
+27
+],
+"hit": false,
+"sup4": [
+72,
+71,
+77,
+27
+],
+"n": 1397
+},
+"dp_milan-bazar-day": {
+"name": "Milan Bazar Day (dpboss)",
+"result": "24",
+"gun4": [
+49,
+24,
+92,
+35
+],
+"hit": true,
+"sup4": [
+49,
+24,
+92,
+35
+],
+"n": 1391
+},
+"dp_milan-bazar-morning": {
+"name": "Milan Bazar Morning (dpboss)",
+"result": "32",
+"gun4": [
+13,
+10,
+15,
+11
+],
+"hit": false,
+"sup4": [
+13,
+10,
+15,
+11
+],
+"n": 1391
+},
+"dp_milan-bazar-night": {
+"name": "Milan Bazar Night (dpboss)",
+"result": "73",
+"gun4": [
+18,
+14,
+7,
+9
+],
+"hit": false,
+"sup4": [
+18,
+14,
+7,
+17
+],
+"n": 2107
+},
+"dp_milan-day": {
+"name": "Milan Day (dpboss)",
+"result": "79",
+"gun4": [
+38,
+77,
+27,
+17
+],
+"hit": false,
+"sup4": [
+38,
+77,
+27,
+17
+],
+"n": 2488
+},
+"dp_milan-morning": {
+"name": "Milan Morning (dpboss)",
+"result": "55",
+"gun4": [
+87,
+33,
+6,
+70
+],
+"hit": false,
+"sup4": [
+87,
+33,
+55,
+6
+],
+"n": 2747
+},
+"dp_milan-night": {
+"name": "Milan Night (dpboss)",
+"result": "21",
+"gun4": [
+0,
+83,
+50,
+85
+],
+"hit": false,
+"sup4": [
+0,
+50,
+83,
+85
+],
+"n": 2346
+},
+"dp_money-bazar": {
+"name": "Money Bazar (dpboss)",
+"result": "33",
+"gun4": [
+65,
+24,
+27,
+63
+],
+"hit": false,
+"sup4": [
+65,
+24,
+63,
+26
+],
+"n": 533
+},
+"dp_mumbai-day": {
+"name": "Mumbai Day (dpboss)",
+"result": "73",
+"gun4": [
+2,
+3,
+11,
+17
+],
+"hit": false,
+"sup4": [
+2,
+17,
+3,
+11
+],
+"n": 865
+},
+"dp_mumbai-morning": {
+"name": "Mumbai Morning (dpboss)",
+"result": "09",
+"gun4": [
+24,
+22,
+20,
+21
+],
+"hit": false,
+"sup4": [
+24,
+22,
+20,
+21
+],
+"n": 3415
+},
+"dp_new-ratan-day": {
+"name": "New Ratan Day (dpboss)",
+"result": "71",
+"gun4": [
+8,
+20,
+27,
+28
+],
+"hit": false,
+"sup4": [
+8,
+20,
+27,
+21
+],
+"n": 656
+},
+"dp_new-ratan-night": {
+"name": "New Ratan Night (dpboss)",
+"result": "60",
+"gun4": [
+50,
+97,
+17,
+26
+],
+"hit": false,
+"sup4": [
+50,
+97,
+17,
+23
+],
+"n": 539
+},
+"dp_night-janta": {
+"name": "Night Janta (dpboss)",
+"result": "28",
+"gun4": [
+52,
+20,
+4,
+25
+],
+"hit": false,
+"sup4": [
+52,
+25,
+20,
+4
+],
+"n": 800
+},
+"dp_night-time-bazar": {
+"name": "Night Time Bazar (dpboss)",
+"result": "08",
+"gun4": [
+24,
+40,
+23,
+26
+],
+"hit": false,
+"sup4": [
+24,
+40,
+23,
+20
+],
+"n": 2472
+},
+"dp_ntr-day": {
+"name": "Ntr Day (dpboss)",
+"result": "51",
+"gun4": [
+27,
+66,
+61,
+28
+],
+"hit": false,
+"sup4": [
+66,
+27,
+61,
+37
+],
+"n": 1798
+},
+"dp_ntr-morning": {
+"name": "Ntr Morning (dpboss)",
+"result": "34",
+"gun4": [
+3,
+5,
+50,
+94
+],
+"hit": false,
+"sup4": [
+5,
+3,
+50,
+78
+],
+"n": 1798
+},
+"dp_ntr-night": {
+"name": "Ntr Night (dpboss)",
+"result": "48",
+"gun4": [
+0,
+95,
+55,
+93
+],
+"hit": false,
+"sup4": [
+88,
+84,
+0,
+95
+],
+"n": 1794
+},
+"dp_old-main-mumbai": {
+"name": "Old Main Mumbai (dpboss)",
+"result": "34",
+"gun4": [
+5,
+30,
+37,
+11
+],
+"hit": false,
+"sup4": [
+5,
+30,
+37,
+11
+],
+"n": 1865
+},
+"dp_old-mumbai": {
+"name": "Old Mumbai (dpboss)",
+"result": "35",
+"gun4": [
+49,
+81,
+33,
+86
+],
+"hit": false,
+"sup4": [
+49,
+81,
+33,
+43
+],
+"n": 173
+},
+"dp_padmavathi-night": {
+"name": "Padmavathi Night (dpboss)",
+"result": "65",
+"gun4": [
+22,
+42,
+30,
+27
+],
+"hit": false,
+"sup4": [
+22,
+42,
+27,
+30
+],
+"n": 2154
+},
+"dp_padmavathi": {
+"name": "Padmavathi (dpboss)",
+"result": "09",
+"gun4": [
+60,
+88,
+85,
+68
+],
+"hit": false,
+"sup4": [
+60,
+88,
+68,
+85
+],
+"n": 2467
+},
+"dp_paisa-bazar": {
+"name": "Paisa Bazar (dpboss)",
+"result": "20",
+"gun4": [
+16,
+18,
+19,
+11
+],
+"hit": false,
+"sup4": [
+16,
+18,
+19,
+11
+],
+"n": 532
+},
+"dp_paras-day": {
+"name": "Paras Day (dpboss)",
+"result": "48",
+"gun4": [
+44,
+41,
+43,
+42
+],
+"hit": false,
+"sup4": [
+44,
+41,
+43,
+45
+],
+"n": 605
+},
+"dp_paras-night": {
+"name": "Paras Night (dpboss)",
+"result": "12",
+"gun4": [
+31,
+77,
+24,
+76
+],
+"hit": false,
+"sup4": [
+53,
+31,
+24,
+1
+],
+"n": 601
+},
+"dp_parel-day": {
+"name": "Parel Day (dpboss)",
+"result": "35",
+"gun4": [
+60,
+2,
+43,
+1
+],
+"hit": false,
+"sup4": [
+60,
+2,
+43,
+1
+],
+"n": 642
+},
+"dp_prabhat-night": {
+"name": "Prabhat Night (dpboss)",
+"result": "71",
+"gun4": [
+31,
+59,
+1,
+39
+],
+"hit": false,
+"sup4": [
+31,
+1,
+59,
+37
+],
+"n": 1030
+},
+"dp_prabhat": {
+"name": "Prabhat (dpboss)",
+"result": "34",
+"gun4": [
+8,
+32,
+0,
+77
+],
+"hit": false,
+"sup4": [
+32,
+8,
+55,
+77
+],
+"n": 2765
+},
+"dp_puna-bazar": {
+"name": "Puna Bazar (dpboss)",
+"result": "66",
+"gun4": [
+77,
+68,
+71,
+22
+],
+"hit": false,
+"sup4": [
+77,
+68,
+22,
+71
+],
+"n": 2618
+},
+"dp_puna-night-main": {
+"name": "Puna Night Main (dpboss)",
+"result": "66",
+"gun4": [
+24,
+62,
+26,
+4
+],
+"hit": false,
+"sup4": [
+62,
+24,
+4,
+26
+],
+"n": 1663
+},
+"dp_radha-mumbai-day": {
+"name": "Radha Mumbai Day (dpboss)",
+"result": "35",
+"gun4": [
+1,
+14,
+13,
+11
+],
+"hit": false,
+"sup4": [
+1,
+14,
+13,
+11
+],
+"n": 528
+},
+"dp_radha-mumbai-night": {
+"name": "Radha Mumbai Night (dpboss)",
+"result": "40",
+"gun4": [
+75,
+70,
+69,
+0
+],
+"hit": false,
+"sup4": [
+75,
+96,
+0,
+73
+],
+"n": 450
+},
+"dp_radio-bazar": {
+"name": "Radio Bazar (dpboss)",
+"result": "55",
+"gun4": [
+60,
+68,
+61,
+69
+],
+"hit": false,
+"sup4": [
+60,
+61,
+68,
+69
+],
+"n": 233
+},
+"dp_radio-night": {
+"name": "Radio Night (dpboss)",
+"result": "46",
+"gun4": [
+49,
+87,
+94,
+1
+],
+"hit": false,
+"sup4": [
+46,
+94,
+49,
+66
+],
+"n": 140
+},
+"dp_rajdhani-day": {
+"name": "Rajdhani Day (dpboss)",
+"result": "35",
+"gun4": [
+61,
+29,
+23,
+64
+],
+"hit": false,
+"sup4": [
+23,
+61,
+29,
+64
+],
+"n": 4102
+},
+"dp_rajdhani-night": {
+"name": "Rajdhani Night (dpboss)",
+"result": "76",
+"gun4": [
+6,
+5,
+1,
+2
+],
+"hit": false,
+"sup4": [
+6,
+5,
+1,
+22
+],
+"n": 2631
+},
+"dp_rajshree": {
+"name": "Rajshree (dpboss)",
+"result": "24",
+"gun4": [
+50,
+54,
+22,
+45
+],
+"hit": false,
+"sup4": [
+49,
+50,
+41,
+22
+],
+"n": 947
+},
+"dp_rakhi-morning": {
+"name": "Rakhi Morning (dpboss)",
+"result": "70",
+"gun4": [
+18,
+26,
+11,
+50
+],
+"hit": false,
+"sup4": [
+18,
+86,
+57,
+26
+],
+"n": 3432
+},
+"dp_ratan-day": {
+"name": "Ratan Day (dpboss)",
+"result": "28",
+"gun4": [
+56,
+53,
+63,
+54
+],
+"hit": false,
+"sup4": [
+56,
+53,
+54,
+63
+],
+"n": 1060
+},
+"dp_ratan-khatri": {
+"name": "Ratan Khatri (dpboss)",
+"result": "43",
+"gun4": [
+29,
+35,
+33,
+66
+],
+"hit": false,
+"sup4": [
+29,
+35,
+66,
+33
+],
+"n": 865
+},
+"dp_ratna-day": {
+"name": "Ratna Day (dpboss)",
+"result": "41",
+"gun4": [
+80,
+94,
+92,
+17
+],
+"hit": false,
+"sup4": [
+80,
+68,
+94,
+17
+],
+"n": 1040
+},
+"dp_ratna-morning": {
+"name": "Ratna Morning (dpboss)",
+"result": "61",
+"gun4": [
+22,
+71,
+28,
+25
+],
+"hit": false,
+"sup4": [
+22,
+25,
+71,
+72
+],
+"n": 1044
+},
+"dp_ratna-night": {
+"name": "Ratna Night (dpboss)",
+"result": "07",
+"gun4": [
+30,
+2,
+35,
+1
+],
+"hit": false,
+"sup4": [
+2,
+30,
+35,
+1
+],
+"n": 1020
+},
+"dp_rose-bazar-day": {
+"name": "Rose Bazar Day (dpboss)",
+"result": "01",
+"gun4": [
+47,
+35,
+34,
+60
+],
+"hit": false,
+"sup4": [
+47,
+35,
+34,
+60
+],
+"n": 2409
+},
+"dp_rose-bazar-night": {
+"name": "Rose Bazar Night (dpboss)",
+"result": "54",
+"gun4": [
+24,
+12,
+16,
+4
+],
+"hit": false,
+"sup4": [
+15,
+12,
+24,
+16
+],
+"n": 2078
+},
+"dp_shagun": {
+"name": "Shagun (dpboss)",
+"result": "26",
+"gun4": [
+2,
+7,
+37,
+18
+],
+"hit": false,
+"sup4": [
+2,
+5,
+7,
+37
+],
+"n": 1503
+},
+"dp_shri-day": {
+"name": "Shri Day (dpboss)",
+"result": "24",
+"gun4": [
+26,
+5,
+12,
+2
+],
+"hit": false,
+"sup4": [
+26,
+5,
+12,
+22
+],
+"n": 2045
+},
+"dp_shri-night": {
+"name": "Shri Night (dpboss)",
+"result": "34",
+"gun4": [
+21,
+18,
+99,
+15
+],
+"hit": false,
+"sup4": [
+21,
+15,
+18,
+99
+],
+"n": 1523
+},
+"dp_sita-day": {
+"name": "Sita Day (dpboss)",
+"result": "18",
+"gun4": [
+31,
+22,
+38,
+27
+],
+"hit": false,
+"sup4": [
+31,
+27,
+2,
+38
+],
+"n": 1574
+},
+"dp_sita-morning": {
+"name": "Sita Morning (dpboss)",
+"result": "87",
+"gun4": [
+11,
+13,
+31,
+61
+],
+"hit": false,
+"sup4": [
+11,
+13,
+31,
+66
+],
+"n": 1546
+},
+"dp_sita-night": {
+"name": "Sita Night (dpboss)",
+"result": "37",
+"gun4": [
+82,
+3,
+83,
+81
+],
+"hit": false,
+"sup4": [
+82,
+83,
+3,
+80
+],
+"n": 1568
+},
+"dp_sitara-bazar": {
+"name": "Sitara Bazar (dpboss)",
+"result": "68",
+"gun4": [
+24,
+20,
+66,
+26
+],
+"hit": false,
+"sup4": [
+24,
+20,
+66,
+26
+],
+"n": 724
+},
+"dp_sri-dhanalaxmi": {
+"name": "Sri Dhanalaxmi (dpboss)",
+"result": "30",
+"gun4": [
+11,
+35,
+88,
+81
+],
+"hit": false,
+"sup4": [
+11,
+88,
+35,
+66
+],
+"n": 2135
+},
+"dp_sridevi-day": {
+"name": "Sridevi Day (dpboss)",
+"result": "63",
+"gun4": [
+99,
+44,
+83,
+0
+],
+"hit": false,
+"sup4": [
+99,
+83,
+44,
+0
+],
+"n": 2065
+},
+"dp_sridevi-morning": {
+"name": "Sridevi Morning (dpboss)",
+"result": "36",
+"gun4": [
+28,
+43,
+5,
+49
+],
+"hit": false,
+"sup4": [
+28,
+43,
+22,
+6
+],
+"n": 2263
+},
+"dp_sridevi-night": {
+"name": "Sridevi Night (dpboss)",
+"result": "64",
+"gun4": [
+27,
+76,
+73,
+32
+],
+"hit": false,
+"sup4": [
+76,
+27,
+73,
+32
+],
+"n": 2806
+},
+"dp_sridevi": {
+"name": "Sridevi (dpboss)",
+"result": "96",
+"gun4": [
+17,
+13,
+5,
+9
+],
+"hit": false,
+"sup4": [
+17,
+13,
+9,
+5
+],
+"n": 3132
+},
+"dp_srilakshmi": {
+"name": "Srilakshmi (dpboss)",
+"result": "33",
+"gun4": [
+77,
+55,
+48,
+5
+],
+"hit": false,
+"sup4": [
+77,
+55,
+79,
+48
+],
+"n": 1808
+},
+"dp_srilaxmi-day": {
+"name": "Srilaxmi Day (dpboss)",
+"result": "35",
+"gun4": [
+53,
+55,
+51,
+56
+],
+"hit": false,
+"sup4": [
+53,
+51,
+55,
+56
+],
+"n": 1413
+},
+"dp_star-tara-day": {
+"name": "Star Tara Day (dpboss)",
+"result": "70",
+"gun4": [
+11,
+12,
+86,
+16
+],
+"hit": false,
+"sup4": [
+11,
+12,
+84,
+86
+],
+"n": 1061
+},
+"dp_star-tara-morning": {
+"name": "Star Tara Morning (dpboss)",
+"result": "24",
+"gun4": [
+66,
+61,
+94,
+38
+],
+"hit": false,
+"sup4": [
+66,
+94,
+61,
+38
+],
+"n": 1068
+},
+"dp_star-tara-night": {
+"name": "Star Tara Night (dpboss)",
+"result": "09",
+"gun4": [
+14,
+24,
+19,
+27
+],
+"hit": false,
+"sup4": [
+14,
+24,
+19,
+15
+],
+"n": 1055
+},
+"dp_sunday-bazar": {
+"name": "Sunday Bazar (dpboss)",
+"result": "73",
+"gun4": [
+4,
+80,
+49,
+31
+],
+"hit": false,
+"sup4": [
+4,
+31,
+49,
+80
+],
+"n": 1796
+},
+"dp_super-day": {
+"name": "Super Day (dpboss)",
+"result": "19",
+"gun4": [
+98,
+12,
+47,
+43
+],
+"hit": false,
+"sup4": [
+98,
+43,
+12,
+47
+],
+"n": 177
+},
+"dp_super-king-night": {
+"name": "Super King Night (dpboss)",
+"result": "34",
+"gun4": [
+27,
+24,
+25,
+21
+],
+"hit": false,
+"sup4": [
+27,
+24,
+26,
+48
+],
+"n": 1407
+},
+"dp_super-king": {
+"name": "Super King (dpboss)",
+"result": "63",
+"gun4": [
+28,
+85,
+29,
+22
+],
+"hit": false,
+"sup4": [
+28,
+85,
+29,
+22
+],
+"n": 1420
+},
+"dp_super-night": {
+"name": "Super Night (dpboss)",
+"result": "99",
+"gun4": [
+77,
+97,
+95,
+4
+],
+"hit": false,
+"sup4": [
+77,
+97,
+95,
+4
+],
+"n": 694
+},
+"dp_super-time": {
+"name": "Super Time (dpboss)",
+"result": "30",
+"gun4": [
+50,
+58,
+11,
+55
+],
+"hit": false,
+"sup4": [
+50,
+58,
+55,
+11
+],
+"n": 2109
+},
+"dp_supreme-day": {
+"name": "Supreme Day (dpboss)",
+"result": "59",
+"gun4": [
+27,
+67,
+63,
+61
+],
+"hit": false,
+"sup4": [
+27,
+67,
+61,
+63
+],
+"n": 3384
+},
+"dp_supreme-night": {
+"name": "Supreme Night (dpboss)",
+"result": "40",
+"gun4": [
+71,
+88,
+11,
+19
+],
+"hit": false,
+"sup4": [
+71,
+88,
+17,
+11
+],
+"n": 3371
+},
+"dp_taqdeer-bazar": {
+"name": "Taqdeer Bazar (dpboss)",
+"result": "80",
+"gun4": [
+88,
+22,
+11,
+29
+],
+"hit": false,
+"sup4": [
+88,
+22,
+11,
+57
+],
+"n": 890
+},
+"dp_tara-mumbai-day": {
+"name": "Tara Mumbai Day (dpboss)",
+"result": "21",
+"gun4": [
+55,
+50,
+54,
+63
+],
+"hit": false,
+"sup4": [
+55,
+50,
+54,
+58
+],
+"n": 1818
+},
+"dp_tara-mumbai-night": {
+"name": "Tara Mumbai Night (dpboss)",
+"result": "80",
+"gun4": [
+72,
+11,
+29,
+28
+],
+"hit": false,
+"sup4": [
+72,
+11,
+29,
+55
+],
+"n": 2436
+},
+"dp_teen-patti": {
+"name": "Teen Patti (dpboss)",
+"result": "50",
+"gun4": [
+36,
+73,
+33,
+92
+],
+"hit": false,
+"sup4": [
+36,
+33,
+73,
+0
+],
+"n": 2190
+},
+"dp_time-bazar-day": {
+"name": "Time Bazar Day (dpboss)",
+"result": "10",
+"gun4": [
+19,
+16,
+11,
+21
+],
+"hit": false,
+"sup4": [
+19,
+16,
+11,
+21
+],
+"n": 2417
+},
+"dp_time-bazar-morning": {
+"name": "Time Bazar Morning (dpboss)",
+"result": "32",
+"gun4": [
+31,
+36,
+28,
+39
+],
+"hit": false,
+"sup4": [
+31,
+36,
+28,
+10
+],
+"n": 2076
+},
+"dp_time-bazar": {
+"name": "Time Bazar (dpboss)",
+"result": "07",
+"gun4": [
+32,
+0,
+33,
+41
+],
+"hit": false,
+"sup4": [
+32,
+0,
+41,
+22
+],
+"n": 2951
+},
+"dp_time-night": {
+"name": "Time Night (dpboss)",
+"result": "96",
+"gun4": [
+82,
+94,
+13,
+99
+],
+"hit": false,
+"sup4": [
+94,
+82,
+13,
+99
+],
+"n": 180
+},
+"dp_tulsi-morning": {
+"name": "Tulsi Morning (dpboss)",
+"result": "16",
+"gun4": [
+74,
+48,
+46,
+32
+],
+"hit": false,
+"sup4": [
+74,
+48,
+46,
+32
+],
+"n": 1414
+},
+"dp_vaishnavi-day": {
+"name": "Vaishnavi Day (dpboss)",
+"result": "74",
+"gun4": [
+99,
+31,
+97,
+11
+],
+"hit": false,
+"sup4": [
+99,
+31,
+11,
+97
+],
+"n": 570
+},
+"dp_worli-morning": {
+"name": "Worli Morning (dpboss)",
+"result": "60",
+"gun4": [
+81,
+24,
+86,
+80
+],
+"hit": false,
+"sup4": [
+81,
+24,
+94,
+86
+],
+"n": 1057
+},
+"dp_worli-mumbai-day": {
+"name": "Worli Mumbai Day (dpboss)",
+"result": "51",
+"gun4": [
+25,
+0,
+20,
+4
+],
+"hit": false,
+"sup4": [
+25,
+0,
+4,
+20
+],
+"n": 2785
+},
+"dp_worli-mumbai-night": {
+"name": "Worli Mumbai Night (dpboss)",
+"result": "31",
+"gun4": [
+36,
+50,
+77,
+6
+],
+"hit": false,
+"sup4": [
+36,
+77,
+50,
+35
+],
+"n": 1273
+},
+"dp_worli-mumbai": {
+"name": "Worli Mumbai (dpboss)",
+"result": "94",
+"gun4": [
+11,
+8,
+66,
+0
+],
+"hit": false,
+"sup4": [
+11,
+66,
+8,
+99
+],
+"n": 2404
+},
+"dp_worli-night": {
+"name": "Worli Night (dpboss)",
+"result": "09",
+"gun4": [
+64,
+65,
+63,
+60
+],
+"hit": false,
+"sup4": [
+64,
+63,
+65,
+62
+],
+"n": 952
+},
+"ll_1000-dollar-day": {
+"skip": "history not found / short"
+},
+"ll_1000-dollar-night": {
+"skip": "history not found / short"
+},
+"ll_amar-bazar": {
+"skip": "history not found / short"
+},
+"ll_andhra-day": {
+"skip": "history not found / short"
+},
+"ll_andhra-morning": {
+"skip": "history not found / short"
+},
+"ll_andhra-night": {
+"skip": "history not found / short"
+},
+"ll_asha-bazar": {
+"skip": "history not found / short"
+},
+"ll_bombay-day": {
+"skip": "history not found / short"
+},
+"ll_bombay-rajshree-day": {
+"skip": "history not found / short"
+},
+"ll_bombay-rajshree-night": {
+"skip": "history not found / short"
+},
+"ll_cb": {
+"skip": "history not found / short"
+},
+"ll_central-bombay": {
+"skip": "history not found / short"
+},
+"ll_central-mumbai": {
+"skip": "history not found / short"
+},
+"ll_chandni-morning": {
+"skip": "history not found / short"
+},
+"ll_country-bazar": {
+"skip": "history not found / short"
+},
+"ll_day-bombay": {
+"skip": "history not found / short"
+},
+"ll_delhi-bazar": {
+"skip": "history not found / short"
+},
+"ll_diamond": {
+"skip": "history not found / short"
+},
+"ll_gama-day": {
+"skip": "history not found / short"
+},
+"ll_gama-morning": {
+"skip": "history not found / short"
+},
+"ll_gama-night": {
+"skip": "history not found / short"
+},
+"ll_geeta-morning": {
+"skip": "history not found / short"
+},
+"ll_gowa": {
+"skip": "history not found / short"
+},
+"ll_gujrat-morning": {
+"skip": "history not found / short"
+},
+"ll_gujrat-night": {
+"skip": "history not found / short"
+},
+"ll_janta-morning": {
+"skip": "history not found / short"
+},
+"ll_jay-shree-day": {
+"skip": "history not found / short"
+},
+"ll_kalyan-morning": {
+"skip": "history not found / short"
+},
+"ll_kalyan-night": {
+"skip": "history not found / short"
+},
+"ll_kalyan-sridevi-night": {
+"skip": "history not found / short"
+},
+"ll_kalyan-sridevi": {
+"skip": "history not found / short"
+},
+"ll_kalyan": {
+"skip": "history not found / short"
+},
+"ll_kamal-day": {
+"skip": "history not found / short"
+},
+"ll_kamal-morning": {
+"skip": "history not found / short"
+},
+"ll_kamal-night": {
+"skip": "history not found / short"
+},
+"ll_karnataka-day": {
+"skip": "history not found / short"
+},
+"ll_khatri-morning": {
+"skip": "history not found / short"
+},
+"ll_kohinoor-day": {
+"skip": "history not found / short"
+},
+"ll_kohinoor-night": {
+"skip": "history not found / short"
+},
+"ll_kuber-morning": {
+"skip": "history not found / short"
+},
+"ll_lucky-day": {
+"skip": "history not found / short"
+},
+"ll_madhur-day": {
+"skip": "history not found / short"
+},
+"ll_madhur-morning": {
+"skip": "history not found / short"
+},
+"ll_madhur-night": {
+"skip": "history not found / short"
+},
+"ll_madhuri-night": {
+"skip": "history not found / short"
+},
+"ll_madhuri": {
+"skip": "history not found / short"
+},
+"ll_mahadevi-morning": {
+"skip": "history not found / short"
+},
+"ll_mahadevi-night": {
+"skip": "history not found / short"
+},
+"ll_mahadevi": {
+"skip": "history not found / short"
+},
+"ll_mahakal": {
+"skip": "history not found / short"
+},
+"ll_maharani-day": {
+"skip": "history not found / short"
+},
+"ll_maharani": {
+"skip": "history not found / short"
+},
+"ll_main-bazar-day": {
+"skip": "history not found / short"
+},
+"ll_main-bazar-morning": {
+"skip": "history not found / short"
+},
+"ll_main-mumbai-night": {
+"skip": "history not found / short"
+},
+"ll_main-mumbai-rk": {
+"skip": "history not found / short"
+},
+"ll_main-sridevi-day": {
+"skip": "history not found / short"
+},
+"ll_main-sridevi": {
+"skip": "history not found / short"
+},
+"ll_mangal-bazar": {
+"skip": "history not found / short"
+},
+"ll_mangal-day": {
+"skip": "history not found / short"
+},
+"ll_mangal-morning": {
+"skip": "history not found / short"
+},
+"ll_mangal-night": {
+"skip": "history not found / short"
+},
+"ll_maya-bazar": {
+"skip": "history not found / short"
+},
+"ll_meena-bazar-day": {
+"skip": "history not found / short"
+},
+"ll_meena-bazar": {
+"skip": "history not found / short"
+},
+"ll_meena-morning": {
+"skip": "history not found / short"
+},
+"ll_milan-bazar-day": {
+"skip": "history not found / short"
+},
+"ll_milan-bazar-morning": {
+"skip": "history not found / short"
+},
+"ll_milan-bazar-night": {
+"skip": "history not found / short"
+},
+"ll_milan-day": {
+"skip": "history not found / short"
+},
+"ll_milan-morning": {
+"skip": "history not found / short"
+},
+"ll_milan-night": {
+"skip": "history not found / short"
+},
+"ll_mohini": {
+"skip": "history not found / short"
+},
+"ll_mumbai-day": {
+"skip": "history not found / short"
+},
+"ll_new-time-bazar": {
+"skip": "history not found / short"
+},
+"ll_night-bombay": {
+"skip": "history not found / short"
+},
+"ll_night-time-bazar": {
+"skip": "history not found / short"
+},
+"ll_ntr-day": {
+"skip": "history not found / short"
+},
+"ll_ntr-morning": {
+"skip": "history not found / short"
+},
+"ll_ntr-night": {
+"skip": "history not found / short"
+},
+"ll_old-main-mumbai": {
+"skip": "history not found / short"
+},
+"ll_padmavathi-night": {
+"skip": "history not found / short"
+},
+"ll_padmavathi": {
+"skip": "history not found / short"
+},
+"ll_parel-day": {
+"skip": "history not found / short"
+},
+"ll_prabhat-night": {
+"skip": "history not found / short"
+},
+"ll_prabhat": {
+"skip": "history not found / short"
+},
+"ll_puna-bazar": {
+"skip": "history not found / short"
+},
+"ll_rajdhani-day": {
+"skip": "history not found / short"
+},
+"ll_rajdhani-morning": {
+"skip": "history not found / short"
+},
+"ll_rajdhani-night": {
+"skip": "history not found / short"
+},
+"ll_rakhi-morning": {
+"skip": "history not found / short"
+},
+"ll_ratan-day": {
+"skip": "history not found / short"
+},
+"ll_ratan-khatri": {
+"skip": "history not found / short"
+},
+"ll_ratna-day": {
+"skip": "history not found / short"
+},
+"ll_ratna-morning": {
+"skip": "history not found / short"
+},
+"ll_ratna-night": {
+"skip": "history not found / short"
+},
+"ll_rose-bazar-day": {
+"skip": "history not found / short"
+},
+"ll_sangam": {
+"skip": "history not found / short"
+},
+"ll_shri-day": {
+"skip": "history not found / short"
+},
+"ll_shri-night": {
+"skip": "history not found / short"
+},
+"ll_sita-day": {
+"skip": "history not found / short"
+},
+"ll_sita-morning": {
+"skip": "history not found / short"
+},
+"ll_sita-night": {
+"skip": "history not found / short"
+},
+"ll_sitara-bazar": {
+"skip": "history not found / short"
+},
+"ll_sri-dhanalaxmi": {
+"skip": "history not found / short"
+},
+"ll_sridevi-day": {
+"skip": "history not found / short"
+},
+"ll_sridevi-morning": {
+"skip": "history not found / short"
+},
+"ll_sridevi-night": {
+"skip": "history not found / short"
+},
+"ll_sridevi": {
+"skip": "history not found / short"
+},
+"ll_srilakshmi": {
+"skip": "history not found / short"
+},
+"ll_srilaxmi-day": {
+"skip": "history not found / short"
+},
+"ll_star-tara-day": {
+"skip": "history not found / short"
+},
+"ll_star-tara-morning": {
+"skip": "history not found / short"
+},
+"ll_star-tara-night": {
+"skip": "history not found / short"
+},
+"ll_sunday-bazar": {
+"skip": "history not found / short"
+},
+"ll_super-goa-day": {
+"skip": "history not found / short"
+},
+"ll_super-king-night": {
+"skip": "history not found / short"
+},
+"ll_super-king": {
+"skip": "history not found / short"
+},
+"ll_super-matka": {
+"skip": "history not found / short"
+},
+"ll_super-time": {
+"skip": "history not found / short"
+},
+"ll_supreme-day": {
+"skip": "history not found / short"
+},
+"ll_supreme-night": {
+"skip": "history not found / short"
+},
+"ll_tara-mumbai-day": {
+"skip": "history not found / short"
+},
+"ll_tara-mumbai-night": {
+"skip": "history not found / short"
+},
+"ll_teen-patti": {
+"skip": "history not found / short"
+},
+"ll_time-bazar-day": {
+"skip": "history not found / short"
+},
+"ll_time-bazar-morning": {
+"skip": "history not found / short"
+},
+"ll_time-bazar": {
+"skip": "history not found / short"
+},
+"ll_time-night": {
+"skip": "history not found / short"
+},
+"ll_tulsi-morning": {
+"skip": "history not found / short"
+},
+"ll_worli-morning": {
+"skip": "history not found / short"
+},
+"ll_worli-mumbai-day": {
+"skip": "history not found / short"
+},
+"ll_worli-mumbai-night": {
+"skip": "history not found / short"
+},
+"ll_worli-mumbai": {
+"skip": "history not found / short"
+},
+"ll_worli-night": {
+"skip": "history not found / short"
+}
+}

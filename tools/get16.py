@@ -26,4 +26,8 @@ def get16(raw, inp, rank100):
     V = np.sum(lists, axis=0)
     score = -SR + 2.0 * V
     top = [int(x) for x in np.argsort(-score, kind='stable')[:16]]
+    # 🔫 4 GUN BULLETS (user 2026-12-11): where SUPREME + its 4 team models agree most (sum of the 5 ranks);
+    # chosen on older years 5.08%, LAST YEAR 5.79% (chance 4%) - about 1.4 sets a day, never 98%
+    gun4 = [int(x) for x in np.argsort(SR + np.sum(team, axis=0), kind='stable')[:4]]
+    get16.gun4 = gun4
     return top, {x: int(V[x]) for x in top}

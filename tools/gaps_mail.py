@@ -125,6 +125,32 @@ def get16sec(T, DATE):
             f'<b style="color:#0a6b2b">green</b> = held by 8+ of the 10 lists. BULLET = the single strongest. Fair test, LAST YEAR (7,200 rounds never used to choose): '
             f'GET16 19.74% vs 16% chance (about 4.7 sets a day), BULLET about 1.35% vs 1%. Live so far: <b>{h} of {m}</b> sets, BULLET {bh}. Not sure hits.</p>' + cell)
 
+def gun4sec(T, DATE, prev):
+    """🔫 4 GUN BULLETS (user 2026-12-11): the 4 numbers SUPREME + its 4 team models agree on most.
+    Fair test: older years 5.08%, LAST YEAR 5.79% (chance 4%) = about 1.4 sets a day.  98% is impossible with 4 numbers."""
+    import glob
+    h = m = 0
+    for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
+        if os.path.basename(f)[:10] >= DATE: continue
+        P = json.load(open(f))
+        for s in d.SETS:
+            r = P.get(s) or {}; v = r.get('result')
+            if v in (None, '**') or not r.get('gun4'): continue
+            m += 1; h += int(v) in r['gun4']
+    yl = ''
+    pf = f'day24/lists/{prev}.json'
+    if os.path.exists(pf):
+        P = json.load(open(pf)); w = [f'Set {s} ({int(P[s]["result"]):02d})' for s in d.SETS if P[s].get('gun4') and P[s].get('result') not in (None, '**') and int(P[s]['result']) in P[s]['gun4']]
+        yn = sum(1 for s in d.SETS if P[s].get('gun4') and P[s].get('result') not in (None, '**'))
+        if yn: yl = f' Yesterday: <b>{len(w)} of {yn}</b>' + (f' – {", ".join(w)}' if w else '') + '.'
+    cells = ''.join(f'<td style="padding:5px 8px;border:1px solid #cdd6e4;border-radius:6px;text-align:center;{F}"><div style="font-size:11px;color:#555">{s} {d.NAMES.get(s, "")}</div>'
+                    f'<div style="font:bold 17px Consolas,monospace;letter-spacing:2px;color:#8a1c1c">{" ".join(f"{v:02d}" for v in sorted(T[s]["gun4"]))}</div></td>'
+                    + ('</tr><tr>' if i % 6 == 5 else '') for i, s in enumerate([s for s in d.SETS if (T.get(s) or {}).get('gun4')]))
+    return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#8a1c1c;color:#fff;border-radius:6px;{F}">🔫 4 GUN BULLETS – 24 sets – for {nice(DATE)}</h2>'
+            f'<p style="{F};font-size:12px;color:#555;margin:2px 0">The 4 numbers SUPREME-40 and its 4 team models agree on most. Fair test, LAST YEAR: 5.79% per set (chance 4%) '
+            f'= about 1.4 sets a day. Honest: 4 numbers can never carry 98% – that needs about 98 numbers. Live so far: <b>{h} of {m}</b>.{yl}</p>'
+            f'<table cellspacing="6" style="border-collapse:separate"><tr>{cells}</tr></table>')
+
 def build(DATE):
     T = json.load(open(f'day24/lists/{DATE}.json'))
     prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat(); pf = f'day24/lists/{prev}.json'; yl = yt = ''
@@ -141,10 +167,10 @@ def build(DATE):
             f'<b>GAPS-SUPREME-40 for {nice(DATE)}</b> – for every set, the numbers that FIRE-FLAME-FROM-30 and FIRE-FLAME-FROM-40 hold but '
             f'SUPREME-40 does not. <span style="background:#ffe1c4;border-radius:4px;padding:0 3px">Orange</span> = also in FFF-30; plain = FFF-40 only. '
             f'Honest test (54,709 past rounds): when SUPREME-40 missed, GAPS held the result 34.4% of the time vs 33.0% by chance – about chance, not sure hits.{yl}</div>'
-            + yt + get16sec(T, DATE) + strong10(T, DATE) + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
+            + yt + gun4sec(T, DATE, prev) + get16sec(T, DATE) + strong10(T, DATE) + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
             + cards)
     text = f'GAPS-SUPREME-40 for {DATE}\n' + '\n'.join(f'{s} {d.NAMES.get(s, "")}: ' + ' '.join(f'{v:02d}' for v in (gaps(T.get(s) or {})[0] or [])) for s in d.SETS)
-    return f'🛡️ ROBUST GET16 + 🎯 BULLET + 💎 STRONG 10 + 🕳️ GAPS-SUPREME-40 – for {nice(DATE)}', html, text
+    return f'🔫 4 GUN BULLETS + 🛡️ ROBUST GET16 + 💎 STRONG 10 + 🕳️ GAPS – for {nice(DATE)}', html, text
 
 if __name__ == '__main__':
     DATE = sys.argv[1]; subj, html, text = build(DATE)

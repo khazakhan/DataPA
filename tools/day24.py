@@ -194,7 +194,7 @@ def get16_fill(day):
         toks = [t for rr in rows(s_) for t in rr]
         while toks and not re.fullmatch(r'\d\d', toks[-1]): toks.pop()
         raw = [int(t) if re.fullmatch(r'\d\d', t) else None for t in toks]
-        top, votes = get16(raw, r['oc'], r['rank100']); r['get16'] = top; r['get16_votes'] = [votes[x] for x in top]; done += 1
+        top, votes = get16(raw, r['oc'], r['rank100']); r['get16'] = top; r['get16_votes'] = [votes[x] for x in top]; r['gun4'] = get16.gun4; done += 1
     json.dump(L, open(f'{LI}/{day}.json', 'w'), indent=0); print(f'GET16 made for {done} of 24 sets ({day})')
 def freq40(s, n=None):
     """MOST-FREQUENT-40 (user 2026-12-06): the 40 numbers drawn most often in set s's results so far (first n) - the plain yardstick

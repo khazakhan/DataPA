@@ -41,7 +41,7 @@ def card(s, name, r):
 def live():
     """Running GAPS record over every day whose orders were saved (from 10 Dec): misses, GAPS held, chance."""
     import glob
-    m = h = 0; ch = 0.0; days = 0
+    m = h = 0; ch = 0.0; days = 0; first = None
     for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
         P = json.load(open(f)); dm = 0
         for s in d.SETS:
@@ -49,7 +49,8 @@ def live():
             if G is None or v in (None, '**') or int(v) in r['list']: continue
             m += 1; dm += 1; h += int(v) in G; ch += len(G) / 60
         days += dm > 0
-    return m, h, ch, days
+        if dm and not first: first = os.path.basename(f)[:10]
+    return m, h, ch, days, first
 
 def table(P, prev):
     """Yesterday's 24 sets (user 2026-12-11 'send me daily this too'): where each result was - SUPREME-40, GAPS, or neither."""
@@ -62,10 +63,10 @@ def table(P, prev):
         elif G is not None and v in G: gp += 1; w, bg = '✅ <b>GAPS</b> (' + ('FFF-30' if v in f30 else 'FFF-40') + ')', '#fff1d6'
         else: nb += 1; w, bg = '❌ neither', '#fbe4e4'
         rows += f'<tr style="background:{bg}"><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td><b>{v:02d}</b></td><td>{w}</td></tr>'
-    m, h, ch, days = live()
+    m, h, ch, days, first = live()
     return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">📊 Yesterday {nice(prev)} – SUPREME-40 {sp} · GAPS {gp} of {gp + nb} misses · neither {nb}</h2>'
             f'<table border="1" cellpadding="5" style="{F};font-size:13px;border-collapse:collapse;border-color:#bbb"><tr style="background:#dfe8f5"><th>Set</th><th>Name</th><th>Result</th><th>Passed in</th></tr>{rows}</table>'
-            f'<p style="{F};font-size:12px;color:#555">Running GAPS record since 10 Dec ({days} day{"s" if days != 1 else ""}): SUPREME-40 missed {m} sets; GAPS held <b>{h}</b> of them – chance would give about {ch:.1f}. '
+            f'<p style="{F};font-size:12px;color:#555">Running GAPS record since {datetime.date.fromisoformat(first).strftime("%d %b") if first else "-"} ({days} day{"s" if days != 1 else ""}): SUPREME-40 missed {m} sets; GAPS held <b>{h}</b> of them – chance would give about {ch:.1f}. '
             f'Judge only over many days; one good or bad day means little.</p>')
 
 def build(DATE):

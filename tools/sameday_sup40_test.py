@@ -12,12 +12,12 @@ def round_dates(k):
     s = f'{k:02d}'; ix = np.where(K == k)[0]; seq = list(R[ix])
     dv = [(t, int(v)) for t, v in sorted(DT[s].items()) if v.isdigit()]; vals = [v for _, v in dv]
     best = (-1, 0)
-    for o in range(0, len(vals) - len(seq) + 1):
-        m = sum(a == b for a, b in zip(vals[o:o + len(seq)], seq[-200:] if False else seq))
+    for o in range(-(len(seq) - 1), len(vals)):              # o = position in the chart of the first oof round (may be partial)
+        m = sum(1 for j in range(max(0, -o), min(len(seq), len(vals) - o)) if vals[o + j] == seq[j])
         if m > best[0]: best = (m, o)
         if m == len(seq): break
     m, o = best
-    return ix, [dv[o + j][0] for j in range(len(seq))], m / len(seq)
+    return ix, [dv[o + j][0] if 0 <= o + j < len(dv) else None for j in range(len(seq))], m / len(seq)
 FAM = {'13': ['04'], '24': ['13', '04'], '14': ['02'], '17': ['11']}
 cut = datetime.date(2025, 12, 10)
 rank = np.argsort(np.argsort(-P, axis=1, kind='stable'), axis=1)
@@ -28,6 +28,7 @@ for later, earl in FAM.items():
     ix, dates, q = round_dates(int(later))
     rows = []
     for i, t in zip(ix, dates):
+        if t is None: continue
         ev = [DT[e].get(t) for e in earl]; ev = [int(v) for v in ev if v and v.isdigit()]
         if not ev: continue
         dig = set(x for v in ev for x in (v // 10, v % 10))

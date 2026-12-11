@@ -54,10 +54,10 @@ def live():
 
 def table(P, prev):
     """Yesterday's 24 sets (user 2026-12-11 'send me daily this too'): where each result was - SUPREME-40, GAPS, or neither."""
-    rows = ''; sp = gp = nb = 0; pmm = pmn = 0
+    rows = ''; sp = gp = nb = 0; pmm = pmn = 0; t10 = n10 = 0
     for s in d.SETS:
         r = P.get(s) or {}; v = r.get('result'); G, f30 = gaps(r)
-        if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">closed / no result</td><td>-</td></tr>'; continue
+        if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">closed / no result</td><td>-</td><td>-</td></tr>'; continue
         v = int(v)
         if v in r['list']: sp += 1; w, bg = 'SUPREME-40', '#e3f6e3'
         elif G is not None and v in G: gp += 1; w, bg = '✅ <b>GAPS</b> (' + ('FFF-30' if v in f30 else 'FFF-40') + ')', '#fff1d6'
@@ -65,13 +65,37 @@ def table(P, prev):
         L = set(r['list']); nbs = [x for x in (v - 1, v + 1) if 0 <= x <= 99]; k = sum(x in L for x in nbs)
         pm = '[' + ' '.join(f'<b style="color:#0a6b2b">{x:02d}</b>' if x in L else f'{x:02d}' for x in nbs) + f'] <b>{k}</b>'
         if v not in L: pmn += 1; pmm += k > 0
-        rows += f'<tr style="background:{bg}"><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td><b>{v:02d}</b></td><td>{w}</td><td>{pm}</td></tr>'
+        s10 = r.get('rank100', [])[:10]; t10 += v in s10; n10 += 1
+        rows += f'<tr style="background:{bg}"><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td><b>{v:02d}</b></td><td>{w}</td><td>{pm}</td><td>{"💎 <b>PASS</b>" if v in s10 else "-"}</td></tr>'
     m, h, ch, days, first = live()
     return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">📊 Yesterday {nice(prev)} – SUPREME-40 {sp} · GAPS {gp} of {gp + nb} misses · neither {nb}</h2>'
-            f'<table border="1" cellpadding="5" style="{F};font-size:13px;border-collapse:collapse;border-color:#bbb"><tr style="background:#dfe8f5"><th>Set</th><th>Name</th><th>Result</th><th>Passed in</th><th>±1 Result Set</th></tr>{rows}</table>'
+            f'<table border="1" cellpadding="5" style="{F};font-size:13px;border-collapse:collapse;border-color:#bbb"><tr style="background:#dfe8f5"><th>Set</th><th>Name</th><th>Result</th><th>Passed in</th><th>±1 Result Set</th><th>💎 STRONG 10</th></tr>{rows}</table>'
+            f'<p style="{F};font-size:12px;color:#555"><b>💎 STRONG 10 yesterday: {t10} of {n10} sets</b> (chance 10% = about {n10 / 10:.1f}).</p>'
             f'<p style="{F};font-size:12px;color:#555">±1 Result Set = [result−1 result+1]; <b style="color:#0a6b2b">green</b> = in SUPREME-40; number = how many. <b>±1 near misses: {pmm} of {pmn} misses</b> (a random 40 list shows about 64%).</p>'
             f'<p style="{F};font-size:12px;color:#555">Running GAPS record since {datetime.date.fromisoformat(first).strftime("%d %b") if first else "-"} ({days} day{"s" if days != 1 else ""}): SUPREME-40 missed {m} sets; GAPS held <b>{h}</b> of them – chance would give about {ch:.1f}. '
             f'Judge only over many days; one good or bad day means little.</p>')
+
+def strong10(T, DATE):
+    """💎 STRONG 10 (user 2026-12-11 'strong 10 from SUPREME-40 and GAPS'): fair test of 24 ways to pick 10 from SUPREME-40 + GAPS
+    (54,709 rounds, chosen on Sets 01-12 / judged on 13-24 and back): SUPREME-40's own top 10 was best, 12.08% (chance 10%);
+    GAPS/FFF boosts never beat it.  Live 03-10 Dec 28 of 179 (15.6%)."""
+    import glob
+    h = m = 0
+    for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
+        if os.path.basename(f)[:10] >= DATE: continue
+        P = json.load(open(f))
+        for s in d.SETS:
+            r = P.get(s) or {}; v = r.get('result')
+            if v in (None, '**') or 'rank100' not in r: continue
+            m += 1; h += int(v) in r['rank100'][:10]
+    cell = ''.join(f'<div style="display:inline-block;vertical-align:top;width:200px;margin:6px 8px 2px 0;border:1px solid #cdd6e4;border-radius:8px;{F}">'
+                   f'<div style="background:#e8f0fb;padding:6px 10px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:13px">{s}. {d.NAMES.get(s, "")}</b></div>'
+                   f'<div style="font:bold 16px/1.7 Consolas,Menlo,monospace;letter-spacing:2px;padding:6px 10px">'
+                   + '<br>'.join(' '.join(f'{v:02d}' for v in sorted((T.get(s) or {}).get('rank100', [])[:10])[i:i + 5]) for i in (0, 5)) + '</div></div>'
+                   for s in d.SETS if (T.get(s) or {}).get('rank100'))
+    return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#0f5e8c;color:#fff;border-radius:6px;{F}">💎 STRONG 10 – 24 sets – for {nice(DATE)}</h2>'
+            f'<p style="{F};font-size:12px;color:#555;margin:2px 0">The 10 strongest numbers of SUPREME-40 + GAPS. Fair test of 24 ways (54,709 past rounds): SUPREME-40\'s own top 10 was best, '
+            f'12.08% vs 10% chance – adding GAPS/FFF never beat it. Live so far: <b>{h} of {m}</b> sets (chance about {m / 10:.1f}). About 1 set in 8 – not sure hits.</p>' + cell)
 
 def build(DATE):
     T = json.load(open(f'day24/lists/{DATE}.json'))
@@ -89,10 +113,10 @@ def build(DATE):
             f'<b>GAPS-SUPREME-40 for {nice(DATE)}</b> – for every set, the numbers that FIRE-FLAME-FROM-30 and FIRE-FLAME-FROM-40 hold but '
             f'SUPREME-40 does not. <span style="background:#ffe1c4;border-radius:4px;padding:0 3px">Orange</span> = also in FFF-30; plain = FFF-40 only. '
             f'Honest test (54,709 past rounds): when SUPREME-40 missed, GAPS held the result 34.4% of the time vs 33.0% by chance – about chance, not sure hits.{yl}</div>'
-            + yt + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
+            + yt + strong10(T, DATE) + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
             + cards)
     text = f'GAPS-SUPREME-40 for {DATE}\n' + '\n'.join(f'{s} {d.NAMES.get(s, "")}: ' + ' '.join(f'{v:02d}' for v in (gaps(T.get(s) or {})[0] or [])) for s in d.SETS)
-    return f'🕳️ GAPS-SUPREME-40 – FFF-30/40 numbers not in SUPREME-40 – for {nice(DATE)}', html, text
+    return f'🕳️ GAPS-SUPREME-40 + 💎 STRONG 10 – for {nice(DATE)}', html, text
 
 if __name__ == '__main__':
     DATE = sys.argv[1]; subj, html, text = build(DATE)

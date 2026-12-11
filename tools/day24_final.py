@@ -37,38 +37,12 @@ if N:
 try:
     _sp = _u.spec_from_file_location('spl_daily', 'tools/spl_daily.py'); spl = _u.module_from_spec(_sp); _sp.loader.exec_module(spl); SPLH, SPLT = spl.html_section(DAY)
 except Exception as e: SPLH, SPLT = f'<p><i>SPL section not available ({e})</i></p>', ''
-def scoreboard():   # user 2026-12-11: "satisfactory to people by seeing the results daily" -> every live day + running total vs chance (all days, none hidden)
-    import glob
-    H = []
-    for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
-        dd = os.path.basename(f)[:10]
-        if dd > DAY: continue
-        TT = json.load(open(f)); q = k = 0
-        for s_ in d.SETS:
-            r_ = TT.get(s_) or {}; v_ = r_.get('result')
-            if v_ in (None, '**') or not r_.get('list'): continue
-            k += 1; q += int(v_) in r_['list']
-        if k: H.append((dd, q, k))
-    if not H: return ''
-    tp = sum(x[1] for x in H); tk = sum(x[2] for x in H); ch = 0.4 * tk
-    bars = ''.join(f'<td style="vertical-align:bottom;text-align:center;padding:0 3px;font-size:11px"><b>{q}</b>'
-                   f'<div style="width:26px;height:{q * 5}px;background:{"#2e9e5b" if q > 0.4 * k else "#e0a040"};border-radius:3px 3px 0 0;margin:2px auto 0"></div>'
-                   f'<div style="color:#666">{datetime.date.fromisoformat(dd).strftime("%d")}</div></td>' for dd, q, k in H[-21:])
-    return (f'<table cellpadding="0" cellspacing="0" style="margin:6px 0 12px;border:1px solid #cdd6e4;border-radius:8px;border-collapse:separate"><tr><td style="padding:10px 14px">'
-            f'<b style="font-size:15px;color:#1f3b63">📈 LIVE SCOREBOARD – every day since {datetime.date.fromisoformat(H[0][0]).strftime("%d %b")} (no day left out)</b><br>'
-            f'<span style="font-size:14px">Sets passed: <b>{tp} of {tk} ({100 * tp / tk:.1f}%)</b> · chance with 40 numbers would give about <b>{ch:.0f}</b> · '
-            f'<b style="color:{"#0a6b2b" if tp >= ch else "#9b1c1c"}">{tp - ch:+.0f} passes vs chance</b> over {len(H)} days</span>'
-            f'<table cellpadding="0" cellspacing="0" style="margin-top:8px"><tr>{bars}</tr></table>'
-            f'<span style="font-size:11px;color:#666">Bars = passes per day (green = above chance for that day, orange = below). '
-            f'What to expect honestly: a normal day is 8-12 of 24; 13+ about 1 day in 4-5; 7 or fewer about 1 day in 10. Judge by the running total, not one day.</span>'
-            f'</td></tr></table>')
 html = f"""<div style="font-family:Arial,sans-serif;font-size:14px">
 <h2 style="margin:0">DAY-24 FINAL RESULT</h2><div style="font-size:16px;color:#444">{nice(DAY)}</div>
 <table style="margin:12px 0;border-collapse:collapse"><tr>
 <td style="padding:10px 16px;background:#e3f6e3;border-radius:6px"><b style="font-size:22px">{p} of {n}</b><br>sets passed (SUPREME-40)</td>
 <td style="width:10px"></td><td style="padding:10px 16px;background:#eef;border-radius:6px"><b style="font-size:22px">{pa}</b><br>Team A passes</td>
-<td style="width:10px"></td><td style="padding:10px 16px;background:#f4f4f4;border-radius:6px">normal day <b>8-12</b> of 24<br>chance with 40 numbers about 9.6</td></tr></table>
-{scoreboard()}
+<td style="width:10px"></td><td style="padding:10px 16px;background:#f4f4f4;border-radius:6px">target <b>18+</b> of 24<br>chance with 40 numbers about 9.6</td></tr></table>
 <h3>Results – {nice(DAY)}</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">{tr(['<b>Set</b>', '<b>Name</b>', '<b>Result</b>', '<b>SUPREME-40</b>', '<b>Team A</b>'], '#dfe8f5')}{rows}</table>
 {f'<h3>Extra charts (Team A) – {xp} of {xn} passed</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Chart</b>', '<b>Result</b>', '<b>Team A</b>'], '#dfe8f5') + xrows + '</table>' if X else ''}
 {f'<h3 style="margin-top:22px">New lists for {nice(NXT)} (40 numbers each)</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Set</b>', '<b>Name</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nrows + '</table>' if N else '<p><i>Next day lists not made yet.</i></p>'}

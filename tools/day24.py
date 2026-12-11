@@ -168,10 +168,21 @@ def page_inputs(s):
         d = json.load(open(jf)); oc = d.get('oc_final2') or {}
         raw = [int(t) if re.fullmatch(r'\d\d', t) else None for t in toks]
         a = (d['vote40'], oc['open'], oc['close'], d['rep_rate'])
-        return s, (top40(raw, *a, n=100), topA(raw, *a, n=100))   # full 1-100 order; the list = first 40
+        return s, (top40(raw, *a, n=100), topA(raw, *a, n=100), {'open': list(oc['open']), 'close': list(oc['close'])})   # full 1-100 order; the list = first 40; OPEN/CLOSE orders for FFF/GAPS (user 2026-12-11)
     finally:
         for x in (f, jf):
             if os.path.exists(x): os.remove(x)
+def oc_fill(day):
+    """GAPS-SUPREME-40 (user 2026-12-11): add the OPEN/CLOSE orders to an existing lists file made before they were saved.
+    Re-runs the page for every set; only sets whose history and SUPREME-40 list match the saved ones get the orders."""
+    L = json.load(open(f'{LI}/{day}.json'))
+    with ThreadPoolExecutor(4) as ex: R = dict(ex.map(page_inputs, SETS))
+    for s_ in SETS:
+        ok = L[s_].get('n_results') == len(results(s_)) and R[s_][0][:40] == L[s_]['list']
+        if ok: L[s_]['oc'] = R[s_][2]
+        print(s_, 'orders added' if ok else 'NOT matched - skipped')
+    json.dump(L, open(f'{LI}/{day}.json', 'w'), indent=0)
+    subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
 def freq40(s, n=None):
     """MOST-FREQUENT-40 (user 2026-12-06): the 40 numbers drawn most often in set s's results so far (first n) - the plain yardstick
     SUPREME-40 and Team A must beat (all-history test: 41.27% v 40% random)."""
@@ -179,7 +190,7 @@ def freq40(s, n=None):
     return [int(v) for v in np.argsort(-np.bincount(h, minlength=100), kind='stable')[:40]]
 def make(day):
     with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, SETS))
-    out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0][:40], 'listA': L[s][1][:40], 'rank100': L[s][0], 'rankA100': L[s][1], 'listF': freq40(s)} for s in SETS}
+    out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0][:40], 'listA': L[s][1][:40], 'rank100': L[s][0], 'rankA100': L[s][1], 'listF': freq40(s), 'oc': L[s][2]} for s in SETS}
     out['_made_at'] = datetime.datetime.now().strftime('%d %b %Y %H:%M')
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
     make_extra(day)
@@ -333,8 +344,17 @@ def final_mail(day):
                     done['mpseq'] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1); return
             except Exception as e: print('MANGALPUSHPA + 1-24 email failed:', e)
             time.sleep(30)
+    def gapsmail():                              # user 2026-12-11: GAPS-SUPREME-40 (FFF-30/40 numbers not in SUPREME-40) - own separate email
+        if 'all' not in done and 'final' not in done or 'gaps' in done: return
+        for t in range(3):
+            try:
+                r = subprocess.run([sys.executable, 'tools/gaps_mail.py', nxt], capture_output=True, text=True, timeout=300); print(r.stdout.strip()[-300:], r.stderr.strip()[-300:])
+                if 'GAPS-SUPREME-40 email sent' in r.stdout:
+                    done['gaps'] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1); return
+            except Exception as e: print('GAPS-SUPREME-40 email failed:', e)
+            time.sleep(30)
     # user 2026-12-07: everything in ONE email (final + EDRPASS/SPL + review + the 4 PDF sheets) - tools/day24_allmail.py
-    if 'final' in done or 'all' in done: mpseq(); return                        # this day's email already went (old 7-email days included)
+    if 'final' in done or 'all' in done: mpseq(); gapsmail(); return                        # this day's email already went (old 7-email days included)
     steps = [('all', ['tools/day24_allmail.py', day])]
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     if 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email
@@ -356,7 +376,7 @@ def final_mail(day):
             done[k] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1)
             open(f'{D}/mailed_final_{day}', 'w').write(done[k]); open(f'{D}/mailed_entry_{nxt}', 'w').write(done[k])
         else: failed.append(k)
-    mpseq()
+    mpseq(); gapsmail()
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
 def alert(lines, day):
     """Email a short warning once per distinct problem (site not read, results not lining up, a differing result)."""
@@ -519,5 +539,6 @@ if __name__ == '__main__':
     elif a[0] == 'extra': make_extra(a[1] if len(a) > 1 else today); show_extra(a[1] if len(a) > 1 else today)
     elif a[0] == 'showA': show(a[1] if len(a) > 1 else today, 'A')
     elif a[0] == 'make': make(a[1] if len(a) > 1 else today)
+    elif a[0] == 'ocfill': oc_fill(a[1] if len(a) > 1 else today)
     elif a[0] == 'score':
         score(a[1], ' '.join(a[2:]))

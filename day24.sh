@@ -7,6 +7,7 @@
 #   bash day24.sh site [DAY]            read the 17 site sets (dpbossss.com) for DAY, show + send, then Team A y/n
 #   bash day24.sh teamA [DAY]           Team A table (shown + sent)
 #   bash day24.sh tally                 passes per day so far (live and Team A)
+#   bash day24.sh sendnow [DAY]         ALL 4 emails now (OMA, main, 4 GUN BULLETS, ALL LISTS) for the finished DAY (default yesterday)
 #   bash day24.sh send [DAY]            send the live table again (settings: ~/.config/day24/send.env)
 cd "$(dirname "$0")"
 teamA() { python3 tools/day24.py showA "$1" && python3 tools/day24_send.py "$1" --teamA; }
@@ -17,6 +18,7 @@ case "$1" in
   site) python3 tools/day24.py site "$2" && python3 tools/day24_send.py "$2"
         read -r -p "Switch to Team A? (y/n) " ans; case "$ans" in [Yy]*) teamA "$2" ;; esac ;;
   tally) python3 tools/day24.py tally ;;
+  sendnow) python3 tools/day24.py sendnow $2 ;;
   send) python3 tools/day24_send.py "$2" ;;
   "") python3 tools/day24.py show ;;
   *) python3 tools/day24.py show "$1" ;;

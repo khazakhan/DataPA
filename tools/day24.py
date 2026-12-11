@@ -469,6 +469,31 @@ def watch():
         print(f'{datetime.datetime.now():%H:%M} {day} - all sets closed, sending all emails now'); final_mail(day)
     for day in days[-3:]:                                                  # batch started but an email failed -> send what is missing
         if os.path.exists(f'{D}/final3_started_{day}'): final_mail(day)
+def sendnow(day=None):
+    """user 2026-12-12: 'if I need it immediately from local, run the script and all mails should come'.  bash day24.sh sendnow [DAY]
+    DAY = the finished day (default yesterday).  Not mailed yet -> the full 1 AM job now (read sites, close the day, all 4 emails).
+    Already mailed -> send the 4 emails again now, same order: ONE MEN ARMY, main (all-in-one), 4 GUN BULLETS, ALL LISTS.
+    Never for today (today's sets are not over).  Re-sending never double-scores: every list is scored once, when its new result appears."""
+    import time
+    today = datetime.date.today().isoformat()
+    day = day or (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+    if day >= today: print(f'{day} is not over yet - sendnow is for a finished day (default yesterday)'); return
+    if not os.path.exists(f'{LI}/{day}.json'): print('no lists for', day); return
+    if not os.path.exists(f'{D}/mailed_final_{day}'):
+        print(f'{day}: not mailed yet - running the full nightly job now'); final3_day(day); return
+    nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+    for name, cmd, ok in (('ONE MEN ARMY', ['tools/oma_mail.py', day], 'ONE MEN ARMY email sent'),
+                          ('MAIN (all-in-one)', ['tools/day24_allmail.py', day], 'all-in-one email sent'),
+                          ('4 GUN BULLETS', ['tools/gaps_mail.py', nxt], 'GAPS-SUPREME-40 email sent'),
+                          ('ALL LISTS', ['tools/mp_seq_mail.py', nxt], 'MANGALPUSHPA + 1-24 email sent')):
+        for t in range(3):
+            try:
+                r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True, timeout=900)
+                if ok in r.stdout: print(f'✅ {name} email sent'); break
+                print(f'{name}: not sent (try {t + 1} of 3)', r.stdout.strip()[-200:], r.stderr.strip()[-200:])
+            except Exception as e: print(f'{name}: failed (try {t + 1} of 3)', e)
+            time.sleep(20)
+        else: print(f'❌ {name} email NOT sent - check internet / ~/.config/day24/send.env')
 def final3():
     """1:00 AM (timer, user 2026-12-08: no hourly emails, no reading the sites all day - ONE check at 1 AM, then ONE email).
     For every recent day not mailed yet (oldest first; covers a laptop that was off or asleep): read the sites once, close the day
@@ -554,6 +579,7 @@ if __name__ == '__main__':
     elif a[0] == 'add': append(f'{int(a[1]):02d}', a[2:]); print(f'set {int(a[1]):02d}: now ends', ' '.join(results(f"{int(a[1]):02d}")[-5:]))
     elif a[0] == 'sync': print(sync(f'{int(a[1]):02d}', ' '.join(a[2:])))
     elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
+    elif a[0] == 'sendnow': sendnow(a[1] if len(a) > 1 else None)
     elif a[0] == 'watch': watch()
     elif a[0] == 'final3': print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M} final3'); final3()
     elif a[0] == 'cron': print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M}'); cron()

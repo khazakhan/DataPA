@@ -54,18 +54,22 @@ def live():
 
 def table(P, prev):
     """Yesterday's 24 sets (user 2026-12-11 'send me daily this too'): where each result was - SUPREME-40, GAPS, or neither."""
-    rows = ''; sp = gp = nb = 0
+    rows = ''; sp = gp = nb = 0; pmm = pmn = 0
     for s in d.SETS:
         r = P.get(s) or {}; v = r.get('result'); G, f30 = gaps(r)
-        if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">closed / no result</td></tr>'; continue
+        if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">closed / no result</td><td>-</td></tr>'; continue
         v = int(v)
         if v in r['list']: sp += 1; w, bg = 'SUPREME-40', '#e3f6e3'
         elif G is not None and v in G: gp += 1; w, bg = '✅ <b>GAPS</b> (' + ('FFF-30' if v in f30 else 'FFF-40') + ')', '#fff1d6'
         else: nb += 1; w, bg = '❌ neither', '#fbe4e4'
-        rows += f'<tr style="background:{bg}"><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td><b>{v:02d}</b></td><td>{w}</td></tr>'
+        L = set(r['list']); nbs = [x for x in (v - 1, v + 1) if 0 <= x <= 99]; k = sum(x in L for x in nbs)
+        pm = '[' + ' '.join(f'<b style="color:#0a6b2b">{x:02d}</b>' if x in L else f'{x:02d}' for x in nbs) + f'] <b>{k}</b>'
+        if v not in L: pmn += 1; pmm += k > 0
+        rows += f'<tr style="background:{bg}"><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td><b>{v:02d}</b></td><td>{w}</td><td>{pm}</td></tr>'
     m, h, ch, days, first = live()
     return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">📊 Yesterday {nice(prev)} – SUPREME-40 {sp} · GAPS {gp} of {gp + nb} misses · neither {nb}</h2>'
-            f'<table border="1" cellpadding="5" style="{F};font-size:13px;border-collapse:collapse;border-color:#bbb"><tr style="background:#dfe8f5"><th>Set</th><th>Name</th><th>Result</th><th>Passed in</th></tr>{rows}</table>'
+            f'<table border="1" cellpadding="5" style="{F};font-size:13px;border-collapse:collapse;border-color:#bbb"><tr style="background:#dfe8f5"><th>Set</th><th>Name</th><th>Result</th><th>Passed in</th><th>±1 Result Set</th></tr>{rows}</table>'
+            f'<p style="{F};font-size:12px;color:#555">±1 Result Set = [result−1 result+1]; <b style="color:#0a6b2b">green</b> = in SUPREME-40; number = how many. <b>±1 near misses: {pmm} of {pmn} misses</b> (a random 40 list shows about 64%).</p>'
             f'<p style="{F};font-size:12px;color:#555">Running GAPS record since {datetime.date.fromisoformat(first).strftime("%d %b") if first else "-"} ({days} day{"s" if days != 1 else ""}): SUPREME-40 missed {m} sets; GAPS held <b>{h}</b> of them – chance would give about {ch:.1f}. '
             f'Judge only over many days; one good or bad day means little.</p>')
 

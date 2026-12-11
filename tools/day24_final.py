@@ -24,7 +24,13 @@ xn = sum(1 for r in X.values() if r.get('result') not in (None, '**'))
 subject = f"{'✅' if p >= 18 else '📊'} DAY-24 FINAL RESULT – {nice(DAY)}: {p} of {n} passed" + (f" | New lists for {nice(NXT)}" if N else '')
 td = ''   # 2026-12-10 size: borders come from the <table border> attribute (Gmail clips emails over ~102 KB)
 def tr(cells, bg=''): return '<tr' + (f' style="background:{bg}"' if bg and bg.lower() not in ('#fff', '#ffffff') else '') + '>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
-rows = ''.join(tr([s, d.NAMES.get(s, ''), f'<b>{v}</b>', f'<b>{st}</b> {rk}', ta], '#e3f6e3' if st == 'PASS' else '#fbe4e4' if st == 'MISS' else '#eee')
+def pm1(s, v):   # user 2026-12-11: "±1 Result Set" - the result's two neighbours in [ ], green = in SUPREME-40, then the count
+    if not v.isdigit(): return '-', 0
+    L = set(T[s]['list']); nb = [x for x in (int(v) - 1, int(v) + 1) if 0 <= x <= 99]; k = sum(x in L for x in nb)
+    return '[' + ' '.join(f'<b style="color:#0a6b2b">{x:02d}</b>' if x in L else f'{x:02d}' for x in nb) + f'] <b>{k}</b>', k
+PM = {s: pm1(s, v) for s, v, *_ in res}
+pmm = sum(1 for s, v, st, *_ in res if st == 'MISS' and PM[s][1]); pmn = sum(1 for _, _, st, *_ in res if st == 'MISS')
+rows = ''.join(tr([s, d.NAMES.get(s, ''), f'<b>{v}</b>', f'<b>{st}</b> {rk}', ta, PM[s][0]], '#e3f6e3' if st == 'PASS' else '#fbe4e4' if st == 'MISS' else '#eee')
                for s, v, st, rk, ta in res)
 xrows = ''.join(tr([r['name'], f"<b>{int(r['result']):02d}</b>" if r.get('result') not in (None, '**') else '-',
                     ('<b>PASS</b>' if int(r['result']) in r['listA'] else '<b>MISS</b>') if r.get('result') not in (None, '**') else 'waiting'])
@@ -43,7 +49,8 @@ html = f"""<div style="font-family:Arial,sans-serif;font-size:14px">
 <td style="padding:10px 16px;background:#e3f6e3;border-radius:6px"><b style="font-size:22px">{p} of {n}</b><br>sets passed (SUPREME-40)</td>
 <td style="width:10px"></td><td style="padding:10px 16px;background:#eef;border-radius:6px"><b style="font-size:22px">{pa}</b><br>Team A passes</td>
 <td style="width:10px"></td><td style="padding:10px 16px;background:#f4f4f4;border-radius:6px">target <b>18+</b> of 24<br>chance with 40 numbers about 9.6</td></tr></table>
-<h3>Results – {nice(DAY)}</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">{tr(['<b>Set</b>', '<b>Name</b>', '<b>Result</b>', '<b>SUPREME-40</b>', '<b>Team A</b>'], '#dfe8f5')}{rows}</table>
+<h3>Results – {nice(DAY)}</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">{tr(['<b>Set</b>', '<b>Name</b>', '<b>Result</b>', '<b>SUPREME-40</b>', '<b>Team A</b>', '<b>±1 Result Set</b>'], '#dfe8f5')}{rows}</table>
+<p style="font-size:12px;color:#555">±1 Result Set = the result's two neighbours [result−1 result+1]; <b style="color:#0a6b2b">green</b> = in SUPREME-40; the number after [ ] = how many of the two were in it. <b>±1 near misses today: {pmm} of {pmn} misses</b> (normal for 40 numbers: a random 40 list shows about 64%).</p>
 {f'<h3>Extra charts (Team A) – {xp} of {xn} passed</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Chart</b>', '<b>Result</b>', '<b>Team A</b>'], '#dfe8f5') + xrows + '</table>' if X else ''}
 {f'<h3 style="margin-top:22px">New lists for {nice(NXT)} (40 numbers each)</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Set</b>', '<b>Name</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nrows + '</table>' if N else '<p><i>Next day lists not made yet.</i></p>'}
 {f'<h3>Extra charts – new Team A lists for {nice(NXT)}</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Chart</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nxrows + '</table>' if N and N.get('extras') else ''}

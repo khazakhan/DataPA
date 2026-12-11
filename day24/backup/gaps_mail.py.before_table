@@ -1,0 +1,67 @@
+"""GAPS-SUPREME-40 – its own separate email (user 2026-12-11): for each of the 24 sets, the numbers that FIRE-FLAME-FROM-30
+(OPEN 6 x CLOSE 5) and FIRE-FLAME-FROM-40 (OPEN 8 x CLOSE 5) hold but SUPREME-40 does NOT.  (FFF-30 sits inside FFF-40, so
+GAPS = FFF-40 minus SUPREME-40; the FFF-30 ones are marked.)
+Fair test on 54,709 held-out rounds (sup40_oof + f4deep): GAPS ~19.8 numbers a set, hit 19.13% (chance 19.8%); when
+SUPREME-40 misses, GAPS holds the result 34.4% (chance 33.0%) -> about chance, shown because the user asked, never as sure.
+Usage: python3 tools/gaps_mail.py DATE [--dry]   (DATE = the day the lists are for; needs 'oc' saved in day24/lists/DATE.json)"""
+import os, sys, json, datetime
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, 'tools')
+import importlib.util as _u
+_sp = _u.spec_from_file_location('day24', 'tools/day24.py'); d = _u.module_from_spec(_sp); _a = sys.argv; sys.argv = ['x']; _sp.loader.exec_module(d); sys.argv = _a
+F = 'font-family:Arial,sans-serif'
+nice = lambda x: datetime.date.fromisoformat(x).strftime('%a %d %b %Y')
+
+def gaps(r):
+    oc = r.get('oc')
+    if not oc: return None, None
+    sup = set(r['list'])
+    f30 = {t * 10 + u for t in oc['open'][:6] for u in oc['close'][:5]}
+    f40 = {t * 10 + u for t in oc['open'][:8] for u in oc['close'][:5]}
+    return sorted(f40 - sup), f30
+
+def card(s, name, r):
+    G, f30 = gaps(r)
+    if G is None: body, sub = '<span style="color:#777">orders not saved for this list</span>', ''
+    else:
+        cell = lambda v: (f'<span style="background:#ffe1c4;border-radius:4px;padding:0 2px">{v:02d}</span>' if v in f30 else f'{v:02d}')
+        body = '<br>'.join(' '.join(cell(v) for v in G[i:i + 8]) for i in range(0, len(G), 8)) or '<span style="color:#777">none – SUPREME-40 already holds every FFF number</span>'
+        sub = f'{len(G)} gap numbers · {sum(v in f30 for v in G)} from FFF-30'
+    res = r.get('result'); badge = ''
+    if res not in (None, '**') and G is not None:
+        v = int(res); ins = v in r['list']; ing = v in G
+        txt, c, bg = ((f'{v:02d} in SUPREME-40', '#0a6b2b', '#d9f5e1') if ins else (f'{v:02d} ✅ in GAPS', '#0a6b2b', '#d9f5e1') if ing else (f'{v:02d} ❌ in neither', '#9b1c1c', '#fde2e2'))
+        badge = f'<div style="margin:0 0 4px"><span style="background:{bg};color:{c};padding:2px 8px;border-radius:12px;font-weight:bold;font-size:12px">{txt}</span></div>'
+    return (f'<div style="display:inline-block;vertical-align:top;width:360px;margin:8px 10px 2px 0">'
+            f'<table cellpadding="0" cellspacing="0" style="{F};width:100%;border:1px solid #cdd6e4;border-radius:8px;border-collapse:separate">'
+            f'<tr><td style="background:#fff1e6;padding:8px 12px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:15px">{s}. {name}</b>'
+            f' <span style="color:#777;font-size:12px">· after {r.get("after", "?")}</span><br><span style="color:#777;font-size:11px">{sub}</span></td></tr>'
+            f'<tr><td style="padding:8px 12px 10px">{badge}<div style="font:bold 15px/1.75 Consolas,Menlo,monospace;letter-spacing:2px;color:#1a1a1a;'
+            f'background:#f7f9fc;padding:6px 10px;border-radius:6px">{body}</div></td></tr></table></div>')
+
+def build(DATE):
+    T = json.load(open(f'day24/lists/{DATE}.json'))
+    prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat(); pf = f'day24/lists/{prev}.json'; yl = ''
+    if os.path.exists(pf):                                           # how yesterday's GAPS did (only sets whose orders were saved)
+        P = json.load(open(pf)); m = h = 0
+        for s in d.SETS:
+            r = P.get(s) or {}; v = r.get('result'); G, _ = gaps(r)
+            if G is None or v in (None, '**') or int(v) in r['list']: continue
+            m += 1; h += int(v) in G
+        if m: yl = f' <b>Yesterday ({nice(prev)}): SUPREME-40 missed {m} sets; GAPS held {h} of them.</b>'
+    cards = ''.join(card(s, d.NAMES.get(s, ''), T.get(s) or {}) for s in d.SETS)
+    html = (f'<div style="{F};background:#fff8e1;border-left:5px solid #f0b400;padding:8px 12px;font-size:13px">'
+            f'<b>GAPS-SUPREME-40 for {nice(DATE)}</b> – for every set, the numbers that FIRE-FLAME-FROM-30 and FIRE-FLAME-FROM-40 hold but '
+            f'SUPREME-40 does not. <span style="background:#ffe1c4;border-radius:4px;padding:0 3px">Orange</span> = also in FFF-30; plain = FFF-40 only. '
+            f'Honest test (54,709 past rounds): when SUPREME-40 missed, GAPS held the result 34.4% of the time vs 33.0% by chance – about chance, not sure hits.{yl}</div>'
+            f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
+            + cards)
+    text = f'GAPS-SUPREME-40 for {DATE}\n' + '\n'.join(f'{s} {d.NAMES.get(s, "")}: ' + ' '.join(f'{v:02d}' for v in (gaps(T.get(s) or {})[0] or [])) for s in d.SETS)
+    return f'🕳️ GAPS-SUPREME-40 – FFF-30/40 numbers not in SUPREME-40 – for {nice(DATE)}', html, text
+
+if __name__ == '__main__':
+    DATE = sys.argv[1]; subj, html, text = build(DATE)
+    print(subj, len(html.encode()), 'bytes')
+    if '--dry' in sys.argv:
+        open(os.path.expanduser('~/.cache/gaps_preview.html'), 'w').write(html); sys.exit()
+    import oma_mail; oma_mail.send(subj, html, text)
+    print('GAPS-SUPREME-40 email sent')

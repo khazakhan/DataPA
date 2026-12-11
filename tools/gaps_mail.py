@@ -38,9 +38,39 @@ def card(s, name, r):
             f'<tr><td style="padding:8px 12px 10px">{badge}<div style="font:bold 15px/1.75 Consolas,Menlo,monospace;letter-spacing:2px;color:#1a1a1a;'
             f'background:#f7f9fc;padding:6px 10px;border-radius:6px">{body}</div></td></tr></table></div>')
 
+def live():
+    """Running GAPS record over every day whose orders were saved (from 10 Dec): misses, GAPS held, chance."""
+    import glob
+    m = h = 0; ch = 0.0; days = 0
+    for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
+        P = json.load(open(f)); dm = 0
+        for s in d.SETS:
+            r = P.get(s) or {}; v = r.get('result'); G, _ = gaps(r)
+            if G is None or v in (None, '**') or int(v) in r['list']: continue
+            m += 1; dm += 1; h += int(v) in G; ch += len(G) / 60
+        days += dm > 0
+    return m, h, ch, days
+
+def table(P, prev):
+    """Yesterday's 24 sets (user 2026-12-11 'send me daily this too'): where each result was - SUPREME-40, GAPS, or neither."""
+    rows = ''; sp = gp = nb = 0
+    for s in d.SETS:
+        r = P.get(s) or {}; v = r.get('result'); G, f30 = gaps(r)
+        if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">closed / no result</td></tr>'; continue
+        v = int(v)
+        if v in r['list']: sp += 1; w, bg = 'SUPREME-40', '#e3f6e3'
+        elif G is not None and v in G: gp += 1; w, bg = '✅ <b>GAPS</b> (' + ('FFF-30' if v in f30 else 'FFF-40') + ')', '#fff1d6'
+        else: nb += 1; w, bg = '❌ neither', '#fbe4e4'
+        rows += f'<tr style="background:{bg}"><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td><b>{v:02d}</b></td><td>{w}</td></tr>'
+    m, h, ch, days = live()
+    return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">📊 Yesterday {nice(prev)} – SUPREME-40 {sp} · GAPS {gp} of {gp + nb} misses · neither {nb}</h2>'
+            f'<table border="1" cellpadding="5" style="{F};font-size:13px;border-collapse:collapse;border-color:#bbb"><tr style="background:#dfe8f5"><th>Set</th><th>Name</th><th>Result</th><th>Passed in</th></tr>{rows}</table>'
+            f'<p style="{F};font-size:12px;color:#555">Running GAPS record since 10 Dec ({days} day{"s" if days != 1 else ""}): SUPREME-40 missed {m} sets; GAPS held <b>{h}</b> of them – chance would give about {ch:.1f}. '
+            f'Judge only over many days; one good or bad day means little.</p>')
+
 def build(DATE):
     T = json.load(open(f'day24/lists/{DATE}.json'))
-    prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat(); pf = f'day24/lists/{prev}.json'; yl = ''
+    prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat(); pf = f'day24/lists/{prev}.json'; yl = yt = ''
     if os.path.exists(pf):                                           # how yesterday's GAPS did (only sets whose orders were saved)
         P = json.load(open(pf)); m = h = 0
         for s in d.SETS:
@@ -48,12 +78,13 @@ def build(DATE):
             if G is None or v in (None, '**') or int(v) in r['list']: continue
             m += 1; h += int(v) in G
         if m: yl = f' <b>Yesterday ({nice(prev)}): SUPREME-40 missed {m} sets; GAPS held {h} of them.</b>'
+        if m: yt = table(P, prev)
     cards = ''.join(card(s, d.NAMES.get(s, ''), T.get(s) or {}) for s in d.SETS)
     html = (f'<div style="{F};background:#fff8e1;border-left:5px solid #f0b400;padding:8px 12px;font-size:13px">'
             f'<b>GAPS-SUPREME-40 for {nice(DATE)}</b> – for every set, the numbers that FIRE-FLAME-FROM-30 and FIRE-FLAME-FROM-40 hold but '
             f'SUPREME-40 does not. <span style="background:#ffe1c4;border-radius:4px;padding:0 3px">Orange</span> = also in FFF-30; plain = FFF-40 only. '
             f'Honest test (54,709 past rounds): when SUPREME-40 missed, GAPS held the result 34.4% of the time vs 33.0% by chance – about chance, not sure hits.{yl}</div>'
-            f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
+            + yt + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
             + cards)
     text = f'GAPS-SUPREME-40 for {DATE}\n' + '\n'.join(f'{s} {d.NAMES.get(s, "")}: ' + ' '.join(f'{v:02d}' for v in (gaps(T.get(s) or {})[0] or [])) for s in d.SETS)
     return f'🕳️ GAPS-SUPREME-40 – FFF-30/40 numbers not in SUPREME-40 – for {nice(DATE)}', html, text

@@ -369,7 +369,7 @@ def final_mail(day):
             except Exception as e: print('GAPS-SUPREME-40 email failed:', e)
             time.sleep(30)
     # user 2026-12-07: everything in ONE email (final + EDRPASS/SPL + review + the 4 PDF sheets) - tools/day24_allmail.py
-    if 'final' in done or 'all' in done: mpseq(); gapsmail(); return                        # this day's email already went (old 7-email days included)
+    if 'final' in done or 'all' in done: gapsmail(); mpseq(); return                        # this day's email already went (old 7-email days included)
     steps = [('all', ['tools/day24_allmail.py', day])]
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     if 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email
@@ -391,7 +391,7 @@ def final_mail(day):
             done[k] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1)
             open(f'{D}/mailed_final_{day}', 'w').write(done[k]); open(f'{D}/mailed_entry_{nxt}', 'w').write(done[k])
         else: failed.append(k)
-    mpseq(); gapsmail()
+    gapsmail(); mpseq()   # user 2026-12-11: 4 GUN BULLETS email right after the main email
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
 def alert(lines, day):
     """Email a short warning once per distinct problem (site not read, results not lining up, a differing result)."""

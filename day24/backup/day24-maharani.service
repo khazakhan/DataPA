@@ -1,0 +1,7 @@
+[Unit]
+Description=DAY-24 Maharani mid-day update (new Set 13 / Set 24 lists after the earlier Maharani results)
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/khazakhan/DataScinceAnal
+ExecStart=/bin/sh -c '/usr/bin/flock -w 600 day24/.lock /usr/bin/python3 tools/maharani_mid.py >> day24/maharani_mid.log 2>&1'

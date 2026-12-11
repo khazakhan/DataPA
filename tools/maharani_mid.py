@@ -1,0 +1,94 @@
+"""MAHARANI MID-DAY UPDATE (user 2026-12-11 'yes pal set up the Maharani mid-day update email').
+Same-day family rule (tools/sameday_sup40_test.py, spl/sameday_sup40_test.md): later Maharani sets avoid the digits of the
+earlier same-day Maharani results.  SUPREME-40 order with numbers sharing a digit pushed down (w chosen on older years):
+LAST YEAR Set 13 Maharani Day 49.14% -> 54.86%, Set 24 Maharani Night 51.57% -> 54.42%.  Never sure hits.
+Run every 10 minutes 14:15-21:55 (day24-maharani.timer):
+  * Maharani (04) result out  -> new Set 13 list (avoid 04's digits) emailed before Maharani Day opens (5:10 PM)
+  * Maharani Day (13) result out -> new Set 24 list (avoid 13's + 04's digits) emailed before Maharani Night opens (10:10 PM)
+Reads the sites only (never writes results into the day's lists; the 1 AM run scores as usual).  State: day24/maharani_mid.json
+Usage: python3 tools/maharani_mid.py [DAY] [--dry]"""
+import os, sys, json, datetime, contextlib, io
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, 'tools')
+import importlib.util as _u
+_sp = _u.spec_from_file_location('day24', 'tools/day24.py'); d = _u.module_from_spec(_sp); _a = sys.argv; sys.argv = ['x']; _sp.loader.exec_module(d); sys.argv = _a
+DAY = next((a for a in sys.argv[1:] if a[:2] == '20'), datetime.date.today().isoformat()); DRY = '--dry' in sys.argv
+SF = 'day24/maharani_mid.json'; F = 'font-family:Arial,sans-serif'
+nice = lambda x: datetime.date.fromisoformat(x).strftime('%a %d %b %Y')
+EARLIER = {'13': ['04'], '24': ['13', '04']}
+
+def mid_list(rank100, earlier_vals):
+    """SUPREME order; numbers sharing a digit with any earlier same-day Maharani result go after all the others (w = 100)."""
+    dig = {x for v in earlier_vals for x in (v // 10, v % 10)}
+    keep = [n for n in rank100 if n // 10 not in dig and n % 10 not in dig]
+    rest = [n for n in rank100 if n // 10 in dig or n % 10 in dig]
+    return (keep + rest)[:40]
+
+def result_of(s, T, st):
+    """today's result of set s: saved state, the day's lists file, or the site (only after its close time)."""
+    if st.get(s) is not None: return st[s]
+    if T[s].get('result') is not None: return T[s]['result']
+    old = d.SITE_SETS; d.SITE_SETS = {s: old[s]}
+    try:
+        with contextlib.redirect_stdout(io.StringIO()): got = d.site_update(DAY)
+    except Exception as e: print('site read failed', s, e); got = {}
+    finally: d.SITE_SETS = old
+    return got.get(s)
+
+def tally():
+    """live record of every earlier mid-day list once its day is scored: mid list v the 1 AM SUPREME-40 list."""
+    A = json.load(open(SF)) if os.path.exists(SF) else {}; m = o = n = 0
+    for day, st in A.items():
+        lf = f'{d.LI}/{day}.json'
+        if day >= DAY or not os.path.exists(lf): continue
+        T = json.load(open(lf))
+        for s in ('13', '24'):
+            v = T[s].get('result')
+            if f'list{s}' not in st or v in (None, '**'): continue
+            n += 1; m += int(v) in st[f'list{s}']; o += int(v) in T[s]['list']
+    return m, o, n
+
+def mail(s, new, old, earlier, T):
+    name = d.NAMES[s]; added = sorted(set(new) - set(old)); dropped = sorted(set(old) - set(new))
+    cell = lambda v: f'<span style="background:#c8f0d2;border-radius:4px;padding:0 2px">{v:02d}</span>' if v in added else f'{v:02d}'
+    so = sorted(new); grid = '<br>'.join(' '.join(cell(v) for v in so[i:i + 8]) for i in range(0, 40, 8))
+    m, o, n = tally(); ev = ', '.join(f'{d.NAMES[e]} <b>{v:02d}</b>' for e, v in earlier)
+    html = (f'<div style="{F};background:#fff8e1;border-left:5px solid #f0b400;padding:8px 12px;font-size:13px">'
+            f'<b>Use this NEW list for Set {s} {name} today ({nice(DAY)})</b> instead of the 1 AM list. Today\'s earlier result(s): {ev}. '
+            f'Same-day rule: the later Maharani set tends to avoid those digits, so numbers sharing them are moved out. '
+            f'Fair test, last year: Maharani Day 49.1% → 54.9%, Maharani Night 51.6% → 54.4%. Not sure hits.</div>'
+            f'<h2 style="margin:20px 0 6px;padding:8px 12px;background:#7a1f5c;color:#fff;border-radius:6px;{F}">👑 MAHARANI MID-DAY – Set {s} {name} – NEW 40 for {nice(DAY)}</h2>'
+            f'<div style="display:inline-block;width:380px;border:1px solid #cdd6e4;border-radius:8px;{F}">'
+            f'<div style="background:#f6e9f2;padding:8px 12px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:15px">{s}. {name}</b>'
+            f' <span style="color:#777;font-size:12px">· after {T[s]["after"]} · {len(added)} numbers changed</span></div>'
+            f'<div style="font:bold 15px/1.75 Consolas,Menlo,monospace;letter-spacing:2px;padding:8px 12px">{grid}</div></div>'
+            f'<p style="{F};font-size:13px"><span style="background:#c8f0d2;padding:0 4px;border-radius:4px">Green</span> = new in, replacing these from the 1 AM list: '
+            f'<b>{" ".join(f"{v:02d}" for v in dropped) or "none"}</b>.</p>'
+            f'<p style="{F};font-size:12px;color:#555">Live record of the mid-day lists so far: <b>{m} of {n}</b> passed (the 1 AM lists on the same rounds: {o} of {n}).</p>')
+    text = f'Set {s} {name} NEW 40 for {DAY}: ' + ' '.join(f'{v:02d}' for v in so) + f'\nchanged in: {added}\nout: {dropped}'
+    subj = f'👑 MAHARANI MID-DAY – NEW list for Set {s} {name} – {nice(DAY)}'
+    if DRY: open(os.path.expanduser(f'~/.cache/maharani_mid_{s}.html'), 'w').write(html); print(subj); print(text); return True
+    import oma_mail; oma_mail.send(subj, html, text); print('MAHARANI MID-DAY email sent', s); return True
+
+def main():
+    lf = f'{d.LI}/{DAY}.json'
+    if not os.path.exists(lf): print('no lists for', DAY); return
+    T = json.load(open(lf)); A = json.load(open(SF)) if os.path.exists(SF) else {}; st = A.setdefault(DAY, {})
+    for s in ('13', '24'):
+        if st.get(f'sent{s}') or 'rank100' not in T[s]: continue
+        vals = []
+        for e in EARLIER[s]:
+            v = result_of(e, T, st)
+            if v is None: break                                   # earlier result not out yet
+            st[e] = v
+            if v != '**': vals.append((e, int(v)))
+        else:
+            if not vals: st[f'sent{s}'] = 'no earlier result today (closed) - 1 AM list stays'; continue
+            new = mid_list(T[s]['rank100'], [v for _, v in vals])
+            if mail(s, new, T[s]['list'], vals, T) and not DRY:
+                st[f'list{s}'] = new; st[f'sent{s}'] = datetime.datetime.now().isoformat()
+            continue
+        print(f'Set {s}: waiting for', [e for e in EARLIER[s] if st.get(e) is None])
+    if not DRY: json.dump(A, open(SF, 'w'), indent=1)
+
+if __name__ == '__main__':
+    print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M} maharani_mid {DAY}'); main()

@@ -151,6 +151,35 @@ def gun4sec(T, DATE, prev):
             f'= about 1.4 sets a day. Honest: 4 numbers can never carry 98% – that needs about 98 numbers. Live so far: <b>{h} of {m}</b>.{yl}</p>'
             f'<table cellspacing="6" style="border-collapse:separate"><tr>{cells}</tr></table>')
 
+def opensec(T, DATE, prev):
+    """💪 STRONG OPEN (user 2026-12-11 'on each set define the strong Open today' -> 'on mail'): per set the top OPEN digit of the
+    saved oc ranking, next 2, strong CLOSE 4 and weakest OPEN. Tested: top OPEN ~13% (chance 10%), CLOSE 4 ~41-42% (chance 40%)."""
+    import glob
+    h = m = 0
+    for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
+        if os.path.basename(f)[:10] >= DATE: continue
+        P = json.load(open(f))
+        for s in d.SETS:
+            r = P.get(s) or {}; v = r.get('result'); oc = r.get('oc')
+            if v in (None, '**') or not oc: continue
+            m += 1; h += int(v) // 10 == oc['open'][0]
+    yl = ''
+    pf = f'day24/lists/{prev}.json'
+    if os.path.exists(pf):
+        P = json.load(open(pf)); ok = [s for s in d.SETS if (P.get(s) or {}).get('oc') and P[s].get('result') not in (None, '**')]
+        w = [f'{s} ({int(P[s]["result"]):02d})' for s in ok if int(P[s]['result']) // 10 == P[s]['oc']['open'][0]]
+        if ok: yl = f' Yesterday: <b>{len(w)} of {len(ok)}</b>' + (f' – Set {", ".join(w)}' if w else '') + '.'
+    rows = ''.join(f'<tr><td>{s} {d.NAMES.get(s, "")}</td><td align="center" style="font:bold 18px Consolas,monospace;color:#0b6e2e">{oc["open"][0]}</td>'
+                   f'<td align="center">{oc["open"][1]}, {oc["open"][2]}</td><td align="center" style="font-family:Consolas,monospace">{" ".join(map(str, oc["close"][:4]))}</td>'
+                   f'<td align="center" style="color:#999">{oc["open"][-1]}</td></tr>'
+                   for s in d.SETS for oc in [(T.get(s) or {}).get('oc')] if oc)
+    return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#0b6e2e;color:#fff;border-radius:6px;{F}">💪 STRONG OPEN – 24 sets – for {nice(DATE)}</h2>'
+            f'<p style="{F};font-size:12px;color:#555;margin:2px 0">Per set: the strongest OPEN digit, the next 2, the strong CLOSE 4 and the weakest OPEN. '
+            f'Fair test, last year: strong OPEN right ~13% (chance 10%) = about 3 sets a day; top 3 OPEN ~33%; CLOSE 4 ~41-42% (chance 40%). '
+            f'Knowing the OPEN does not help pick the CLOSE (tested). Live so far: <b>{h} of {m}</b>.{yl}</p>'
+            f'<table border="1" cellpadding="4" style="border-collapse:collapse;border-color:#bbb;{F};font-size:13px">'
+            f'<tr style="background:#e6f4ea"><th>Set</th><th>💪 OPEN</th><th>Next 2</th><th>CLOSE 4</th><th>Weakest</th></tr>{rows}</table>')
+
 def build(DATE):
     T = json.load(open(f'day24/lists/{DATE}.json'))
     prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat(); pf = f'day24/lists/{prev}.json'; yl = yt = ''
@@ -167,13 +196,21 @@ def build(DATE):
             f'<b>GAPS-SUPREME-40 for {nice(DATE)}</b> – for every set, the numbers that FIRE-FLAME-FROM-30 and FIRE-FLAME-FROM-40 hold but '
             f'SUPREME-40 does not. <span style="background:#ffe1c4;border-radius:4px;padding:0 3px">Orange</span> = also in FFF-30; plain = FFF-40 only. '
             f'Honest test (54,709 past rounds): when SUPREME-40 missed, GAPS held the result 34.4% of the time vs 33.0% by chance – about chance, not sure hits.{yl}</div>'
-            + yt + gun4sec(T, DATE, prev) + get16sec(T, DATE) + strong10(T, DATE) + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
+            + yt + gun4sec(T, DATE, prev) + opensec(T, DATE, prev) + get16sec(T, DATE) + strong10(T, DATE) + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
             + cards)
     text = f'GAPS-SUPREME-40 for {DATE}\n' + '\n'.join(f'{s} {d.NAMES.get(s, "")}: ' + ' '.join(f'{v:02d}' for v in (gaps(T.get(s) or {})[0] or [])) for s in d.SETS)
-    return f'🔫 4 GUN BULLETS + 🛡️ ROBUST GET16 + 💎 STRONG 10 + 🕳️ GAPS – for {nice(DATE)}', html, text
+    return f'🔫 4 GUN BULLETS + 💪 STRONG OPEN + 🛡️ ROBUST GET16 + 💎 STRONG 10 + 🕳️ GAPS – for {nice(DATE)}', html, text
 
 if __name__ == '__main__':
-    DATE = sys.argv[1]; subj, html, text = build(DATE)
+    DATE = sys.argv[1]
+    if '--open' in sys.argv:                                         # one-off: only the STRONG OPEN section
+        T = json.load(open(f'day24/lists/{DATE}.json')); prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat()
+        html = opensec(T, DATE, prev); subj = f'💪 STRONG OPEN – 24 sets – for {nice(DATE)}'
+        text = subj + '\n' + '\n'.join(f'{s} {d.NAMES.get(s, "")}: OPEN {T[s]["oc"]["open"][0]}  next {T[s]["oc"]["open"][1]},{T[s]["oc"]["open"][2]}  CLOSE {" ".join(map(str, T[s]["oc"]["close"][:4]))}' for s in d.SETS if (T.get(s) or {}).get('oc'))
+        print(subj, len(html.encode()), 'bytes')
+        if '--dry' not in sys.argv: import oma_mail; oma_mail.send(subj, html, text); print('STRONG OPEN email sent')
+        sys.exit()
+    subj, html, text = build(DATE)
     print(subj, len(html.encode()), 'bytes')
     if '--dry' in sys.argv:
         open(os.path.expanduser('~/.cache/gaps_preview.html'), 'w').write(html); sys.exit()

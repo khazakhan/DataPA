@@ -4254,5 +4254,13 @@
 "ok": false,
 "made": "2026-12-10 01:00",
 "freq1": 85
+},
+"ll_diamond-night": {
+"name": "Diamond Night (lottoluck)",
+"pick": 90,
+"result": "37",
+"ok": false,
+"made": "2026-12-10 01:00",
+"freq1": 30
 }
 }

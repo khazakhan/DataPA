@@ -8,7 +8,10 @@ def get(url):
     for a in range(2):
         try:
             time.sleep(PAUSE); r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60)
-            if r.geturl().rstrip('/') != url.rstrip('/'): raise RuntimeError('redirect ' + r.geturl())
+            from urllib.parse import urlparse   # 2026-12-12: dpbossss.com -> same page on dpbosse.mobi is fine (mirror)
+            a, b = urlparse(url), urlparse(r.geturl())
+            if r.geturl().rstrip('/') != url.rstrip('/') and not (a.netloc == 'dpbossss.com' and b.netloc in ('dpbosse.mobi', 'www.dpbosse.mobi', 'dpbosss.media', 'www.dpbosss.media') and a.path == b.path):
+                raise RuntimeError('redirect ' + r.geturl())
             return r.read().decode('utf-8', 'ignore')
         except Exception as e:
             if a: raise

@@ -28,10 +28,13 @@ def result_of(s, T, st):
     if st.get(s) is not None: return st[s]
     if T[s].get('result') is not None: return T[s]['result']
     old = d.SITE_SETS; d.SITE_SETS = {s: old[s]}
+    buf = io.StringIO()
     try:
-        with contextlib.redirect_stdout(io.StringIO()): got = d.site_update(DAY)
+        with contextlib.redirect_stdout(buf): got = d.site_update(DAY)
     except Exception as e: print('site read failed', s, e); got = {}
     finally: d.SITE_SETS = old
+    w = [l for l in buf.getvalue().splitlines() if '⚠️' in l]          # 2026-12-12: site warnings were hidden -> 11 Dec Set 24 mail missed
+    if w: print('\n'.join(w)); open('day24/maharani_mid_problem.txt', 'a').write(f'{datetime.datetime.now():%Y-%m-%d %H:%M} ' + ' | '.join(w) + '\n')
     return got.get(s)
 
 def tally():

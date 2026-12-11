@@ -56,6 +56,14 @@ BACKUP = {'02': 'https://sattamatkajodi.com/record/sridevi-satta-jodi-chart.php'
           '14': 'https://sattamatkajodi.com/record/sridevi-night-chart.php', '15': 'https://sattamatkajodi.com/madhur-night-chart.php',
           '19': 'https://sattamatkajodi.com/record/milan-night-chart.php', '20': 'https://sattamatkajodi.com/record/rajdhani-night-chart.php',
           '21': 'https://sattamatkajodi.com/record/kalyan-night-chart.php', '23': 'https://sattamatkajodi.com/main-bazar-chart.php'}
+# 2026-12-12: dpbossss.com now redirects every chart to the same page on dpbosse.mobi (Set 13/24 mid-day mail missed 11 Dec).
+# A redirect is accepted ONLY to the same path on a known mirror; the 12-latest-results line-up check still guards every read.
+MIRRORS = {'dpbossss.com': {'dpbosse.mobi', 'www.dpbosse.mobi', 'dpbosss.media', 'www.dpbosss.media'}}   # user 2026-12-12: also dpbosss.media
+def same_page(url, got):
+    from urllib.parse import urlparse
+    a, b = urlparse(url), urlparse(got)
+    if got.rstrip('/') == url.rstrip('/'): return True
+    return b.netloc in MIRRORS.get(a.netloc, ()) and b.path.rstrip('/') == a.path.rstrip('/')
 def site_rows(slug):
     import urllib.request, html as H
     import time
@@ -66,7 +74,7 @@ def site_rows(slug):
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36',
                                                        'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9'})
             resp = urllib.request.urlopen(req, timeout=60)
-            if resp.geturl().rstrip('/') != url.rstrip('/'): raise RuntimeError(f'site sent a different page ({resp.geturl()})')   # redirect = blocked/moved
+            if not same_page(url, resp.geturl()): raise RuntimeError(f'site sent a different page ({resp.geturl()})')   # redirect = blocked/moved
             t = resp.read().decode('utf-8', 'ignore'); break
         except Exception:
             if attempt: raise

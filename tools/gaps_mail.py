@@ -54,10 +54,10 @@ def live():
 
 def table(P, prev):
     """Yesterday's 24 sets (user 2026-12-11 'send me daily this too'): where each result was - SUPREME-40, GAPS, or neither."""
-    rows = ''; sp = gp = nb = 0; pmm = pmn = 0; t10 = n10 = 0
+    rows = ''; sp = gp = nb = 0; pmm = pmn = 0; t10 = n10 = 0; g16 = n16 = b1 = 0
     for s in d.SETS:
         r = P.get(s) or {}; v = r.get('result'); G, f30 = gaps(r)
-        if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">closed / no result</td><td>-</td><td>-</td></tr>'; continue
+        if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">closed / no result</td><td>-</td><td>-</td><td>-</td></tr>'; continue
         v = int(v)
         if v in r['list']: sp += 1; w, bg = 'SUPREME-40', '#e3f6e3'
         elif G is not None and v in G: gp += 1; w, bg = '✅ <b>GAPS</b> (' + ('FFF-30' if v in f30 else 'FFF-40') + ')', '#fff1d6'
@@ -66,11 +66,12 @@ def table(P, prev):
         pm = '[' + ' '.join(f'<b style="color:#0a6b2b">{x:02d}</b>' if x in L else f'{x:02d}' for x in nbs) + f'] <b>{k}</b>'
         if v not in L: pmn += 1; pmm += k > 0
         s10 = r.get('rank100', [])[:10]; t10 += v in s10; n10 += 1
-        rows += f'<tr style="background:{bg}"><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td><b>{v:02d}</b></td><td>{w}</td><td>{pm}</td><td>{"💎 <b>PASS</b>" if v in s10 else "-"}</td></tr>'
+        if r.get('get16'): g16 += v in r['get16']; n16 += 1; b1 += v == r['get16'][0]
+        rows += f'<tr style="background:{bg}"><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td><b>{v:02d}</b></td><td>{w}</td><td>{pm}</td><td>{"💎 <b>PASS</b>" if v in s10 else "-"}</td><td>{("🛡️ <b>PASS</b>" if v in r["get16"] else "-") if r.get("get16") else ""}{" 🎯 <b>BULLET</b>" if r.get("get16") and v == r["get16"][0] else ""}</td></tr>'
     m, h, ch, days, first = live()
     return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">📊 Yesterday {nice(prev)} – SUPREME-40 {sp} · GAPS {gp} of {gp + nb} misses · neither {nb}</h2>'
-            f'<table border="1" cellpadding="5" style="{F};font-size:13px;border-collapse:collapse;border-color:#bbb"><tr style="background:#dfe8f5"><th>Set</th><th>Name</th><th>Result</th><th>Passed in</th><th>±1 Result Set</th><th>💎 STRONG 10</th></tr>{rows}</table>'
-            f'<p style="{F};font-size:12px;color:#555"><b>💎 STRONG 10 yesterday: {t10} of {n10} sets</b> (chance 10% = about {n10 / 10:.1f}).</p>'
+            f'<table border="1" cellpadding="5" style="{F};font-size:13px;border-collapse:collapse;border-color:#bbb"><tr style="background:#dfe8f5"><th>Set</th><th>Name</th><th>Result</th><th>Passed in</th><th>±1 Result Set</th><th>💎 STRONG 10</th><th>🛡️ GET16 / 🎯 BULLET</th></tr>{rows}</table>'
+            f'<p style="{F};font-size:12px;color:#555"><b>💎 STRONG 10 yesterday: {t10} of {n10} sets</b> (chance 10% = about {n10 / 10:.1f}).' + (f' <b>🛡️ ROBUST GET16 yesterday: {g16} of {n16} sets</b> (chance 16% = about {n16 * .16:.1f}); <b>🎯 BULLET: {b1}</b> (chance about {n16 / 100:.2f}).' if n16 else '') + '</p>'
             f'<p style="{F};font-size:12px;color:#555">±1 Result Set = [result−1 result+1]; <b style="color:#0a6b2b">green</b> = in SUPREME-40; number = how many. <b>±1 near misses: {pmm} of {pmn} misses</b> (a random 40 list shows about 64%).</p>'
             f'<p style="{F};font-size:12px;color:#555">Running GAPS record since {datetime.date.fromisoformat(first).strftime("%d %b") if first else "-"} ({days} day{"s" if days != 1 else ""}): SUPREME-40 missed {m} sets; GAPS held <b>{h}</b> of them – chance would give about {ch:.1f}. '
             f'Judge only over many days; one good or bad day means little.</p>')
@@ -97,6 +98,33 @@ def strong10(T, DATE):
             f'<p style="{F};font-size:12px;color:#555;margin:2px 0">The 10 strongest numbers of SUPREME-40 + GAPS. Fair test of 24 ways (54,709 past rounds): SUPREME-40\'s own top 10 was best, '
             f'12.08% vs 10% chance – adding GAPS/FFF never beat it. Live so far: <b>{h} of {m}</b> sets (chance about {m / 10:.1f}). About 1 set in 8 – not sure hits.</p>' + cell)
 
+def get16sec(T, DATE):
+    """🛡️ ROBUST GET16 + 🎯 BULLET (tools/get16.py, spl/get16_study.md)."""
+    import glob
+    h = m = bh = 0
+    for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
+        if os.path.basename(f)[:10] >= DATE: continue
+        P = json.load(open(f))
+        for s in d.SETS:
+            r = P.get(s) or {}; v = r.get('result')
+            if v in (None, '**') or not r.get('get16'): continue
+            m += 1; h += int(v) in r['get16']; bh += int(v) == r['get16'][0]
+    def num(v, vt): return f'<b style="color:#0a6b2b">{v:02d}</b>' if vt >= 8 else f'{v:02d}'
+    cell = ''
+    for s in d.SETS:
+        r = T.get(s) or {}
+        if not r.get('get16'): continue
+        g = r['get16']; vt = dict(zip(g, r.get('get16_votes', [0] * 16))); so = sorted(g)
+        cell += (f'<div style="display:inline-block;vertical-align:top;width:300px;margin:6px 8px 2px 0;border:1px solid #cdd6e4;border-radius:8px;{F}">'
+                 f'<div style="background:#e6f4ea;padding:6px 10px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:13px">{s}. {d.NAMES.get(s, "")}</b>'
+                 f' <span style="float:right;background:#1f3b63;color:#fff;border-radius:10px;padding:1px 8px;font-size:12px">🎯 BULLET <b style="font-size:14px">{g[0]:02d}</b></span></div>'
+                 f'<div style="font:bold 15px/1.7 Consolas,Menlo,monospace;letter-spacing:2px;padding:6px 10px">'
+                 + '<br>'.join(' '.join(num(v, vt[v]) for v in so[i:i + 8]) for i in (0, 8)) + '</div></div>')
+    return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1e6b3a;color:#fff;border-radius:6px;{F}">🛡️ ROBUST GET16 + 🎯 BULLET – 24 sets – for {nice(DATE)}</h2>'
+            f'<p style="{F};font-size:12px;color:#555;margin:2px 0">16 numbers from ALL our lists (SUPREME-40, its 4 team models, VOTE 40, FFF-30, FFF-40, MOST-FREQUENT-40, RECENT-40); '
+            f'<b style="color:#0a6b2b">green</b> = held by 8+ of the 10 lists. BULLET = the single strongest. Fair test, LAST YEAR (7,200 rounds never used to choose): '
+            f'GET16 19.74% vs 16% chance (about 4.7 sets a day), BULLET about 1.35% vs 1%. Live so far: <b>{h} of {m}</b> sets, BULLET {bh}. Not sure hits.</p>' + cell)
+
 def build(DATE):
     T = json.load(open(f'day24/lists/{DATE}.json'))
     prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat(); pf = f'day24/lists/{prev}.json'; yl = yt = ''
@@ -113,10 +141,10 @@ def build(DATE):
             f'<b>GAPS-SUPREME-40 for {nice(DATE)}</b> – for every set, the numbers that FIRE-FLAME-FROM-30 and FIRE-FLAME-FROM-40 hold but '
             f'SUPREME-40 does not. <span style="background:#ffe1c4;border-radius:4px;padding:0 3px">Orange</span> = also in FFF-30; plain = FFF-40 only. '
             f'Honest test (54,709 past rounds): when SUPREME-40 missed, GAPS held the result 34.4% of the time vs 33.0% by chance – about chance, not sure hits.{yl}</div>'
-            + yt + strong10(T, DATE) + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
+            + yt + get16sec(T, DATE) + strong10(T, DATE) + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
             + cards)
     text = f'GAPS-SUPREME-40 for {DATE}\n' + '\n'.join(f'{s} {d.NAMES.get(s, "")}: ' + ' '.join(f'{v:02d}' for v in (gaps(T.get(s) or {})[0] or [])) for s in d.SETS)
-    return f'🕳️ GAPS-SUPREME-40 + 💎 STRONG 10 – for {nice(DATE)}', html, text
+    return f'🛡️ ROBUST GET16 + 🎯 BULLET + 💎 STRONG 10 + 🕳️ GAPS-SUPREME-40 – for {nice(DATE)}', html, text
 
 if __name__ == '__main__':
     DATE = sys.argv[1]; subj, html, text = build(DATE)

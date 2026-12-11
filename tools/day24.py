@@ -168,7 +168,7 @@ def page_inputs(s):
         d = json.load(open(jf)); oc = d.get('oc_final2') or {}
         raw = [int(t) if re.fullmatch(r'\d\d', t) else None for t in toks]
         a = (d['vote40'], oc['open'], oc['close'], d['rep_rate'])
-        return s, (top40(raw, *a, n=100), topA(raw, *a, n=100), {'open': list(oc['open']), 'close': list(oc['close'])})   # full 1-100 order; the list = first 40; OPEN/CLOSE orders for FFF/GAPS (user 2026-12-11)
+        return s, (top40(raw, *a, n=100), topA(raw, *a, n=100), {'open': list(oc['open']), 'close': list(oc['close']), 'pool': [int(x) for x in d['vote40']], 'rate': float(d['rep_rate'])})   # pool/rate: GET16 (user 2026-12-11)   # full 1-100 order; the list = first 40; OPEN/CLOSE orders for FFF/GAPS (user 2026-12-11)
     finally:
         for x in (f, jf):
             if os.path.exists(x): os.remove(x)
@@ -183,6 +183,19 @@ def oc_fill(day):
         print(s_, 'orders added' if ok else 'NOT matched - skipped')
     json.dump(L, open(f'{LI}/{day}.json', 'w'), indent=0)
     subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
+def get16_fill(day):
+    """ROBUST GET16 + BULLET (user 2026-12-11, tools/get16.py): 16 numbers per set from all lists, saved as 'get16' (best first)
+    with each number's list votes; only for sets whose saved history matches the chart now."""
+    from get16 import get16
+    L = json.load(open(f'{LI}/{day}.json')); done = 0
+    for s_ in SETS:
+        r = L[s_]
+        if not (r.get('oc') or {}).get('pool') or 'rank100' not in r or r.get('n_results') != len(results(s_)): continue
+        toks = [t for rr in rows(s_) for t in rr]
+        while toks and not re.fullmatch(r'\d\d', toks[-1]): toks.pop()
+        raw = [int(t) if re.fullmatch(r'\d\d', t) else None for t in toks]
+        top, votes = get16(raw, r['oc'], r['rank100']); r['get16'] = top; r['get16_votes'] = [votes[x] for x in top]; done += 1
+    json.dump(L, open(f'{LI}/{day}.json', 'w'), indent=0); print(f'GET16 made for {done} of 24 sets ({day})')
 def freq40(s, n=None):
     """MOST-FREQUENT-40 (user 2026-12-06): the 40 numbers drawn most often in set s's results so far (first n) - the plain yardstick
     SUPREME-40 and Team A must beat (all-history test: 41.27% v 40% random)."""
@@ -193,6 +206,8 @@ def make(day):
     out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0][:40], 'listA': L[s][1][:40], 'rank100': L[s][0], 'rankA100': L[s][1], 'listF': freq40(s), 'oc': L[s][2]} for s in SETS}
     out['_made_at'] = datetime.datetime.now().strftime('%d %b %Y %H:%M')
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
+    try: get16_fill(day)
+    except Exception as e: print('GET16 not made:', e)
     make_extra(day)
     subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
     print(f'## SUPREME-40 lists for day {day} (next result of each set)\n\n| Set | after | 40 numbers (ascending) |\n|---|---|---|')
@@ -540,5 +555,6 @@ if __name__ == '__main__':
     elif a[0] == 'showA': show(a[1] if len(a) > 1 else today, 'A')
     elif a[0] == 'make': make(a[1] if len(a) > 1 else today)
     elif a[0] == 'ocfill': oc_fill(a[1] if len(a) > 1 else today)
+    elif a[0] == 'get16': get16_fill(a[1] if len(a) > 1 else today)
     elif a[0] == 'score':
         score(a[1], ' '.join(a[2:]))

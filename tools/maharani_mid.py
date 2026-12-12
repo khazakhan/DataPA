@@ -2,7 +2,7 @@
 Same-day family rule (tools/sameday_sup40_test.py, spl/sameday_sup40_test.md): later Maharani sets avoid the digits of the
 earlier same-day Maharani results.  SUPREME-40 order with numbers sharing a digit pushed down (w chosen on older years):
 LAST YEAR Set 13 Maharani Day 49.14% -> 54.86%, Set 24 Maharani Night 51.57% -> 54.42%.  Never sure hits.
-Run every 10 minutes 14:15-21:55 (day24-maharani.timer):
+Runs TWICE a day, one site visit each (user 2026-12-12 'only one time you go to this website'): 14:40 and 19:50 (day24-maharani.timer):
   * Maharani (04) result out  -> new Set 13 list (avoid 04's digits) emailed before Maharani Day opens (5:10 PM)
   * Maharani Day (13) result out -> new Set 24 list (avoid 13's + 04's digits) emailed before Maharani Night opens (10:10 PM)
 Reads the sites only (never writes results into the day's lists; the 1 AM run scores as usual).  State: day24/maharani_mid.json
@@ -27,7 +27,7 @@ def result_of(s, T, st):
     """today's result of set s: saved state, the day's lists file, or the site (only after its close time)."""
     if st.get(s) is not None: return st[s]
     if T[s].get('result') is not None: return T[s]['result']
-    old = d.SITE_SETS; d.SITE_SETS = {s: old[s]}
+    old = d.SITE_SETS; d.SITE_SETS = {s: old[s]}; d.ONE_READ = True   # one visit per page (user 2026-12-12)
     buf = io.StringIO()
     try:
         with contextlib.redirect_stdout(buf): got = d.site_update(DAY)

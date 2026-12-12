@@ -58,26 +58,27 @@ BACKUP = {'02': 'https://sattamatkajodi.com/record/sridevi-satta-jodi-chart.php'
           '21': 'https://sattamatkajodi.com/record/kalyan-night-chart.php', '23': 'https://sattamatkajodi.com/main-bazar-chart.php'}
 # 2026-12-12: dpbossss.com now redirects every chart to the same page on dpbosse.mobi (Set 13/24 mid-day mail missed 11 Dec).
 # A redirect is accepted ONLY to the same path on a known mirror; the 12-latest-results line-up check still guards every read.
-MIRRORS = {'dpbossss.com': {'dpbosse.mobi', 'www.dpbosse.mobi', 'dpbosss.media', 'www.dpbosss.media'}}   # user 2026-12-12: also dpbosss.media
+# mirrors: tools/dpcache.py accepts any dpboss* host for the same page (dpbosse.mobi, dpbosss.media, dpbossme.com ...)
 def same_page(url, got):
-    from urllib.parse import urlparse
-    a, b = urlparse(url), urlparse(got)
-    if got.rstrip('/') == url.rstrip('/'): return True
-    return b.netloc in MIRRORS.get(a.netloc, ()) and b.path.rstrip('/') == a.path.rstrip('/')
+    import dpcache                                                  # any dpboss* mirror, same page path (user 2026-12-12: dpbossme.com too)
+    return dpcache.same_page(url, got)
+import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ONE_READ = False   # True (Maharani mid-day): each page once, no second try (user 2026-12-12)
 def site_rows(slug):
     import urllib.request, html as H
     import time
     url = slug if slug.startswith('http') else SITE.format(slug)
-    for attempt in range(2):                                        # one retry after a refusal / network hiccup, then give up
+    import dpcache; t = dpcache.cached(url)                         # one visit per dpboss page per email run (user 2026-12-12)
+    for attempt in range(0 if t else (1 if ONE_READ else 2)):                                        # one retry after a refusal / network hiccup, then give up
         try:
             time.sleep(1.0)                                         # be gentle with the sites
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36',
                                                        'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9'})
             resp = urllib.request.urlopen(req, timeout=60)
             if not same_page(url, resp.geturl()): raise RuntimeError(f'site sent a different page ({resp.geturl()})')   # redirect = blocked/moved
-            t = resp.read().decode('utf-8', 'ignore'); break
+            t = resp.read().decode('utf-8', 'ignore'); dpcache.store(url, t); break
         except Exception:
-            if attempt: raise
+            if attempt or ONE_READ: raise
             time.sleep(20)
     t = re.sub(r'<script.*?</script>|<style.*?</style>', '', t, flags=re.S | re.I); R = []
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', t, flags=re.S | re.I):
@@ -102,7 +103,8 @@ def site_update(day):
         if s in last and (now - datetime.datetime.fromisoformat(last[s])).total_seconds() < 15 * 60: continue   # at most every 15 min
         last[s] = now.isoformat(); json.dump(last, open(lf, 'w'))
         mine = results(s)[:r['n_results']]; key = mine[-12:]; why = []; nxt = None
-        for src in ([BACKUP[s]] * 2 + [slug] * 2) if s in BACKUP else [slug] * 3:   # backup first (spares dpbossss); re-read a page that serves another chart
+        srcs = (([BACKUP[s]] if s in BACKUP else []) + [slug]) if ONE_READ else (([BACKUP[s]] * 2 + [slug] * 2) if s in BACKUP else [slug] * 3)
+        for src in srcs:   # backup first (spares dpbossss); re-read a page that serves another chart
             try: cells = [v for row in site_rows(src) for v in row]
             except Exception as e: why.append(f'{src.split("/")[-1]}: {e}'); continue
             pos = [i for i, v in enumerate(cells) if re.fullmatch(r'\d\d', v)]; site = [cells[i] for i in pos]

@@ -5,14 +5,14 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36', 'Accept': 'text/html', 'Accept-Language': 'en-US,en;q=0.9'}
 PAUSE = 2.5
 def get(url):
+    sys.path.insert(0, os.path.abspath('tools'))                # cwd = project folder (chdir at the top)
+    import dpcache; c = dpcache.cached(url)                  # one visit per dpboss page per email run (user 2026-12-12)
+    if c: return c
     for a in range(2):
         try:
             time.sleep(PAUSE); r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60)
-            from urllib.parse import urlparse   # 2026-12-12: dpbossss.com -> same page on dpbosse.mobi is fine (mirror)
-            a, b = urlparse(url), urlparse(r.geturl())
-            if r.geturl().rstrip('/') != url.rstrip('/') and not (a.netloc == 'dpbossss.com' and b.netloc in ('dpbosse.mobi', 'www.dpbosse.mobi', 'dpbosss.media', 'www.dpbosss.media') and a.path == b.path):
-                raise RuntimeError('redirect ' + r.geturl())
-            return r.read().decode('utf-8', 'ignore')
+            if not dpcache.same_page(url, r.geturl()): raise RuntimeError('redirect ' + r.geturl())   # dpboss* mirror, same page = fine
+            t = r.read().decode('utf-8', 'ignore'); dpcache.store(url, t); return t
         except Exception as e:
             if a: raise
             time.sleep(30)

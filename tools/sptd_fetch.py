@@ -5,9 +5,13 @@ import sys, os, re, time, html as H, urllib.request
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'}
 def get(url):
+    sys.path.insert(0, os.path.abspath('tools'))                # cwd = project folder (chdir at the top)
+    import dpcache; c = dpcache.cached(url)                  # one visit per dpboss page per email run (user 2026-12-12)
+    if c: return c
     for a in range(2):
         try:
-            time.sleep(2.5); return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read().decode('utf-8', 'ignore')
+            time.sleep(2.5); t = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read().decode('utf-8', 'ignore')
+            dpcache.store(url, t); return t
         except Exception:
             if a: raise
             time.sleep(30)

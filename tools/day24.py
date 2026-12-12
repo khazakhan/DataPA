@@ -211,6 +211,21 @@ def freq40(s, n=None):
     SUPREME-40 and Team A must beat (all-history test: 41.27% v 40% random)."""
     h = [int(v) for v in results(s)[:n]]
     return [int(v) for v in np.argsort(-np.bincount(h, minlength=100), kind='stable')[:40]]
+def old_fill(day):
+    """2026-12-13: DEEP SUPREME-40 went live; the OLD model's list is kept as 'listOld' (same inputs) for a live side-by-side count."""
+    import supreme10 as s10
+    T = json.load(open(f'{LI}/{day}.json')); M = pickle.load(open('tools/supreme40_model_old.pkl', 'rb'))
+    for s in SETS:
+        r = T[s]; oc = r.get('oc')
+        if not oc: continue
+        raw, c = [], 0
+        for t in (t for row in rows(s) for t in row):
+            if c == r['n_results']: break
+            raw.append(int(t) if re.fullmatch(r'\d\d', t) else None); c += bool(re.fullmatch(r'\d\d', t))
+        keep = s10._M40; s10._M40 = M
+        try: r['listOld'] = s10.top40(raw, oc['pool'], oc['open'], oc['close'], oc['rate'], n=40)
+        finally: s10._M40 = keep
+    json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0)
 def make(day):
     with ThreadPoolExecutor(4) as ex: L = dict(ex.map(page_inputs, SETS))
     out = {s: {'after': results(s)[-1], 'n_results': len(results(s)), 'list': L[s][0][:40], 'listA': L[s][1][:40], 'rank100': L[s][0], 'rankA100': L[s][1], 'listF': freq40(s), 'oc': L[s][2]} for s in SETS}
@@ -218,6 +233,8 @@ def make(day):
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
     try: get16_fill(day)
     except Exception as e: print('GET16 not made:', e)
+    try: old_fill(day)
+    except Exception as e: print('old SUPREME-40 list not made:', e)
     make_extra(day)
     subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
     print(f'## SUPREME-40 lists for day {day} (next result of each set)\n\n| Set | after | 40 numbers (ascending) |\n|---|---|---|')
@@ -592,5 +609,6 @@ if __name__ == '__main__':
     elif a[0] == 'make': make(a[1] if len(a) > 1 else today)
     elif a[0] == 'ocfill': oc_fill(a[1] if len(a) > 1 else today)
     elif a[0] == 'get16': get16_fill(a[1] if len(a) > 1 else today)
+    elif a[0] == 'oldfill': old_fill(a[1] if len(a) > 1 else today)
     elif a[0] == 'score':
         score(a[1], ' '.join(a[2:]))

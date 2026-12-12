@@ -72,6 +72,8 @@ def top40(raw, pool, o, c, rate, n=40):
         _M40 = pickle.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'supreme40_model.pkl'), 'rb'))
     h = [v for v in raw if v is not None]
     F = np.hstack([feats(h, pool, o, c, rate), efeats(raw, len(raw))])
+    if isinstance(_M40, dict) and _M40.get('deep'):   # 2026-12-13 DEEP team: + efeats2 + efeats3 (tools/sup40_deep_test.py, z +3.16)
+        F = np.hstack([F, efeats2(raw, len(raw)), efeats3(raw, len(raw))])
     if isinstance(_M40, dict):   # 2026-11-30: slow-learn A + bag-3 C average (tools/sup40_angles.py, prove z +2.31)
         p = (_M40['A'].predict_proba(F)[:, 1] / _M40['ma'] +
              np.mean([m.predict_proba(F)[:, 1] for m in _M40['C']], 0) / _M40['mc'])

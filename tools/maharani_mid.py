@@ -72,7 +72,17 @@ def mail(s, new, old, earlier, T):
     if DRY: open(os.path.expanduser(f'~/.cache/maharani_mid_{s}.html'), 'w').write(html); print(subj); print(text); return True
     import oma_mail; oma_mail.send(subj, html, text); print('MAHARANI MID-DAY email sent', s); return True
 
+def net_ready(tries=12):
+    """2026-12-12: run right after wake-up had no internet yet (name resolution failed) -> Set 24 mail missed.  Wait up to 3 minutes
+    for DNS before the ONE site visit (a DNS check is not a visit)."""
+    import socket, time
+    for t in range(tries):
+        try: socket.getaddrinfo('dpbossss.com', 443); return True
+        except OSError: time.sleep(15)
+    print('no internet after 3 minutes - no site visit'); return False
+
 def main():
+    if not net_ready(): return
     lf = f'{d.LI}/{DAY}.json'
     if not os.path.exists(lf): print('no lists for', DAY); return
     T = json.load(open(lf)); A = json.load(open(SF)) if os.path.exists(SF) else {}; st = A.setdefault(DAY, {})

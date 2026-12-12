@@ -1,73 +1,73 @@
 {
 "dp_central-mumbai": {
-"n": 1047,
-"open": 3,
+"n": 1048,
+"open": 4,
 "close": 1,
-"made": "2026-12-11",
-"after": 74
+"made": "2026-12-12",
+"after": 25
 },
 "dp_milan-bazar-night": {
-"n": 2109,
+"n": 2110,
 "open": 0,
-"close": 2,
-"made": "2026-12-11",
-"after": 87
+"close": 4,
+"made": "2026-12-12",
+"after": 92
 },
 "dp_night-janta": {
-"n": 802,
-"open": 0,
-"close": 0,
-"made": "2026-12-11",
-"after": 69
+"n": 803,
+"open": 1,
+"close": 7,
+"made": "2026-12-12",
+"after": 32
 },
 "dp_old-main-mumbai": {
-"n": 1867,
+"n": 1868,
 "open": 9,
 "close": 0,
-"made": "2026-12-11",
-"after": 13
-},
-"dp_bombay-day": {
-"n": 2079,
-"open": 9,
-"close": 0,
-"made": "2026-12-11",
-"after": 0
-},
-"dp_worli-mumbai-day": {
-"n": 2787,
-"open": 2,
-"close": 2,
-"made": "2026-12-11",
+"made": "2026-12-12",
 "after": 36
 },
-"dp_kamal-morning": {
-"n": 1479,
-"open": 4,
+"dp_bombay-day": {
+"n": 2080,
+"open": 6,
 "close": 0,
-"made": "2026-12-11",
-"after": 58
+"made": "2026-12-12",
+"after": 22
+},
+"dp_worli-mumbai-day": {
+"n": 2788,
+"open": 7,
+"close": 0,
+"made": "2026-12-12",
+"after": 92
+},
+"dp_kamal-morning": {
+"n": 1480,
+"open": 6,
+"close": 9,
+"made": "2026-12-12",
+"after": 20
 },
 "dp_mangal-day": {
-"n": 1018,
-"open": 9,
+"n": 1019,
+"open": 4,
 "close": 0,
-"made": "2026-12-11",
-"after": 57
+"made": "2026-12-12",
+"after": 89
 },
 "dp_kamal-day": {
-"n": 1487,
+"n": 1488,
 "open": 1,
-"close": 5,
-"made": "2026-12-11",
-"after": 28
+"close": 0,
+"made": "2026-12-12",
+"after": 96
 },
 "dp_lucky-day": {
-"n": 842,
-"open": 3,
+"n": 843,
+"open": 1,
 "close": 1,
-"made": "2026-12-11",
-"after": 45
+"made": "2026-12-12",
+"after": 36
 },
 "log": [
 [
@@ -306,6 +306,76 @@
 "dp_lucky-day",
 45,
 0,
+0
+],
+[
+"2026-12-12",
+"dp_central-mumbai",
+25,
+0,
+0
+],
+[
+"2026-12-12",
+"dp_milan-bazar-night",
+92,
+0,
+1
+],
+[
+"2026-12-12",
+"dp_night-janta",
+32,
+0,
+0
+],
+[
+"2026-12-12",
+"dp_old-main-mumbai",
+36,
+0,
+0
+],
+[
+"2026-12-12",
+"dp_bombay-day",
+22,
+0,
+0
+],
+[
+"2026-12-12",
+"dp_worli-mumbai-day",
+92,
+0,
+1
+],
+[
+"2026-12-12",
+"dp_kamal-morning",
+20,
+0,
+1
+],
+[
+"2026-12-12",
+"dp_mangal-day",
+89,
+0,
+0
+],
+[
+"2026-12-12",
+"dp_kamal-day",
+96,
+0,
+0
+],
+[
+"2026-12-12",
+"dp_lucky-day",
+36,
+1,
 0
 ]
 ]

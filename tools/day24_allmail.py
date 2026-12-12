@@ -88,7 +88,30 @@ CHK = _check(); bad = [c for c in CHK if not c[1]]
 box = ('<div style="font-family:Arial,sans-serif;border:2px solid ' + ('#0a8a2a' if not bad else '#c00') + ';padding:8px;margin:8px 0;background:' + ('#eefbea' if not bad else '#fdecec') + '">'
        + f'<b>{"✅ COMPLETENESS CHECK: everything is included" if not bad else "⚠️ COMPLETENESS CHECK: " + str(len(bad)) + " item(s) missing – see ❌"}</b><br>'
        + '<br>'.join(f'{"✅" if ok else "❌"} {nm}' + (f' ({info})' if info else '') for nm, ok, info in CHK) + '</div>')
-html = box + html
+def _deep_box():                                                           # 2026-12-13: DEEP SUPREME-40 live from the 14 Dec lists
+    import json as _js, glob as _gl, os as _os
+    tot = [0, 0, 0]; today = None
+    for _f in sorted(_gl.glob('day24/lists/20??-??-??.json')):
+        _d = _os.path.basename(_f)[:10]
+        if _d > DAY or _d < '2026-12-14': continue                      # DEEP made the lists from 14 Dec
+        _T = _js.load(open(_f)); c = [0, 0, 0]
+        for _s in [f'{k:02d}' for k in range(1, 25)]:
+            _r = _T.get(_s) or {}; _v = _r.get('result')
+            if _v in (None, '**') or 'listOld' not in _r: continue
+            c[0] += int(_v) in _r['list']; c[1] += int(_v) in _r['listOld']; c[2] += 1
+        if c[2]: tot = [a + b for a, b in zip(tot, c)]
+        if _d == DAY: today = c
+    if not tot[2]: return '', ''
+    t = today if today and today[2] else [0, 0, 0]
+    h = ('<div style="font-family:Arial,sans-serif;background:#eef6ff;border-left:5px solid #1f6feb;padding:8px 12px;margin:6px 0;font-size:13px">'
+         f'🧠 <b>DEEP SUPREME-40</b> (live from the lists for Mon 14 Dec 2026 – the same 4-model team with 23 extra chart features; fair test 44.72% → 45.34%). '
+         f'<b>{nice(DAY)}: DEEP {t[0]} of {t[2]}</b> · old SUPREME-40 would have {t[1]} of {t[2]}. '
+         f'<b>Live total: DEEP {tot[0]} · old {tot[1]} of {tot[2]}</b>. Expected gain is small (~+0.15 a day) – not sure hits.</div>')
+    return h, f' | DEEP {t[0]} v old {t[1]}' if t[2] else ''
+try: _dh, _ds = _deep_box()
+except Exception as e: _dh, _ds = '', ''
+if _ds: subject = subject.replace(' | lists + sheets', _ds + ' | lists + sheets', 1)
+html = box + _dh + html
 text = ('COMPLETENESS CHECK: ' + ('everything is included' if not bad else f'{len(bad)} item(s) missing') + '\n' + '\n'.join(f'{"OK " if ok else "MISSING "} {nm} {info}' for nm, ok, info in CHK) + '\n\n') + text
 if bad: subject = '⚠️ INCOMPLETE ' + subject
 print('completeness:', 'ALL OK' if not bad else 'MISSING: ' + '; '.join(c[0] for c in bad))

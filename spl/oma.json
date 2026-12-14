@@ -7,11 +7,11 @@
 "after": 25
 },
 "dp_milan-bazar-night": {
-"n": 2110,
-"open": 0,
-"close": 4,
-"made": "2026-12-12",
-"after": 92
+"n": 2111,
+"open": 6,
+"close": 0,
+"made": "2026-12-13",
+"after": 87
 },
 "dp_night-janta": {
 "n": 803,
@@ -21,53 +21,53 @@
 "after": 32
 },
 "dp_old-main-mumbai": {
-"n": 1868,
-"open": 9,
-"close": 0,
-"made": "2026-12-12",
-"after": 36
+"n": 1869,
+"open": 2,
+"close": 1,
+"made": "2026-12-13",
+"after": 40
 },
 "dp_bombay-day": {
-"n": 2080,
-"open": 6,
+"n": 2081,
+"open": 8,
 "close": 0,
-"made": "2026-12-12",
-"after": 22
+"made": "2026-12-13",
+"after": 97
 },
 "dp_worli-mumbai-day": {
-"n": 2788,
-"open": 7,
-"close": 0,
-"made": "2026-12-12",
-"after": 92
+"n": 2789,
+"open": 8,
+"close": 2,
+"made": "2026-12-13",
+"after": 57
 },
 "dp_kamal-morning": {
-"n": 1480,
-"open": 6,
-"close": 9,
-"made": "2026-12-12",
-"after": 20
+"n": 1481,
+"open": 8,
+"close": 0,
+"made": "2026-12-13",
+"after": 69
 },
 "dp_mangal-day": {
-"n": 1019,
-"open": 4,
-"close": 0,
-"made": "2026-12-12",
-"after": 89
+"n": 1020,
+"open": 9,
+"close": 6,
+"made": "2026-12-13",
+"after": 70
 },
 "dp_kamal-day": {
-"n": 1488,
+"n": 1489,
 "open": 1,
 "close": 0,
-"made": "2026-12-12",
-"after": 96
+"made": "2026-12-13",
+"after": 42
 },
 "dp_lucky-day": {
-"n": 843,
+"n": 844,
 "open": 1,
 "close": 1,
-"made": "2026-12-12",
-"after": 36
+"made": "2026-12-13",
+"after": 45
 },
 "log": [
 [
@@ -376,6 +376,62 @@
 "dp_lucky-day",
 36,
 1,
+0
+],
+[
+"2026-12-13",
+"dp_milan-bazar-night",
+87,
+0,
+0
+],
+[
+"2026-12-13",
+"dp_old-main-mumbai",
+40,
+0,
+1
+],
+[
+"2026-12-13",
+"dp_bombay-day",
+97,
+0,
+0
+],
+[
+"2026-12-13",
+"dp_worli-mumbai-day",
+57,
+0,
+0
+],
+[
+"2026-12-13",
+"dp_kamal-morning",
+69,
+1,
+1
+],
+[
+"2026-12-13",
+"dp_mangal-day",
+70,
+0,
+1
+],
+[
+"2026-12-13",
+"dp_kamal-day",
+42,
+0,
+0
+],
+[
+"2026-12-13",
+"dp_lucky-day",
+45,
+0,
 0
 ]
 ]

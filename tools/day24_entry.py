@@ -9,6 +9,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 DAY = sys.argv[1]; DRY = '--dry' in sys.argv; SAMPLE = '--sample' in sys.argv; RES = '--results' in sys.argv
 import hashlib
+SUPL = lambda x: 'SUPREME-40 (DEEP)' if str(x) >= '2026-12-14' else 'SUPREME-40'   # user 2026-12-14: label the DEEP lists in every email
 nice = datetime.date.fromisoformat(DAY).strftime('%A %d %b %Y')
 T = json.load(open(f'day24/lists/{DAY}.json')); ORDER = json.load(open('day24/app_order.json'))
 rows = [(i + 1, o['app_name'], o['close'] or '-', ' '.join(f'{v:02d}' for v in sorted(T[o['set']]['list'])), o['set']) for i, o in enumerate(ORDER)]
@@ -21,7 +22,7 @@ made = T.get('_made_at') or datetime.datetime.fromtimestamp(os.path.getmtime(f'd
 mk = os.popen(f'git log -1 --format=%cd --date=format:"%d %b %Y %H:%M" -- day24/lists/{DAY}.json').read().strip() if RES else ''
 fp = hashlib.sha256(json.dumps({s: sorted(T[s]['list']) for s in sorted(T) if s.isdigit()}).encode()).hexdigest()[:16].upper()
 npass = sum(outcome(o['set'])[1] == 'PASS' for o in ORDER); nscored = sum(outcome(o['set'])[1] in ('PASS', 'MISS') for o in ORDER)
-title = (f"DAY-24 RESULT SHEET – {nice}: {npass} of {nscored} passed" if RES else f"DAY-24 ENTRY SHEET – {nice}") + (' (SAMPLE)' if SAMPLE else '')
+title = (f"DAY-24 RESULT SHEET – {SUPL(DAY)} – {nice}: {npass} of {nscored} passed" if RES else f"DAY-24 ENTRY SHEET – {SUPL(DAY)} – {nice}") + (' (SAMPLE)' if SAMPLE else '')
 EXPLAIN = [('What this is', 'A daily prediction sheet for 24 games. For each game, 40 numbers (out of 00-99) are predicted for that day\'s result.'),
            ('What is checked', 'Each game\'s result is shown as panna-JODI-panna, e.g. 566-79-450. Only the middle two digits, the JODI (here 79), are checked.'),
            ('PASS / MISS', 'A game PASSES when its JODI is one of its 40 numbers (highlighted green in the row); otherwise MISS. Target: 18 or more PASS out of 24 in one day.'),

@@ -8,6 +8,7 @@ import os, sys, json, datetime
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, 'tools')
 import importlib.util as _u
 _sp = _u.spec_from_file_location('day24', 'tools/day24.py'); d = _u.module_from_spec(_sp); _a = sys.argv; sys.argv = ['x']; _sp.loader.exec_module(d); sys.argv = _a
+SUPL = lambda x: 'SUPREME-40 (DEEP)' if str(x) >= '2026-12-14' else 'SUPREME-40'   # user 2026-12-14: label the DEEP lists in every email
 F = 'font-family:Arial,sans-serif'
 nice = lambda x: datetime.date.fromisoformat(x).strftime('%a %d %b %Y')
 
@@ -24,12 +25,12 @@ def card(s, name, r):
     if G is None: body, sub = '<span style="color:#777">orders not saved for this list</span>', ''
     else:
         cell = lambda v: (f'<span style="background:#ffe1c4;border-radius:4px;padding:0 2px">{v:02d}</span>' if v in f30 else f'{v:02d}')
-        body = '<br>'.join(' '.join(cell(v) for v in G[i:i + 8]) for i in range(0, len(G), 8)) or '<span style="color:#777">none – SUPREME-40 already holds every FFF number</span>'
+        body = '<br>'.join(' '.join(cell(v) for v in G[i:i + 8]) for i in range(0, len(G), 8)) or f'<span style="color:#777">none – {SUPL(DATE)} already holds every FFF number</span>'
         sub = f'{len(G)} gap numbers · {sum(v in f30 for v in G)} from FFF-30'
     res = r.get('result'); badge = ''
     if res not in (None, '**') and G is not None:
         v = int(res); ins = v in r['list']; ing = v in G
-        txt, c, bg = ((f'{v:02d} in SUPREME-40', '#0a6b2b', '#d9f5e1') if ins else (f'{v:02d} ✅ in GAPS', '#0a6b2b', '#d9f5e1') if ing else (f'{v:02d} ❌ in neither', '#9b1c1c', '#fde2e2'))
+        txt, c, bg = ((f'{v:02d} in {SUPL(DATE)}', '#0a6b2b', '#d9f5e1') if ins else (f'{v:02d} ✅ in GAPS', '#0a6b2b', '#d9f5e1') if ing else (f'{v:02d} ❌ in neither', '#9b1c1c', '#fde2e2'))
         badge = f'<div style="margin:0 0 4px"><span style="background:{bg};color:{c};padding:2px 8px;border-radius:12px;font-weight:bold;font-size:12px">{txt}</span></div>'
     return (f'<div style="display:inline-block;vertical-align:top;width:360px;margin:8px 10px 2px 0">'
             f'<table cellpadding="0" cellspacing="0" style="{F};width:100%;border:1px solid #cdd6e4;border-radius:8px;border-collapse:separate">'
@@ -59,7 +60,7 @@ def table(P, prev):
         r = P.get(s) or {}; v = r.get('result'); G, f30 = gaps(r)
         if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">closed / no result</td><td>-</td><td>-</td><td>-</td></tr>'; continue
         v = int(v)
-        if v in r['list']: sp += 1; w, bg = 'SUPREME-40', '#e3f6e3'
+        if v in r['list']: sp += 1; w, bg = SUPL(prev), '#e3f6e3'
         elif G is not None and v in G: gp += 1; w, bg = '✅ <b>GAPS</b> (' + ('FFF-30' if v in f30 else 'FFF-40') + ')', '#fff1d6'
         else: nb += 1; w, bg = '❌ neither', '#fbe4e4'
         L = set(r['list']); nbs = [x for x in (v - 1, v + 1) if 0 <= x <= 99]; k = sum(x in L for x in nbs)
@@ -69,10 +70,10 @@ def table(P, prev):
         if r.get('get16'): g16 += v in r['get16']; n16 += 1; b1 += v == r['get16'][0]
         rows += f'<tr style="background:{bg}"><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td><b>{v:02d}</b></td><td>{w}</td><td>{pm}</td><td>{"💎 <b>PASS</b>" if v in s10 else "-"}</td><td>{("🛡️ <b>PASS</b>" if v in r["get16"] else "-") if r.get("get16") else ""}{" 🎯 <b>BULLET</b>" if r.get("get16") and v == r["get16"][0] else ""}</td></tr>'
     m, h, ch, days, first = live()
-    return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">📊 Yesterday {nice(prev)} – SUPREME-40 {sp} · GAPS {gp} of {gp + nb} misses · neither {nb}</h2>'
+    return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">📊 Yesterday {nice(prev)} – {SUPL(prev)} {sp} · GAPS {gp} of {gp + nb} misses · neither {nb}</h2>'
             f'<table border="1" cellpadding="5" style="{F};font-size:13px;border-collapse:collapse;border-color:#bbb"><tr style="background:#dfe8f5"><th>Set</th><th>Name</th><th>Result</th><th>Passed in</th><th>±1 Result Set</th><th>💎 STRONG 10</th><th>🛡️ GET16 / 🎯 BULLET</th></tr>{rows}</table>'
             f'<p style="{F};font-size:12px;color:#555"><b>💎 STRONG 10 yesterday: {t10} of {n10} sets</b> (chance 10% = about {n10 / 10:.1f}).' + (f' <b>🛡️ ROBUST GET16 yesterday: {g16} of {n16} sets</b> (chance 16% = about {n16 * .16:.1f}); <b>🎯 BULLET: {b1}</b> (chance about {n16 / 100:.2f}).' if n16 else '') + '</p>'
-            f'<p style="{F};font-size:12px;color:#555">±1 Result Set = [result−1 result+1]; <b style="color:#0a6b2b">green</b> = in SUPREME-40; number = how many. <b>±1 near misses: {pmm} of {pmn} misses</b> (a random 40 list shows about 64%).</p>'
+            f'<p style="{F};font-size:12px;color:#555">±1 Result Set = [result−1 result+1]; <b style="color:#0a6b2b">green</b> = in {SUPL(prev)}; number = how many. <b>±1 near misses: {pmm} of {pmn} misses</b> (a random 40 list shows about 64%).</p>'
             f'<p style="{F};font-size:12px;color:#555">Running GAPS record since {datetime.date.fromisoformat(first).strftime("%d %b") if first else "-"} ({days} day{"s" if days != 1 else ""}): SUPREME-40 missed {m} sets; GAPS held <b>{h}</b> of them – chance would give about {ch:.1f}. '
             f'Judge only over many days; one good or bad day means little.</p>')
 
@@ -189,12 +190,12 @@ def build(DATE):
             r = P.get(s) or {}; v = r.get('result'); G, _ = gaps(r)
             if G is None or v in (None, '**') or int(v) in r['list']: continue
             m += 1; h += int(v) in G
-        if m: yl = f' <b>Yesterday ({nice(prev)}): SUPREME-40 missed {m} sets; GAPS held {h} of them.</b>'
+        if m: yl = f' <b>Yesterday ({nice(prev)}): {SUPL(prev)} missed {m} sets; GAPS held {h} of them.</b>'
         if m: yt = table(P, prev)
     cards = ''.join(card(s, d.NAMES.get(s, ''), T.get(s) or {}) for s in d.SETS)
     html = (f'<div style="{F};background:#fff8e1;border-left:5px solid #f0b400;padding:8px 12px;font-size:13px">'
-            f'<b>GAPS-SUPREME-40 for {nice(DATE)}</b> – for every set, the numbers that FIRE-FLAME-FROM-30 and FIRE-FLAME-FROM-40 hold but '
-            f'SUPREME-40 does not. <span style="background:#ffe1c4;border-radius:4px;padding:0 3px">Orange</span> = also in FFF-30; plain = FFF-40 only. '
+            f'<b>GAPS-SUPREME-40 for {nice(DATE)}</b> ({SUPL(DATE)} lists) – for every set, the numbers that FIRE-FLAME-FROM-30 and FIRE-FLAME-FROM-40 hold but '
+            f'{SUPL(DATE)} does not. <span style="background:#ffe1c4;border-radius:4px;padding:0 3px">Orange</span> = also in FFF-30; plain = FFF-40 only. '
             f'Honest test (54,709 past rounds): when SUPREME-40 missed, GAPS held the result 34.4% of the time vs 33.0% by chance – about chance, not sure hits.{yl}</div>'
             + yt + gun4sec(T, DATE, prev) + opensec(T, DATE, prev) + get16sec(T, DATE) + strong10(T, DATE) + f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">🕳️ GAPS-SUPREME-40 – 24 sets in your sequence – for {nice(DATE)}</h2>'
             + cards)

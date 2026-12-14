@@ -21,6 +21,7 @@ def card(i, name, sub, res, l, head='#eef3fa'):
             f'<tr><td style="padding:2px 12px 10px"><div style="font:bold 15px/1.75 Consolas,Menlo,monospace;letter-spacing:2px;color:#1a1a1a;'
             f'background:#f7f9fc;padding:6px 10px;border-radius:6px">{_grid(l)}</div></td></tr></table></div>')
 
+SUPL = lambda x: 'SUPREME-40 (DEEP)' if str(x) >= '2026-12-14' else 'SUPREME-40'   # user 2026-12-14: label the DEEP lists in every email
 def sec(t): return f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1f3b63;color:#fff;border-radius:6px;{F}">{t}</h2>'
 
 def build(DATE):
@@ -60,7 +61,7 @@ def build(DATE):
             f'Never sure hits: SUPREME-40 tested about 44% per set, MANGALPUSHPA about 45-48% (chance 40%). '
             f'MANGALPUSHPA live so far {sum(x[3] for x in L)} of {len(L)}.</div>'
             + sec(f'🌼 MANGALPUSHPA – 3 charts – 40 numbers for {nice(DATE)}') + mp
-            + sec(f'📋 SETS 01-24 (your sequence) – 24 charts – 40 numbers for {nice(DATE)}{tally}') + sets
+            + sec(f'📋 SETS 01-24 (your sequence) – 24 charts – {SUPL(DATE)} 40 numbers for {nice(DATE)}{tally}') + sets
             + sec(f'🏅 EDRPASS 20 – {len(ER)} charts – 40 numbers for {nice(DATE)} (or the chart\'s next open day)')
             + f'<p style="{F};font-size:12px;color:#555;margin:2px 0">Tested about 46% per chart (fair replay), random 40%. "tested" = held-out last 60 results.</p>' + edr
             + sec(f'🎯 SPECIAL SET TARA DP – {len(TOP3)} charts – 40 numbers (next result)')

@@ -14,6 +14,7 @@ _sp = _u.spec_from_file_location('day24', 'tools/day24.py'); d = _u.module_from_
 DAY = next((a for a in sys.argv[1:] if a[:2] == '20'), datetime.date.today().isoformat()); DRY = '--dry' in sys.argv
 SF = 'day24/maharani_mid.json'; F = 'font-family:Arial,sans-serif'
 nice = lambda x: datetime.date.fromisoformat(x).strftime('%a %d %b %Y')
+SUPL = lambda x: 'SUPREME-40 (DEEP)' if str(x) >= '2026-12-14' else 'SUPREME-40'   # user 2026-12-14: label the DEEP lists in every email
 EARLIER = {'13': ['04'], '24': ['13', '04']}
 
 def mid_list(rank100, earlier_vals):
@@ -56,7 +57,7 @@ def mail(s, new, old, earlier, T):
     so = sorted(new); grid = '<br>'.join(' '.join(cell(v) for v in so[i:i + 8]) for i in range(0, 40, 8))
     m, o, n = tally(); ev = ', '.join(f'{d.NAMES[e]} <b>{v:02d}</b>' for e, v in earlier)
     html = (f'<div style="{F};background:#fff8e1;border-left:5px solid #f0b400;padding:8px 12px;font-size:13px">'
-            f'<b>Use this NEW list for Set {s} {name} today ({nice(DAY)})</b> instead of the 1 AM list. Today\'s earlier result(s): {ev}. '
+            f'<b>Use this NEW list for Set {s} {name} today ({nice(DAY)})</b> instead of the 1 AM {SUPL(DAY)} list. Today\'s earlier result(s): {ev}. '
             f'Same-day rule: the later Maharani set tends to avoid those digits, so numbers sharing them are moved out. '
             f'Fair test, last year: Maharani Day 49.1% → 54.9%, Maharani Night 51.6% → 54.4%. Not sure hits.</div>'
             f'<h2 style="margin:20px 0 6px;padding:8px 12px;background:#7a1f5c;color:#fff;border-radius:6px;{F}">👑 MAHARANI MID-DAY – Set {s} {name} – NEW 40 for {nice(DAY)}</h2>'
@@ -68,7 +69,7 @@ def mail(s, new, old, earlier, T):
             f'<b>{" ".join(f"{v:02d}" for v in dropped) or "none"}</b>.</p>'
             f'<p style="{F};font-size:12px;color:#555">Live record of the mid-day lists so far: <b>{m} of {n}</b> passed (the 1 AM lists on the same rounds: {o} of {n}).</p>')
     text = f'Set {s} {name} NEW 40 for {DAY}: ' + ' '.join(f'{v:02d}' for v in so) + f'\nchanged in: {added}\nout: {dropped}'
-    subj = f'👑 MAHARANI MID-DAY – NEW list for Set {s} {name} – {nice(DAY)}'
+    subj = f'👑 MAHARANI MID-DAY – NEW {SUPL(DAY)} list for Set {s} {name} – {nice(DAY)}'
     if DRY: open(os.path.expanduser(f'~/.cache/maharani_mid_{s}.html'), 'w').write(html); print(subj); print(text); return True
     import oma_mail; oma_mail.send(subj, html, text); print('MAHARANI MID-DAY email sent', s); return True
 

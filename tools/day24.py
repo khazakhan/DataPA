@@ -497,7 +497,7 @@ def verify(day, nxt, heal=False):
             # ** : the site must not show a number for that day (a number = we missed it)
             c = pos[at[0] - 1] + 1
             wd = datetime.date.fromisoformat(day).weekday()
-            if not (c < len(cells) and cells[c] == '**') and wd not in closed_weekdays(s):   # user 2026-12-15: ** only on a closed weekday or a ** cell
+            if not (c < len(cells) and cells[c] == '**') and wd not in closed_weekdays(s) and nxt_site is None:   # (a number there = we missed it -> heal below)   # user 2026-12-15: ** only on a closed weekday or a ** cell
                 seen.append(f'{host}: no result on a {datetime.date.fromisoformat(day):%A} (the set is normally open) - the site may post it late'); continue
             if c < len(cells) and cells[c] == '**' or nxt_site is None:
                 rep.append(f'✅ set {s} {NAMES[s]}: no result ({"closed on the site" if c < len(cells) and cells[c] == "**" else "site shows nothing yet"}) - {host}'); seen = None; break

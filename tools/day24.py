@@ -621,6 +621,12 @@ def sendnow(day=None):
     if not os.path.exists(f'{D}/mailed_final_{day}'):
         print(f'{day}: not mailed yet - running the full nightly job now'); final3_day(day); return
     nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+    if os.environ.get('DAY24_FORCE') != '1':                                # user 2026-12-15: a re-send is checked like the 1 AM send
+        ok, rep = verify(day, nxt, heal=True)
+        if not ok:
+            print(f'⛔ {day}: NOT sent - the data check found a problem:\n' + '\n'.join(l for l in rep if l.startswith('❌'))
+                  + f'\nCheck the sites yourself; if our numbers are right: DAY24_FORCE=1 bash day24.sh sendnow {day}'); return
+        print(f'✅ {day}: data check passed (results = sites, every "after" = chart latest) - sending')
     for name, cmd, ok in (('ONE MEN ARMY', ['tools/oma_mail.py', day], 'ONE MEN ARMY email sent'),
                           ('MAIN (all-in-one)', ['tools/day24_allmail.py', day], 'all-in-one email sent'),
                           ('4 GUN BULLETS', ['tools/gaps_mail.py', nxt], 'GAPS-SUPREME-40 email sent'),

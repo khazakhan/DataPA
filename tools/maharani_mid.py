@@ -74,6 +74,21 @@ def mail(s, new, old, earlier, T):
     if DRY: open(os.path.expanduser(f'~/.cache/maharani_mid_{s}.html'), 'w').write(html); print(subj); print(text); return True
     import oma_mail; oma_mail.send(subj, html, text); print('MAHARANI MID-DAY email sent', s); return True
 
+def ready(s, T, st):
+    """user 2026-12-15: before a Set 13/24 mail - its list must sit on the chart's latest result (the 'after' confirmed) and last
+    night's data check must have passed (no day24/held_* file).  Otherwise no mail, one warning."""
+    have = d.results(s); prev = (datetime.date.fromisoformat(DAY) - datetime.timedelta(days=1)).isoformat()
+    bad = []
+    if T[s]['n_results'] != len(have) or f"{int(T[s]['after']):02d}" != have[-1]:
+        bad.append(f"Set {s} {d.NAMES[s]}: list made after {T[s]['after']} but the chart's latest result is {have[-1]} - list not confirmed")
+    if os.path.exists(f'{d.D}/held_{prev}'): bad.append(f'last night\'s data check for {prev} did not pass (day24/held_{prev})')
+    if bad:
+        print('NOT mailed:', ' | '.join(bad))
+        if not st.get(f'warn{s}') and not DRY:
+            d.alert([f'MAHARANI MID-DAY Set {s} list NOT sent - data not confirmed:'] + bad, DAY); st[f'warn{s}'] = datetime.datetime.now().isoformat()
+        return False
+    return True
+
 def net_ready(tries=12):
     """2026-12-12: run right after wake-up had no internet yet (name resolution failed) -> Set 24 mail missed.  Wait up to 3 minutes
     for DNS before the ONE site visit (a DNS check is not a visit)."""
@@ -98,7 +113,9 @@ def main():
             if v != '**': vals.append((e, int(v)))
         else:
             if not vals: st[f'sent{s}'] = 'no earlier result today (closed) - 1 AM list stays'; continue
+            if not ready(s, T, st): continue
             new = mid_list(T[s]['rank100'], [v for _, v in vals])
+            print(f"Set {s}: checked - list after {T[s]['after']} = chart latest; earlier result(s) {vals} read where our history lines up")
             if mail(s, new, T[s]['list'], vals, T) and not DRY:
                 st[f'list{s}'] = new; st[f'sent{s}'] = datetime.datetime.now().isoformat()
             continue

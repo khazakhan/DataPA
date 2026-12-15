@@ -63,6 +63,7 @@ def same_page(url, got):
     import dpcache                                                  # any dpboss* mirror, same page path (user 2026-12-12: dpbossme.com too)
     return dpcache.same_page(url, got)
 import sys as _s; _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+REDIRECTS = {}     # url -> where it redirected this run (user 2026-12-15)
 ONE_READ = False   # True (Maharani mid-day): each page once, no second try (user 2026-12-12)
 def site_rows(slug):
     import urllib.request, html as H
@@ -75,7 +76,10 @@ def site_rows(slug):
             req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36',
                                                        'Accept': 'text/html,application/xhtml+xml', 'Accept-Language': 'en-US,en;q=0.9'})
             resp = urllib.request.urlopen(req, timeout=60)
-            if not same_page(url, resp.geturl()): raise RuntimeError(f'site sent a different page ({resp.geturl()})')   # redirect = blocked/moved
+            if not same_page(url, resp.geturl()):                   # redirect = site moved (or blocked). User 2026-12-15: follow it, but its
+                REDIRECTS[url] = resp.geturl()                      # numbers are used only if our latest 12 results line up on it exactly
+                print(f'note: {url} redirected to {resp.geturl()} - its data is used only if it lines up with our chart')
+                t = resp.read().decode('utf-8', 'ignore'); break    # (every reader checks the line-up; not cached as the old page)
             t = resp.read().decode('utf-8', 'ignore'); dpcache.store(url, t); break
         except Exception:
             if attempt or ONE_READ: raise
@@ -369,6 +373,14 @@ def final_mail(day):
     nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
     sf = f'{D}/mailed_steps_{day}.json'; done = json.load(open(sf)) if os.path.exists(sf) else {}
     if os.path.exists(f'{D}/mailed_final_{day}'): done.setdefault('final', 'before steps')
+    if 'final' not in done and 'all' not in done and os.environ.get('DAY24_FORCE') != '1':   # user 2026-12-15: check everything BEFORE any email
+        if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
+        ok, rep = verify(day, nxt, heal=True)
+        if not ok:
+            open(f'{D}/held_{day}', 'w').write('\n'.join(rep)); print(f'{day}: ⛔ emails HELD - data check failed:\n' + '\n'.join(rep))
+            alert([f'{day} emails HELD (not sent) - the data check found a problem, checked again every hour until 10 AM:'] + [l for l in rep if l.startswith('❌')], day)
+            return
+        if os.path.exists(f'{D}/held_{day}'): os.remove(f'{D}/held_{day}')
     if 'oma' not in done:                        # ONE MEN ARMY (user 2026-12-08): its own separate email, once per day
         for t in range(3):
             try:
@@ -420,6 +432,61 @@ def final_mail(day):
         else: failed.append(k)
     gapsmail(); mpseq()   # user 2026-12-11: 4 GUN BULLETS email right after the main email
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
+def verify(day, nxt, heal=False):
+    """User 2026-12-15: 'check carefully before sending the mail - all results correct, after number correct, site correct and its data
+    correct; a redirected site must have correct data - confirm thoroughly and only then send'.  Returns (ok, report lines).
+    1 every DAY result equals the chart cell after the list's history; 2 every NXT list: after = the chart's latest result and built
+    from the whole chart; 3 every site set: the site is read again and our latest 12 results up to and including DAY's result line up on it
+    exactly once (a redirected page is judged the same way); a set closed as ** while the site shows a number is a failure - with
+    heal=True it is repaired (result into the chart + day file, that set's NXT list remade) and everything is checked again."""
+    rep, bad, fix = [], [], {}
+    T = json.load(open(f'{LI}/{day}.json')); N = json.load(open(f'{LI}/{nxt}.json'))
+    for s in SETS:
+        r, n, have = T[s], N[s], results(s); res = r.get('result')
+        if res is None: bad.append(f'❌ set {s} {NAMES[s]}: no result recorded for {day}'); continue
+        if r.get('known'): pass
+        elif res != '**' and (len(have) <= r['n_results'] or have[r['n_results']] != f"{int(res):02d}"):
+            bad.append(f'❌ set {s} {NAMES[s]}: {day} result {res} is not the chart cell after the list history'); continue
+        if n['after'] != have[-1] or n['n_results'] != len(have):
+            bad.append(f"❌ set {s} {NAMES[s]}: {nxt} list says after {n['after']} ({n['n_results']} results) but the chart ends {have[-1]} ({len(have)} results)"); continue
+        if s not in SITE_SETS: rep.append(f'✅ set {s} {NAMES[s]}: after {have[-1]} (not on a site - user-sent)'); continue
+        hist = have[:r['n_results']]; key = hist[-12:]; seen = []
+        for src in ([BACKUP[s]] if s in BACKUP else []) + [SITE_SETS[s]]:
+            src = src if src.startswith('http') else SITE.format(src)
+            try: cells = [v for row in site_rows(src) for v in row]
+            except Exception as e: seen.append(f'{src.split("/")[2]}: not read ({str(e)[:60]})'); continue
+            pos = [i for i, v in enumerate(cells) if re.fullmatch(r'\d\d', v)]; site = [cells[i] for i in pos]
+            at = [i + 12 for i in range(len(site) - 11) if site[i:i + 12] == key]
+            host = (REDIRECTS.get(src) or src).split('/')[2] + (' (redirected from ' + src.split('/')[2] + ')' if src in REDIRECTS else '')
+            if len(at) != 1: seen.append(f'{host}: our latest 12 found {len(at)} times'); continue
+            nxt_site = site[at[0]] if at[0] < len(site) else None
+            if res != '**':
+                if nxt_site == f"{int(res):02d}": rep.append(f'✅ set {s} {NAMES[s]}: {res} confirmed on {host}, after {have[-1]}'); seen = None; break
+                seen.append(f'{host}: shows {nxt_site} after our history, we have {res}'); continue
+            # ** : the site must not show a number for that day (a number = we missed it)
+            c = pos[at[0] - 1] + 1
+            if c < len(cells) and cells[c] == '**' or nxt_site is None:
+                rep.append(f'✅ set {s} {NAMES[s]}: no result ({"closed on the site" if c < len(cells) and cells[c] == "**" else "site shows nothing yet"}) - {host}'); seen = None; break
+            seen.append(f'{host}: shows {nxt_site} but we closed the day as **'); fix[s] = nxt_site; continue
+        if seen is not None: bad.append(f'❌ set {s} {NAMES[s]}: ' + '; '.join(seen))
+    if fix and heal:
+        for s, v in fix.items():
+            p = f'{CH}/set{s}.txt'; L = open(p).read().rstrip('\n').split('\n')
+            toks = [(i, j) for i, l in enumerate(L) for j, t in enumerate(l.split()) if t == '**']
+            n_dig = len(results(s))
+            if T[s]['n_results'] != n_dig or not toks: continue                      # only the simple case: the ** is the last cell
+            i, j = toks[-1]; w = L[i].split(); w[j] = v; L[i] = '    '.join(w) if len(w) > 1 else v
+            open(p, 'w').write('\n'.join(L) + '\n'); T[s]['result'] = v
+            k, LL = page_inputs(s)
+            N[s].update({'after': results(s)[-1], 'n_results': len(results(s)), 'list': LL[0][:40], 'listA': LL[1][:40], 'rank100': LL[0], 'rankA100': LL[1], 'listF': freq40(s), 'oc': LL[2]})
+            print(f'set {s}: HEALED - site shows {v} for {day} (we had **); chart, {day} result and the {nxt} list fixed')
+        json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0); json.dump(N, open(f'{LI}/{nxt}.json', 'w'), indent=0)
+        try: get16_fill(nxt); old_fill(nxt)
+        except Exception as e: print('GET16/old after heal:', e)
+        return verify(day, nxt, heal=False)
+    out = bad + rep; os.makedirs(f'{D}/verify', exist_ok=True)
+    open(f'{D}/verify/{day}.md', 'w').write(f'# data check {day} -> lists {nxt} ({datetime.datetime.now():%d %b %H:%M})\n\n' + '\n'.join(f'- {l}' for l in out) + '\n')
+    print(f'data check {day}: {len(rep)} of 24 sets confirmed, {len(bad)} problem(s)'); return not bad, out
 def alert(lines, day):
     """Email a short warning once per distinct problem (site not read, results not lining up, a differing result)."""
     import hashlib, smtplib

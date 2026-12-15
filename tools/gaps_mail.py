@@ -58,7 +58,7 @@ def table(P, prev):
     rows = ''; sp = gp = nb = 0; pmm = pmn = 0; t10 = n10 = 0; g16 = n16 = b1 = 0
     for s in d.SETS:
         r = P.get(s) or {}; v = r.get('result'); G, f30 = gaps(r)
-        if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">closed / no result</td><td>-</td><td>-</td><td>-</td></tr>'; continue
+        if v in (None, '**'): rows += f'<tr><td>{s}</td><td>{d.NAMES.get(s, "")}</td><td>{v or "-"}</td><td style="color:#777">{d.off_label(s, prev) if v == "**" else "not scored"}</td><td>-</td><td>-</td><td>-</td></tr>'; continue
         v = int(v)
         if v in r['list']: sp += 1; w, bg = SUPL(prev), '#e3f6e3'
         elif G is not None and v in G: gp += 1; w, bg = '✅ <b>GAPS</b> (' + ('FFF-30' if v in f30 else 'FFF-40') + ')', '#fff1d6'

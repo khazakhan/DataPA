@@ -17,7 +17,7 @@ T = json.load(open(f'day24/lists/{DAY}.json')); N = json.load(open(f'day24/lists
 res, p, n, pa = [], 0, 0, 0
 for s in d.SETS:
     r = T[s]; v = r.get('result'); L = r['list']; LA = r.get('listA', [])
-    if v in (None, '**'): res.append((s, '-', 'NO RESULT', '', '')); continue
+    if v in (None, '**'): res.append((s, '-', d.off_label(s, DAY).upper() if v == '**' else 'NOT SCORED', '', '')); continue
     v = int(v); hit = v in L; p += hit; n += 1; pa += v in LA
     res.append((s, f'{v:02d}', 'PASS' if hit else 'MISS', f'rank {L.index(v) + 1}' if hit else '', 'PASS' if v in LA else ('MISS' if LA else '')))
 X = T.get('extras', {}); xp = sum(1 for r in X.values() if r.get('result') not in (None, '**') and int(r['result']) in r['listA'])
@@ -34,7 +34,7 @@ pmm = sum(1 for s, v, st, *_ in res if st == 'MISS' and PM[s][1]); pmn = sum(1 f
 rows = ''.join(tr([s, d.NAMES.get(s, ''), f'<b>{v}</b>', f'<b>{st}</b> {rk}', ta, PM[s][0]], '#e3f6e3' if st == 'PASS' else '#fbe4e4' if st == 'MISS' else '#eee')
                for s, v, st, rk, ta in res)
 xrows = ''.join(tr([r['name'], f"<b>{int(r['result']):02d}</b>" if r.get('result') not in (None, '**') else '-',
-                    ('<b>PASS</b>' if int(r['result']) in r['listA'] else '<b>MISS</b>') if r.get('result') not in (None, '**') else ('no result (closed)' if r.get('result') == '**' else 'waiting')])
+                    ('<b>PASS</b>' if int(r['result']) in r['listA'] else '<b>MISS</b>') if r.get('result') not in (None, '**') else ('closed today' if r.get('result') == '**' else 'not scored')])
                 for r in X.values())
 nrows = ''
 if N:

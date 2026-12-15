@@ -124,6 +124,12 @@ def tracker():
         for i, x in enumerate((n, p, f1, e1, f40, e2)): tot[i] += x
     if tot[0]: L.append(f'| **all days** | {tot[0]} | **{tot[1]}** | {tot[2]} | - | {tot[3]} of {tot[5]} | {tot[4]} of {tot[5]} | - | - | {tot[0] / 100:.1f} |')
     open('spl/tracker.md', 'w').write('\n'.join(L) + '\n')
+def notposted(o):
+    """user 2026-12-15: no bare 'waiting' - say why: the site has not posted this chart's result yet, and since when."""
+    import datetime as _d
+    try: last = (_d.date.fromisoformat(o['made'][:10]) - _d.timedelta(days=1)).strftime('%a %d %b')
+    except Exception: last = ''
+    return f'not posted on site yet' + (f' (last result {o["after"]}, {last})' if o and last else '')
 def html_section(day):
     """SPL block for the DAY-24 final email: DAY's scored charts (passes first) + the open picks."""
     D, n, p, dpn, dpp = summary(day); P = json.load(open(PK)) if os.path.exists(PK) else {}
@@ -142,7 +148,7 @@ def html_section(day):
     srows = ''
     for i, x in enumerate(ST, 1):
         k = x['chart']; v = D.get(k); o = P.get(k)
-        res = (f'<b>{v["result"]}</b>', '<b>PASS</b>' if v['ok'] else 'miss', f'{v["pick"]:02d}') if v else ('waiting', '', '')
+        res = (f'<b>{v["result"]}</b>', '<b>PASS</b>' if v['ok'] else 'miss', f'{v["pick"]:02d}') if v else (notposted(o), '', '')
         srows += (f'<tr style="background:{"#c9efc9" if v and v["ok"] else "#fff"}"><td {td}>{"⭐⭐⭐ " if i <= 5 else ""}{i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td><td {td}>{x["rate"]}% ({x["both"]})</td>'
                   f'<td {td}><b style="font-size:15px">{res[2] or "-"}</b></td><td {td}>{res[0]}</td><td {td}>{res[1]}</td><td {td}><b style="font-size:15px">{f"{o[chr(112)+chr(105)+chr(99)+chr(107)]:02d}" if o else "-"}</b></td></tr>')
     sp = sum(1 for x in ST if D.get(x['chart'], {}).get('ok')); sn = sum(1 for x in ST if x['chart'] in D)
@@ -151,7 +157,7 @@ def html_section(day):
     for i, x in enumerate(ST[:5], 1):
         k = x['chart']; v = D.get(k); o = P.get(k)
         t5 += (f'<tr style="background:{"#c9efc9" if v and v["ok"] else "#fffbea"}"><td {td}>⭐⭐⭐ {i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td>'
-               f'<td {td}>{f"{v[chr(112)+chr(105)+chr(99)+chr(107)]:02d} → {v[chr(114)+chr(101)+chr(115)+chr(117)+chr(108)+chr(116)]} <b>{chr(80)+chr(65)+chr(83)+chr(83) if v[chr(111)+chr(107)] else chr(109)+chr(105)+chr(115)+chr(115)}</b>" if v else "waiting"}</td>'
+               f'<td {td}>{f"{v[chr(112)+chr(105)+chr(99)+chr(107)]:02d} → {v[chr(114)+chr(101)+chr(115)+chr(117)+chr(108)+chr(116)]} <b>{chr(80)+chr(65)+chr(83)+chr(83) if v[chr(111)+chr(107)] else chr(109)+chr(105)+chr(115)+chr(115)}</b>" if v else notposted(o)}</td>'
                f'<td {td}>{o["after"] if o else "-"}</td><td {td}><b style="font-size:18px">{f"{o[chr(112)+chr(105)+chr(99)+chr(107)]:02d}" if o else "-"}</b></td><td {td}>{x["rate"]}% ({x["hits"]} hits in {x["rounds"]})</td><td {td}>{SURE[i - 1] if x["rate"] > 4 or i > 1 else SURE[1]}</td></tr>')
     ER = EDR(day); er = ''
     for i, c in enumerate(ER, 1):
@@ -160,7 +166,7 @@ def html_section(day):
         aft = v.get('after', '-') if v else (o['after'] if o else '-')        # the result this day's 40 were made after
         if v and 'top40' in v:
             nums = ' '.join(f'<b style="background:#7ed37e">{x:02d}</b>' if x == int(v['result']) else f'{x:02d}' for x in v['top40']); res = f'<b>{v["result"]}</b>'; st = '<b>PASS</b>' if v['ok40'] else '<b style="color:#b00">MISS</b><br><span style="font-size:10px;color:#b00">not in the 40</span>'
-        else: nums, res, st = '-', 'waiting', ''
+        else: nums, res, st = '-', notposted(o), ''
         nxt = ' '.join(f'{x:02d}' for x in o['top40']) if o and 'top40' in o and v else '<span style="font-size:10px;color:#555">no result yet – the 40 on the left stay for its next result</span>'
         if not v and o and 'top40' in o: nums = ' '.join(f'{x:02d}' for x in o['top40'])                     # day still waiting: its 40 are the open list
         er += (f'<tr style="background:{"#c9efc9" if v and v.get("ok40") else ("#fde4e4" if v and "top40" in v else "#fff")}"><td {td}>{i}</td><td {td}><b>{nice_name(k).replace(" (dpboss)", "")}</b></td><td {td}>{rate}</td><td {td}><b>{aft}</b></td>'
@@ -169,7 +175,7 @@ def html_section(day):
     ep = sum(1 for c in ER if D.get('dp_' + c, {}).get('ok40')); en = sum(1 for c in ER if 'top40' in D.get('dp_' + c, {}))
     edr = (f'<h2 style="margin-top:28px">EDRPASS 20 – charts that pass most often with 40 numbers: {ep} of {en} passed</h2>'
            f'<p style="font-size:14px;background:#fff3cd;border:2px solid #e0a800;padding:8px"><b>HOW TO READ:</b> the LEFT 40 numbers were for <b>{datetime.date.fromisoformat(day).strftime("%a %d %b %Y")}</b> (already checked: PASS / MISS). '
-           f'The RIGHT column <b>"Next 40 numbers" is the NEW list for {_nx(day)}</b> – use these. A chart still "waiting" keeps its left 40 until its result comes.</p>'
+           f'The RIGHT column <b>"Next 40 numbers" is the NEW list for {_nx(day)}</b> – use these. A chart marked "not posted on site yet" keeps its left 40 until the site posts its result.</p>'
            f'<p style="font-size:12px;color:#555">HONEST LEVEL (fair re-check 08 Dec 2026: model trained without the last 60 results of every chart, then those 60 replayed like live): '
            f'EDRPASS 20 about 46% per chart per day, all charts 42.6%, random 40 numbers 40%. So about 9 passes from 20 charts on an average day (random: 8). '
            f'Charts whose site history has copied blocks are left out. No chart passes every day. The rate column = that chart\'s own replay (60 results, so +/- about 6%).</p>'

@@ -25,7 +25,7 @@ p = n = 0; lines = []; rows = []
 for s in SETS:
     r = T[s]; res = r.get('result'); L = r[KEY]
     if res is None: st = 'waiting'
-    elif res == '**': st = 'no result'
+    elif res == '**': st = _d.off_label(s, day)
     else:
         v = int(res); hit = v in L; p += hit; n += 1; st = f'{v:02d} PASS (rank {L.index(v) + 1})' if hit else f'{v:02d} miss'
     nums = ' '.join(f'{x:02d}' for x in sorted(L))

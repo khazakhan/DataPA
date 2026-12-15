@@ -55,7 +55,7 @@ def relation(prev, v):
 T = rankings(DAY); rows, P, PA, N = [], 0, 0, 0
 for s in d.SETS:
     r = T[s]; v = r.get('result')
-    if v in (None, '**'): rows.append((s, '-', None, None, 'no result', [])); continue
+    if v in (None, '**'): rows.append((s, '-', None, None, d.off_label(s, DAY) if v == '**' else 'not scored', [])); continue
     v = int(v); lr = r['rank100'].index(v) + 1; ar = r['rankA100'].index(v) + 1; N += 1; P += v in r['list']; PA += v in r.get('listA', [])   # pass/miss from the real lists
     hist = [int(x) for x in d.results(s)[:r['n_results']]]
     rows.append((s, f'{v:02d}', lr, ar, 'PASS' if v in r['list'] else ('near miss' if lr <= 50 else 'MISS'), relation(hist, v)))
@@ -93,9 +93,9 @@ checks = []
 made = T.get('_made_at', '?'); checks.append(f'Lists of {DAY} fixed at {made} (from results up to the day before each result).')
 approx = [s for s in d.SETS if T[s].get('rank_exact') is False]
 if approx: checks.append(f'Ranks approximate for sets {" ".join(approx)} (their charts were rebuilt from the sites after the lists were made; pass/miss is exact).')
-nores = [s for s, *_ , st, _r in [(r[0], r[4], r[5]) for r in rows] if st == 'no result']
+nores = [s for s, *_ , st, _r in [(r[0], r[4], r[5]) for r in rows] if st.startswith('closed') or st == 'not scored']
 alerts = sum(open(f).read().count('alert mailed') for f in ('day24/watch.log', 'day24/cron.log') if os.path.exists(f))
-checks.append(f'Sets without a result: {" ".join(nores) or "none"}.  Warning emails so far: {alerts}.')
+checks.append(f'Sets closed today (their day off): {" ".join(nores) or "none"}.  Warning emails so far: {alerts}.')
 md = [f'# DAY-24 DAILY REVIEW – {nice(DAY)}', '', f'**Live SUPREME-40: {P} of {N} passed · Team A: {PA} of {N} · target 18+ · chance about {0.4 * N:.1f}**', '',
       '## Every set', '', '| Set | Name | Result | Live rank (1-100) | Team A rank | Outcome | Result relation to the previous results |', '|---|---|---|---|---|---|---|']
 for s, v, lr, ar, st, rel in rows: md.append(f"| {s} | {d.NAMES.get(s, '')} | {v} | {lr or '-'} | {ar or '-'} | {st} | {', '.join(rel) or '-'} |")

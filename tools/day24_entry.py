@@ -13,10 +13,11 @@ SUPL = lambda x: 'SUPREME-40 (DEEP)' if str(x) >= '2026-12-14' else 'SUPREME-40'
 nice = datetime.date.fromisoformat(DAY).strftime('%A %d %b %Y')
 T = json.load(open(f'day24/lists/{DAY}.json')); ORDER = json.load(open('day24/app_order.json'))
 rows = [(i + 1, o['app_name'], o['close'] or '-', ' '.join(f'{v:02d}' for v in sorted(T[o['set']]['list'])), o['set']) for i, o in enumerate(ORDER)]
+import importlib.util as _u2; _s2 = _u2.spec_from_file_location('day24', 'tools/day24.py'); _D = _u2.module_from_spec(_s2); _a2 = sys.argv; sys.argv = ['x']; _s2.loader.exec_module(_D); sys.argv = _a2
 def outcome(s):
     r = T[s].get('result')
     if not RES or r is None: return '', ''
-    if r == '**': return 'no result', '-'
+    if r == '**': return _D.off_label(s, DAY), '-'
     return f'{int(r):02d}', ('PASS' if int(r) in T[s]['list'] else 'MISS')
 made = T.get('_made_at') or datetime.datetime.fromtimestamp(os.path.getmtime(f'day24/lists/{DAY}.json')).strftime('%d %b %Y %H:%M')
 mk = os.popen(f'git log -1 --format=%cd --date=format:"%d %b %Y %H:%M" -- day24/lists/{DAY}.json').read().strip() if RES else ''

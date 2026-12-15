@@ -85,10 +85,27 @@ def site_rows(slug):
             if attempt or ONE_READ: raise
             time.sleep(20)
     t = re.sub(r'<script.*?</script>|<style.*?</style>', '', t, flags=re.S | re.I); R = []
+    OV = json.load(open(f'{D}/site_overrides.json')).get(url, {}) if os.path.exists(f'{D}/site_overrides.json') else {}
     for tr in re.findall(r'<tr[^>]*>(.*?)</tr>', t, flags=re.S | re.I):
         c = [H.unescape(re.sub(r'<[^>]+>', '', v)).strip() for v in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S | re.I)]
+        m = re.match(r'(\d\d)/(\d\d)/(\d{4})\s*to\s*\d', c[0], re.I) if c and '/panna/' in url else None
+        if m:                                                           # user 2026-12-15: panel chart = date | open panna | JODI | close panna per day;
+            d0 = datetime.date(int(m[3]), int(m[2]), int(m[1])); c = []  # a day not posted shows a single '*' - read by position, never shift days
+            cells = [' '.join(x.split()) for x in [H.unescape(re.sub(r'<[^>]+>', '', v)).strip() for v in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>', tr, flags=re.S | re.I)][1:]]
+            for k in range(min(7, len(cells) // 3 + (1 if len(cells) % 3 >= 2 else 0))):
+                j = cells[3 * k + 1] if 3 * k + 1 < len(cells) else ''
+                dk = (d0 + datetime.timedelta(days=k)).isoformat()
+                if re.fullmatch(r'\d\d', j): c.append(j)
+                elif dk in OV: c.append(OV[dk]); print(f'note: {url} shows "{j}" for {dk}; using {OV[dk]} read there earlier (site_overrides.json)')
+                elif re.fullmatch(r'\*{1,2}|\d\*|\*\d', j): c.append(None)  # '*' = not posted: closed only if a later day has a number (fixed below)
+            if c: R.append(c)
+            continue
         c = [v if re.fullmatch(r'\d\d', v) else '**' for v in c if re.fullmatch(r'\d\d|\*\*|\d\*|\*\d', v)]
         if c: R.append(c)
+    while R and (not R[-1] or R[-1][-1] is None):                     # trailing not-posted cells = results still to come, never '**'
+        R[-1] = R[-1][:-1] if R[-1] else R[-1]
+        if not R[-1]: R.pop()
+    R = [[v if v is not None else '**' for v in r] for r in R]
     if sum(len(r) for r in R) < 300: raise RuntimeError(f'{slug}: site page did not look like a chart')
     return R
 def site_update(day):
@@ -363,7 +380,7 @@ def show(day, team=''):
     for s in SETS:
         r = T[s]; res = r.get('result'); r = dict(r, list=r[key])
         if res is None: st = 'waiting'
-        elif res == '**': st = 'no result'
+        elif res == '**': st = off_label(s, day)
         else:
             hit = int(res) in r['list']; p += hit; n += 1
             st = f"**{int(res):02d}** ✅ rank {r['list'].index(int(res)) + 1}" if hit else f"**{int(res):02d}** ❌"
@@ -548,6 +565,14 @@ def closed_weekdays(s):
     for j in range(n):
         if full and sum(r[j] == '**' for r in full) >= 0.7 * len(full): out.add(j)
     return out
+def off_label(s, day=None):
+    """user 2026-12-15: a set with ** is shown as its day off, never a bare 'no result'.  e.g. 'closed today (runs Mon-Sat)'."""
+    try:
+        cw = closed_weekdays(s); W = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']; op = [i for i in range(7) if i not in cw]
+        runs = f'{W[op[0]]}-{W[op[-1]]}' if op and op == list(range(op[0], op[-1] + 1)) else ' '.join(W[i] for i in op)
+        if day and datetime.date.fromisoformat(day).weekday() not in cw: return 'closed today (site shows **)'
+        return f'closed today (runs {runs})'
+    except Exception: return 'closed today'
 def day_closed(day, T):
     """User 2026-12-07: send the whole batch the moment every set is closed (not at 3 AM).  A set still without a result counts as closed if
     it is regularly closed on this weekday, or its game closed more than 90 minutes ago (late/holiday).  Returns (closed, still_waiting)."""

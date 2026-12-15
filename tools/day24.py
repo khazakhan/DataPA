@@ -135,6 +135,11 @@ def site_update(day):
 def fetch_extra(x):
     """Download the site's jodi chart for extra chart x and save it as day24/extra/<x>.txt (site = record)."""
     R = site_rows(EXTRA[x][1])
+    f = f'{XD}/{x}.txt'; old = results(x) if os.path.exists(f) else []
+    new = [v for r in R for v in r if re.fullmatch(r'\d\d', v)]
+    if len(old) >= 12:                                                   # user 2026-12-15: never replace a chart with another site's numbers
+        k = old[-12:]; at = [i for i in range(len(new) - 11) if new[i:i + 12] == k]
+        if len(at) != 1: raise RuntimeError(f'site page does not line up with our chart (latest 12 found {len(at)} times) - not used')
     open(f'{XD}/{x}.txt', 'w').write('\n'.join('    '.join(r) for r in R) + '\n')
 def chart(s):
     if s in EXTRA: return f'{XD}/{s}.txt'
@@ -296,6 +301,10 @@ def score_extra(day):
         try: fetch_extra(x)
         except Exception as e: print(f'extra {x}: site not read - {e}'); continue
         res = results(x)
+        later = [json.load(open(pf)).get('extras', {}).get(x, {}) for pf in sorted(glob.glob(f'{LI}/20??-??-??.json')) if os.path.basename(pf)[:10] > day]
+        if any(l.get('n_results') == r['n_results'] for l in later): r['result'] = '**'; changed = True; continue   # a later list came after the same history = closed that day (13 Dec Meena Bazar)
+        if len(res) > r['n_results'] and res[r['n_results'] - 1] != f"{int(r['after']):02d}":   # chart history shifted (site repaired) -> do not guess
+            print(f"extra {x} {r['name']}: chart history changed since the list (cell before is {res[r['n_results'] - 1]}, list says after {r['after']}) - not scored, check by hand"); continue
         if len(res) > r['n_results']: r['result'] = res[r['n_results']]; changed = True
     if changed: T['extras'] = X; json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0)
     return X
@@ -484,6 +493,11 @@ def verify(day, nxt, heal=False):
         try: get16_fill(nxt); old_fill(nxt)
         except Exception as e: print('GET16/old after heal:', e)
         return verify(day, nxt, heal=False)
+    for x, r in T.get('extras', {}).items():                                  # extra charts (not the university 24): reported, never block
+        v = r.get('result'); nx = N.get('extras', {}).get(x, {})
+        if v is None: rep.append(f"⚠️ extra {r['name']}: no result scored for {day}")
+        elif v != '**' and nx and f"{int(v):02d}" != f"{int(nx.get('after')):02d}": rep.append(f"⚠️ extra {r['name']}: result {v} but the {nxt} list says after {nx.get('after')}")
+        else: rep.append(f"✅ extra {r['name']}: {'no result (closed)' if v == '**' else v}" + (f", next list after {nx.get('after')}" if nx else ''))
     out = bad + rep; os.makedirs(f'{D}/verify', exist_ok=True)
     open(f'{D}/verify/{day}.md', 'w').write(f'# data check {day} -> lists {nxt} ({datetime.datetime.now():%d %b %H:%M})\n\n' + '\n'.join(f'- {l}' for l in out) + '\n')
     print(f'data check {day}: {len(rep)} of 24 sets confirmed, {len(bad)} problem(s)'); return not bad, out
@@ -606,6 +620,12 @@ def final3_day(day):
     T = json.load(open(f'{LI}/{day}.json')); left = [s for s in SETS if T[s].get('result') is None]
     now = datetime.datetime.now(); dupcheck(now.date().isoformat(), now, day)
     if left: print(f'closing {day} at 1 AM: no result for sets {" ".join(left)}'); score(day, ' '.join(f'{s}=**' for s in left), quiet=True)
+    try:                                                                   # user 2026-12-15: the 7 extra charts were never scored at 1 AM ('waiting')
+        lf = f'{D}/last_fetch.json'; last = json.load(open(lf)) if os.path.exists(lf) else {}
+        for x in EXTRA: last.pop(x, None)
+        json.dump(last, open(lf, 'w')); X = score_extra(day)
+        print(f"extra charts scored for {day}: {sum(r.get('result') is not None for r in X.values())} of {len(X)}")
+    except Exception as e: print('extra charts not scored:', e)
     print(f'{datetime.datetime.now():%H:%M} {day} - 1 AM check: one email'); final_mail(day)
 def dupcheck(today, now, day):
     """Once a day: no chart may hold a copied block (Set 22, 2026-12-08)."""

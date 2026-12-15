@@ -34,7 +34,7 @@ pmm = sum(1 for s, v, st, *_ in res if st == 'MISS' and PM[s][1]); pmn = sum(1 f
 rows = ''.join(tr([s, d.NAMES.get(s, ''), f'<b>{v}</b>', f'<b>{st}</b> {rk}', ta, PM[s][0]], '#e3f6e3' if st == 'PASS' else '#fbe4e4' if st == 'MISS' else '#eee')
                for s, v, st, rk, ta in res)
 xrows = ''.join(tr([r['name'], f"<b>{int(r['result']):02d}</b>" if r.get('result') not in (None, '**') else '-',
-                    ('<b>PASS</b>' if int(r['result']) in r['listA'] else '<b>MISS</b>') if r.get('result') not in (None, '**') else 'waiting'])
+                    ('<b>PASS</b>' if int(r['result']) in r['listA'] else '<b>MISS</b>') if r.get('result') not in (None, '**') else ('no result (closed)' if r.get('result') == '**' else 'waiting')])
                 for r in X.values())
 nrows = ''
 if N:

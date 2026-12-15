@@ -10885,7 +10885,8 @@
 0,
 5,
 4
-]
+],
+"result": "39"
 },
 "X2": {
 "name": "Super King Night",
@@ -11179,7 +11180,7 @@
 91,
 94
 ],
-"result": "69"
+"result": "18"
 },
 "X3": {
 "name": "Super King",
@@ -11472,7 +11473,8 @@
 17,
 19,
 18
-]
+],
+"result": "12"
 },
 "X4": {
 "name": "Milan Bazar Morning",
@@ -12059,7 +12061,8 @@
 90,
 93,
 91
-]
+],
+"result": "49"
 },
 "X6": {
 "name": "Milan Bazar Day",
@@ -12352,7 +12355,8 @@
 5,
 7,
 4
-]
+],
+"result": "24"
 },
 "X7": {
 "name": "Gama Morning",

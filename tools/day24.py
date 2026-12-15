@@ -403,8 +403,9 @@ def final_mail(day):
         if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
         ok, rep = verify(day, nxt, heal=True)
         if not ok:
+            first = not os.path.exists(f'{D}/held_{day}')                     # warn ONCE; the hourly re-checks stay quiet
             open(f'{D}/held_{day}', 'w').write('\n'.join(rep)); print(f'{day}: ⛔ emails HELD - data check failed:\n' + '\n'.join(rep))
-            alert([f'{day} emails HELD (not sent) - the data check found a problem, checked again every hour until 10 AM:'] + [l for l in rep if l.startswith('❌')], day)
+            if first: alert([f'{day} emails HELD (not sent) - the data check found a problem; checked again every hour while the laptop is on (until 11 PM), sent the moment it passes:'] + [l for l in rep if l.startswith('❌')], day)
             return
         if os.path.exists(f'{D}/held_{day}'): os.remove(f'{D}/held_{day}')
     if 'oma' not in done:                        # ONE MEN ARMY (user 2026-12-08): its own separate email, once per day
@@ -639,7 +640,15 @@ def final3():
     + review + 4 PDF sheets) and the next day's lists.  Persistent timer: if the laptop sleeps at 1 AM it runs right after it wakes."""
     days = sorted(os.path.basename(f)[:-5] for f in glob.glob(f'{LI}/20??-??-??.json'))
     today = datetime.date.today().isoformat()
-    for day in [d for d in days[-3:] if d < today and not os.path.exists(f'{D}/mailed_final_{d}')]: final3_day(day)
+    todo = [d for d in days[-3:] if d < today and not os.path.exists(f'{D}/mailed_final_{d}')]
+    todo2 = [d for d in days[-3:] if d < today and os.path.exists(f'{D}/final3_started_{d}') and not os.path.exists(f'{D}/mailed_final_{d}')]
+    if not todo and not todo2: print('all days mailed - nothing to do'); return
+    import socket, time                                                    # user 2026-12-15: run by itself whenever the laptop is on - right after
+    for _ in range(40):                                                    # wake-up the internet may not be up yet: wait up to 10 min (DNS only, no visit)
+        try: socket.getaddrinfo('dpbossss.com', 443); socket.getaddrinfo('smtp.gmail.com', 465); break
+        except OSError: time.sleep(15)
+    else: print('no internet after 10 minutes - next hourly try'); return
+    for day in todo: final3_day(day)
     for day in days[-3:]:                                                  # batch started but the email failed -> try again
         if day < today and os.path.exists(f'{D}/final3_started_{day}') and not os.path.exists(f'{D}/mailed_final_{day}'): final_mail(day)
 def final3_day(day):

@@ -2,7 +2,7 @@
 Same-day family rule (tools/sameday_sup40_test.py, spl/sameday_sup40_test.md): later Maharani sets avoid the digits of the
 earlier same-day Maharani results.  SUPREME-40 order with numbers sharing a digit pushed down (w chosen on older years):
 LAST YEAR Set 13 Maharani Day 49.14% -> 54.86%, Set 24 Maharani Night 51.57% -> 54.42%.  Never sure hits.
-Runs at 14:40 15:10 15:40 16:10 16:40 and 19:50 20:20 20:50 21:15 21:45 (day24-maharani.timer, user 2026-12-15: 14:40 alone missed a late Maharani post);
+Runs at 14:40 15:10 15:40 16:10 16:40 and 19:20 19:30 19:40 19:50 20:20 20:50 21:15 21:45 (day24-maharani.timer; Maharani Day jodi is out ~7:15 PM - the open half e.g. "140-5" is NOT the result);
 one site visit per run, and none once that set's list is mailed:
   * Maharani (04) result out  -> new Set 13 list (avoid 04's digits) emailed before Maharani Day opens (5:10 PM)
   * Maharani Day (13) result out -> new Set 24 list (avoid 13's + 04's digits) emailed before Maharani Night opens (10:10 PM)
@@ -30,6 +30,7 @@ def result_of(s, T, st):
     if st.get(s) is not None: return st[s]
     if T[s].get('result') is not None: return T[s]['result']
     old = d.SITE_SETS; d.SITE_SETS = {s: old[s]}; d.ONE_READ = True   # one visit per page (user 2026-12-12)
+    d.NO_CLOSE_WAIT = {s}                                            # user 2026-12-15: read as soon as the site posts it
     buf = io.StringIO()
     try:
         with contextlib.redirect_stdout(buf): got = d.site_update(DAY)
@@ -37,7 +38,11 @@ def result_of(s, T, st):
     finally: d.SITE_SETS = old
     w = [l for l in buf.getvalue().splitlines() if '⚠️' in l]          # 2026-12-12: site warnings were hidden -> 11 Dec Set 24 mail missed
     if w: print('\n'.join(w)); open('day24/maharani_mid_problem.txt', 'a').write(f'{datetime.datetime.now():%Y-%m-%d %H:%M} ' + ' | '.join(w) + '\n')
-    return got.get(s)
+    v = got.get(s)
+    close = next((o['close'] for o in json.load(open('day24/app_order.json')) if o['set'] == s), None)
+    if v == '**' and close and datetime.datetime.now() < datetime.datetime.strptime(f'{DAY} {close}', '%Y-%m-%d %I:%M %p'):
+        print(f'Set {s}: site shows ** / half result before its close time - treated as not out yet'); return None
+    return v
 
 def tally():
     """live record of every earlier mid-day list once its day is scored: mid list v the 1 AM SUPREME-40 list."""

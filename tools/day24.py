@@ -108,6 +108,7 @@ def site_rows(slug):
     R = [[v if v is not None else '**' for v in r] for r in R]
     if sum(len(r) for r in R) < 300: raise RuntimeError(f'{slug}: site page did not look like a chart')
     return R
+NO_CLOSE_WAIT = set()   # user 2026-12-15: Maharani mid-day reads 04/13 as soon as the site posts (app close time is later than the result)
 def site_update(day):
     """For the SITE_SETS still waiting on DAY: take the next site result after the list's history, if the site lines up."""
     T = json.load(open(f'{LI}/{day}.json')); got = {}
@@ -120,7 +121,7 @@ def site_update(day):
     for s, slug in SITE_SETS.items():
         r = T[s]
         if r.get('result') is not None: continue
-        if s in closes and now < closes[s]: continue                             # its game has not closed yet today
+        if s in closes and now < closes[s] and s not in NO_CLOSE_WAIT: continue   # its game has not closed yet today (Maharani mid-day may look earlier)
         if s in last and (now - datetime.datetime.fromisoformat(last[s])).total_seconds() < 15 * 60: continue   # at most every 15 min
         last[s] = now.isoformat(); json.dump(last, open(lf, 'w'))
         mine = results(s)[:r['n_results']]; key = mine[-12:]; why = []; nxt = None

@@ -36,9 +36,9 @@ SITE_SETS = {'02': 'sridevi', '04': 'maharani', '05': 'time-bazar', '06': 'madhu
              # from sattamatkajodi.com (user 2026-12-03, matched by numbers)
              '01': 'https://sattamatkajodi.com/record/raja-rani-morning-chart.php', '03': 'https://sattamatkajodi.com/record/star-morning-chart.php',
              '17': 'https://sattamatkajodi.com/supreme-night-chart.php',
-             # from madhurresult.live panel charts (result = the middle cell; user 2026-12-03)
-             '07': 'https://madhurresult.live/panna/raja-rani-day-chart-record.php', '10': 'https://madhurresult.live/panna/star-day-chart-record.php',
-             '16': 'https://madhurresult.live/panna/star-night-chart-record.php',
+             # from sattamatkaji.bet panel charts (madhurresult.live moved there 2026-12) (result = the middle cell; user 2026-12-03)
+             '07': 'https://sattamatkaji.bet/panna/raja-rani-day-chart-record.php', '10': 'https://sattamatkaji.bet/panna/star-day-chart-record.php',
+             '16': 'https://sattamatkaji.bet/panna/star-night-chart-record.php',
              # from sattamatka.email (user 2026-12-03); one old cell differs (week 4 back: ours 42, site 40), latest 23 identical
              '22': 'https://sattamatka.email/record/rajarani-night-jodi-chart'}
 # Names checked against the sites by numbers (2026-12-03): 19 sets match every result; 01 07 22 match 354-370 of the latest 400
@@ -49,7 +49,7 @@ NAMES = {'01': 'Raja Rani Morning', '02': 'Sridevi', '03': 'Star Morning', '04':
          '18': 'Night Time Bazar', '19': 'Milan Night', '20': 'Rajdhani Night', '21': 'Kalyan Night', '22': 'Raja Rani Night',
          '23': 'Main Bazar', '24': 'Maharani Night'}
 # BACKUP pages (2026-12-03, latest results checked identical): tried when the main site refuses / sends a wrong page / does not line up
-BACKUP = {'02': 'https://sattamatkajodi.com/record/sridevi-satta-jodi-chart.php', '04': 'https://madhurresult.live/panna/maharani-chart-record.php',
+BACKUP = {'02': 'https://sattamatkajodi.com/record/sridevi-satta-jodi-chart.php', '04': 'https://sattamatkaji.bet/panna/maharani-chart-record.php',
           '05': 'https://sattamatkajodi.com/record/time-bazar-chart.php', '06': 'https://sattamatkajodi.com/madhur-day-chart.php',
           '08': 'https://sattamatkajodi.com/record/milan-day-chart.php', '09': 'https://sattamatkajodi.com/record/rajdhani-day-chart.php',
           '11': 'https://sattamatkajodi.com/supreme-day-chart.php', '12': 'https://sattamatkajodi.com/record/kalyan-chart.php',

@@ -45,7 +45,7 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('Updated 2026-12-13 - DEE
                              '12 Kalyan, 13 Maharani Day, 14 Sridevi Night, 15 Madhur Night, 18 Night Time Bazar, 19 Milan Night, '
                              '20 Rajdhani Night, 21 Kalyan Night, 23 Main Bazar, 24 Maharani Night'),
             ('sattamatkajodi.com', '01 Raja Rani Morning, 03 Star Morning, 17 Supreme Night'),
-            ('madhurresult.live', '07 Raja Rani Day, 10 Star Day, 16 Star Night'),
+            ('sattamatkaji.bet (was madhurresult.live)', '07 Raja Rani Day, 10 Star Day, 16 Star Night'),
             ('sattamatka.email', '22 Raja Rani Night'),
             ('Safety', 'A site result is taken only where our latest 12 results are found exactly once on the page. Otherwise nothing is '
                        'added. A result already in the chart is never added twice.'),

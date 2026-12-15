@@ -470,10 +470,16 @@ def verify(day, nxt, heal=False):
             if len(at) != 1: seen.append(f'{host}: our latest 12 found {len(at)} times'); continue
             nxt_site = site[at[0]] if at[0] < len(site) else None
             if res != '**':
+                ahead = site[at[0] + 1:]                                     # user 2026-12-15: the site must not hold a result we do not have
+                if ahead and not r.get('known') and datetime.datetime.now().hour < 9:   # (before 9 AM no new day's result exists yet)
+                    seen.append(f'{host}: site already has {" ".join(ahead)} after {res} - our chart is behind (a late result was closed as ** and the days shifted?)'); continue
                 if nxt_site == f"{int(res):02d}": rep.append(f'✅ set {s} {NAMES[s]}: {res} confirmed on {host}, after {have[-1]}'); seen = None; break
                 seen.append(f'{host}: shows {nxt_site} after our history, we have {res}'); continue
             # ** : the site must not show a number for that day (a number = we missed it)
             c = pos[at[0] - 1] + 1
+            wd = datetime.date.fromisoformat(day).weekday()
+            if not (c < len(cells) and cells[c] == '**') and wd not in closed_weekdays(s):   # user 2026-12-15: ** only on a closed weekday or a ** cell
+                seen.append(f'{host}: no result on a {datetime.date.fromisoformat(day):%A} (the set is normally open) - the site may post it late'); continue
             if c < len(cells) and cells[c] == '**' or nxt_site is None:
                 rep.append(f'✅ set {s} {NAMES[s]}: no result ({"closed on the site" if c < len(cells) and cells[c] == "**" else "site shows nothing yet"}) - {host}'); seen = None; break
             seen.append(f'{host}: shows {nxt_site} but we closed the day as **'); fix[s] = nxt_site; continue
@@ -493,6 +499,13 @@ def verify(day, nxt, heal=False):
         try: get16_fill(nxt); old_fill(nxt)
         except Exception as e: print('GET16/old after heal:', e)
         return verify(day, nxt, heal=False)
+    for pf in sorted(glob.glob(f'{LI}/20??-??-??.json')):                    # (c) the last 3 days' ** must fall on closed weekdays too
+        pd = os.path.basename(pf)[:10]
+        if not (datetime.date.fromisoformat(day) - datetime.timedelta(days=3)).isoformat() <= pd < day: continue
+        P = json.load(open(pf))
+        for s in SETS:
+            if s in SITE_SETS and P[s].get('result') == '**' and datetime.date.fromisoformat(pd).weekday() not in closed_weekdays(s):
+                bad.append(f'❌ set {s} {NAMES[s]}: {pd} ({datetime.date.fromisoformat(pd):%a}) recorded as no result on a normally open day - check the site')
     for x, r in T.get('extras', {}).items():                                  # extra charts (not the university 24): reported, never block
         v = r.get('result'); nx = N.get('extras', {}).get(x, {})
         if v is None: rep.append(f"⚠️ extra {r['name']}: no result scored for {day}")
@@ -500,7 +513,7 @@ def verify(day, nxt, heal=False):
         else: rep.append(f"✅ extra {r['name']}: {'no result (closed)' if v == '**' else v}" + (f", next list after {nx.get('after')}" if nx else ''))
     out = bad + rep; os.makedirs(f'{D}/verify', exist_ok=True)
     open(f'{D}/verify/{day}.md', 'w').write(f'# data check {day} -> lists {nxt} ({datetime.datetime.now():%d %b %H:%M})\n\n' + '\n'.join(f'- {l}' for l in out) + '\n')
-    print(f'data check {day}: {len(rep)} of 24 sets confirmed, {len(bad)} problem(s)'); return not bad, out
+    print(f"data check {day}: {sum(l.startswith('✅ set') for l in rep)} of 24 sets confirmed, {len(bad)} problem(s)"); return not bad, out
 def alert(lines, day):
     """Email a short warning once per distinct problem (site not read, results not lining up, a differing result)."""
     import hashlib, smtplib

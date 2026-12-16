@@ -460,6 +460,7 @@ def final_mail(day):
         else: failed.append(k)
     gapsmail(); mpseq()   # user 2026-12-11: 4 GUN BULLETS email right after the main email
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
+USER_OK = json.load(open(f'{D}/user_confirmed.json')) if os.path.exists(f'{D}/user_confirmed.json') else {}
 def verify(day, nxt, heal=False):
     """User 2026-12-15: 'check carefully before sending the mail - all results correct, after number correct, site correct and its data
     correct; a redirected site must have correct data - confirm thoroughly and only then send'.  Returns (ok, report lines).
@@ -488,6 +489,10 @@ def verify(day, nxt, heal=False):
             host = (REDIRECTS.get(src) or src).split('/')[2] + (' (redirected from ' + src.split('/')[2] + ')' if src in REDIRECTS else '')
             if len(at) != 1: seen.append(f'{host}: our latest 12 found {len(at)} times'); continue
             nxt_site = site[at[0]] if at[0] < len(site) else None
+            uc = USER_OK.get(day, {}).get(s)                                  # user 2026-12-17: a result the user confirmed counts ONLY while the site shows nothing
+            if nxt_site is None and uc:
+                if res == '**': seen.append(f'{host}: not posted yet - you confirmed {uc}'); fix[s] = uc; continue
+                if f"{int(res):02d}" == f"{int(uc):02d}": rep.append(f'✅ set {s} {NAMES[s]}: {res} confirmed by you (not on {host} yet), after {have[-1]}'); seen = None; break
             if res != '**':
                 ahead = site[at[0] + 1:]                                     # user 2026-12-15: the site must not hold a result we do not have
                 if ahead and not r.get('known') and datetime.datetime.now().hour < 9:   # (before 9 AM no new day's result exists yet)

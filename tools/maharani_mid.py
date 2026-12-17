@@ -59,20 +59,24 @@ def tally():
 
 def mail(s, new, old, earlier, T):
     name = d.NAMES[s]; added = sorted(set(new) - set(old)); dropped = sorted(set(old) - set(new))
-    cell = lambda v: f'<span style="background:#c8f0d2;border-radius:4px;padding:0 2px">{v:02d}</span>' if v in added else f'{v:02d}'
+    cell = lambda v: f'<span style="background:#c8f0d2;color:#0b5d1e;border-radius:4px;padding:0 2px">{v:02d}</span>' if v in added else f'{v:02d}'
+    oldc = lambda v: f'<span style="background:#f8d0d0;color:#8a1010;border-radius:4px;padding:0 2px;text-decoration:line-through">{v:02d}</span>' if v in dropped else f'{v:02d}'
     so = sorted(new); grid = '<br>'.join(' '.join(cell(v) for v in so[i:i + 8]) for i in range(0, 40, 8))
+    oo = sorted(old); ogrid = '<br>'.join(' '.join(oldc(v) for v in oo[i:i + 8]) for i in range(0, 40, 8))
+    box = lambda head, sub, body, bg, bd: (f'<div style="display:inline-block;vertical-align:top;width:380px;margin:0 12px 10px 0;border:2px solid {bd};border-radius:8px;{F}">'
+            f'<div style="background:{bg};padding:8px 12px;border-radius:6px 6px 0 0"><b style="color:#1f3b63;font-size:15px">{head}</b>'
+            f' <span style="color:#555;font-size:12px">{sub}</span></div>'
+            f'<div style="font:bold 15px/1.75 Consolas,Menlo,monospace;letter-spacing:2px;padding:8px 12px">{body}</div></div>')
     m, o, n = tally(); ev = ', '.join(f'{d.NAMES[e]} <b>{v:02d}</b>' for e, v in earlier)
     html = (f'<div style="{F};background:#fff8e1;border-left:5px solid #f0b400;padding:8px 12px;font-size:13px">'
-            f'<b>Use this NEW list for Set {s} {name} today ({nice(DAY)})</b> instead of the 1 AM {SUPL(DAY)} list. Today\'s earlier result(s): {ev}. '
+            f'<b>Use the NEW box for Set {s} {name} today ({nice(DAY)})</b> instead of the OLD 1 AM {SUPL(DAY)} list. Today\'s earlier result(s): {ev}. '
             f'Same-day rule: the later Maharani set tends to avoid those digits, so numbers sharing them are moved out. '
             f'Fair test, last year: Maharani Day 49.1% → 54.9%, Maharani Night 51.6% → 54.4%. Not sure hits.</div>'
-            f'<h2 style="margin:20px 0 6px;padding:8px 12px;background:#7a1f5c;color:#fff;border-radius:6px;{F}">👑 MAHARANI MID-DAY – Set {s} {name} – NEW 40 for {nice(DAY)}</h2>'
-            f'<div style="display:inline-block;width:380px;border:1px solid #cdd6e4;border-radius:8px;{F}">'
-            f'<div style="background:#f6e9f2;padding:8px 12px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:15px">{s}. {name}</b>'
-            f' <span style="color:#777;font-size:12px">· after {T[s]["after"]} · {len(added)} numbers changed</span></div>'
-            f'<div style="font:bold 15px/1.75 Consolas,Menlo,monospace;letter-spacing:2px;padding:8px 12px">{grid}</div></div>'
-            f'<p style="{F};font-size:13px"><span style="background:#c8f0d2;padding:0 4px;border-radius:4px">Green</span> = new in, replacing these from the 1 AM list: '
-            f'<b>{" ".join(f"{v:02d}" for v in dropped) or "none"}</b>.</p>'
+            f'<h2 style="margin:20px 0 6px;padding:8px 12px;background:#7a1f5c;color:#fff;border-radius:6px;{F}">👑 MAHARANI MID-DAY – Set {s} {name} – OLD v NEW 40 for {nice(DAY)}</h2>'
+            + box(f'🆕 NEW 40 – USE THIS · {s}. {name}', f'· after {T[s]["after"]} · {len(added)} new in green', grid, '#d9f5e0', '#2e9e4f')
+            + box(f'OLD 40 – 1 AM list · {s}. {name}', f'· after {T[s]["after"]} · {len(dropped)} taken out in red', ogrid, '#eeeeee', '#999999') +
+            f'<p style="{F};font-size:13px">Both boxes in ascending order. <span style="background:#c8f0d2;color:#0b5d1e;padding:0 4px;border-radius:4px">Green</span> = added in the NEW list · '
+            f'<span style="background:#f8d0d0;color:#8a1010;padding:0 4px;border-radius:4px;text-decoration:line-through">Red</span> = taken out of the OLD list. The other {40 - len(added)} numbers are in both.</p>'
             f'<p style="{F};font-size:12px;color:#555">Live record of the mid-day lists so far: <b>{m} of {n}</b> passed (the 1 AM lists on the same rounds: {o} of {n}).</p>')
     text = f'Set {s} {name} NEW 40 for {DAY}: ' + ' '.join(f'{v:02d}' for v in so) + f'\nchanged in: {added}\nout: {dropped}'
     subj = f'👑 MAHARANI MID-DAY – NEW {SUPL(DAY)} list for Set {s} {name} – {nice(DAY)}'

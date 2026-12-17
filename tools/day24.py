@@ -461,6 +461,31 @@ def final_mail(day):
     gapsmail(); mpseq()   # user 2026-12-11: 4 GUN BULLETS email right after the main email
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
 USER_OK = json.load(open(f'{D}/user_confirmed.json')) if os.path.exists(f'{D}/user_confirmed.json') else {}
+def live_board(s, url, day):
+    """user 2026-12-18: on a sattamatkaji panel page the LIVE UPDATES box ('180-99-450' = open panna-jodi-close panna) is the day's result
+    when the chart rows have not posted it yet. Used ONLY if (1) the box is for this set and shows a full result (not a half '140-5'),
+    (2) now is after the day's close time and before 1 hour ahead of the next day's open time (the box cannot yet show the next day),
+    (3) its pannas differ from the last posted cell on the chart (not the old result still showing). Returns the jodi or None."""
+    if 'sattamatkaji.bet/panna/' not in url: return None
+    o = next((x for x in json.load(open(f'{D}/app_order.json')) if x['set'] == s), None)
+    if not o: return None
+    t = lambda d, hm: datetime.datetime.strptime(f'{d} {hm}', '%Y-%m-%d %I:%M %p')
+    nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
+    import urllib.request
+    if not (t(day, o['close']) <= datetime.datetime.now() <= t(nxt, o['open']) - datetime.timedelta(hours=1)): return None
+    try: h = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read().decode('utf8', 'ignore')
+    except Exception: return None
+    i = h.find('LIVE UPDATES'); box = re.sub(r'<[^>]+>', ' ', h[i:i + 1500]) if i >= 0 else ''
+    m = re.search(r'([A-Za-z][A-Za-z -]+?)\s+(\d{3})-(\d{2})-(\d{3})\b', re.sub(r'\s+', ' ', box))
+    if not m or m.group(1).strip().lower() != NAMES[s].lower(): return None
+    cells = re.findall(r'(\d)\s*<br>\s*(\d)\s*<br>\s*(\d)\s*</font>\s*</td>\s*<th>\s*<font[^>]*>\s*(\d\d)\s*</font>\s*</th>\s*<td>\s*<font[^>]*>\s*(\d)\s*<br>\s*(\d)\s*<br>\s*(\d)', h)
+    if not cells: return None
+    last = cells[-1]
+    if (''.join(last[:3]), ''.join(last[4:])) == (m.group(2), m.group(4)): return None      # the box still shows the last posted day
+    v = m.group(3); ov = json.load(open(f'{D}/site_overrides.json'))
+    ov.setdefault(url, {})[day] = v; json.dump(ov, open(f'{D}/site_overrides.json', 'w'), indent=1, ensure_ascii=False)
+    print(f'set {s}: {day} not on the chart rows yet - LIVE UPDATES box shows {m.group(2)}-{v}-{m.group(4)} (saved in site_overrides.json)')
+    return v
 def verify(day, nxt, heal=False):
     """User 2026-12-15: 'check carefully before sending the mail - all results correct, after number correct, site correct and its data
     correct; a redirected site must have correct data - confirm thoroughly and only then send'.  Returns (ok, report lines).
@@ -490,9 +515,10 @@ def verify(day, nxt, heal=False):
             if len(at) != 1: seen.append(f'{host}: our latest 12 found {len(at)} times'); continue
             nxt_site = site[at[0]] if at[0] < len(site) else None
             uc = USER_OK.get(day, {}).get(s)                                  # user 2026-12-17: a result the user confirmed counts ONLY while the site shows nothing
+            if nxt_site is None and not uc: uc = live_board(s, src, day)     # user 2026-12-18: else the page's own LIVE UPDATES box (guarded)
             if nxt_site is None and uc:
-                if res == '**': seen.append(f'{host}: not posted yet - you confirmed {uc}'); fix[s] = uc; continue
-                if f"{int(res):02d}" == f"{int(uc):02d}": rep.append(f'✅ set {s} {NAMES[s]}: {res} confirmed by you (not on {host} yet), after {have[-1]}'); seen = None; break
+                if res == '**': seen.append(f'{host}: not posted yet - confirmed {uc} (you / live box)'); fix[s] = uc; continue
+                if f"{int(res):02d}" == f"{int(uc):02d}": rep.append(f'✅ set {s} {NAMES[s]}: {res} confirmed by you / the live box (not on the {host} rows yet), after {have[-1]}'); seen = None; break
             if res != '**':
                 ahead = site[at[0] + 1:]                                     # user 2026-12-15: the site must not hold a result we do not have
                 if ahead and not r.get('known') and datetime.datetime.now().hour < 9:   # (before 9 AM no new day's result exists yet)

@@ -212,7 +212,7 @@ def oc44sec(T, DATE, prev):
     return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#7a4a00;color:#fff;border-radius:6px;{F}">🎯 OC 4x4 – OPEN 4 x CLOSE 4 – 24 sets – for {nice(DATE)}</h2>'
             f'<p style="{F};font-size:12px;color:#555;margin:2px 0">Per set: <b style="color:#1f3b63">OPEN 4</b> down the side x <b style="color:#7a4a00">CLOSE 4</b> across the top = 16 numbers. '
             f'New formula (36 history features, two models agreeing). Frozen test on the newest 10% of every chart, never seen while building: <b>19.2%</b> '
-            f'(chance 16%, always-same-digits 16.9%) = about 4 sets a day; 23 of 24 sets above chance. Honest: a small edge, never a sure hit. {live}{yl}</p>'
+            f'(chance 16%, always-same-digits 16.9%) = about 4 sets a day; 23 of 24 sets above chance. Honest: a small edge, never a sure hit. {live}{yl}<br><b>Sets 13 Maharani Day and 24 Maharani Night: wait for the 👑 MAHARANI MID-DAY email</b> – it sends an UPDATED grid without today\'s earlier Maharani digits (fair test 25.9% → 29.1% and 21.5% → 27.1%).</p>'
             f'<table cellspacing="6" style="border-collapse:separate"><tr>{cells}</tr></table>')
 
 def oc44_send(DATE, dry=False):

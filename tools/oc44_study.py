@@ -14,13 +14,16 @@ FEATS = ['fr5', 'fr10', 'fr20', 'fr50', 'fr150', 'frall', 'gap', 'gap2', 'step_a
          'wk1', 'wk2', 'col20', 'ofr20', 'cutfr20', 'rk_fr50', 'rk_step', 'rk_mk1', 'rk_gap']
 
 
+SKIP_FIRST = {'24': 569}   # 2026-12-20 audit: Maharani Night's first 569 results (Apr 2021 - 20 Nov 2022) are Maharani Day's copied (569 identical panna days)
+
+
 def load_set(s):
-    """flat results of chart s with row/column; '**' days dropped (as the live code does)."""
+    """flat results of chart s with row/column; '**' days dropped (as the live code does); copied stretches left out (SKIP_FIRST)."""
     seq = []
     for ri, l in enumerate(open(f'day24/charts/set{s}.txt')):
         for ci, t in enumerate(l.split()):
             if re.fullmatch(r'\d\d', t): seq.append((int(t), ri, ci))
-    return seq
+    return seq[SKIP_FIRST.get(s, 0):]
 
 
 def rank_desc(x):

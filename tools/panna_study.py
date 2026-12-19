@@ -14,7 +14,8 @@ def seqs():
     S = {}
     for s in SETS:
         R = json.load(open(f'spl/panel/set{s}.json'))['records']
-        S[s] = [(o, c) for _, _, o, j, c in R if o and c and valid(o) and valid(c) and j == f'{ank(o)}{ank(c)}']
+        S[s] = [(o, c) for ws, dd, o, j, c in R if o and c and valid(o) and valid(c) and j == f'{ank(o)}{ank(c)}'
+                and not (s == '24' and ws <= '2022-11-20')]   # 2026-12-20 audit: copied from Maharani Day before this
     return S
 if __name__ == '__main__':
     S = seqs(); cmd = sys.argv[1]

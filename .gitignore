@@ -23,3 +23,4 @@ spl/oc44_feats*.npz
 tools/*.before_*
 spl/panna*.npz
 spl/panel/raw/
+tools/oc44_model_20??-??.pkl

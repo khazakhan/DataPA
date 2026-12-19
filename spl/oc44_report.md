@@ -64,8 +64,8 @@ Charts that line up by date were tested for "the later result avoids the digits 
 
 | Rule | Raw signal | 4x4 before → after (unseen part) | Adopted |
 |---|---|---|---|
-| Maharani Day avoids today's Maharani digits | z −10.5 | 25.9% → **29.1%** | ✅ (mid-day email) |
-| Maharani Night avoids today's Maharani + Maharani Day digits | z −7.9 / −4.5 | 21.5% → **27.1%** | ✅ (mid-day email) |
+| Maharani Day avoids today's Maharani digits | z −10.5 (−12.2 clean) | 24.0% → **27.2%** (clean unseen, n 716) | ✅ (mid-day email) |
+| Maharani Night avoids today's Maharani + Maharani Day digits | z −9.5 / −4.7 (clean days) | 22.2% → **29.1%** (clean unseen, n 388) | ✅ (mid-day email) |
 | Sridevi avoids yesterday's Sridevi Night digits | z −4.8 | 18.0% → **19.9%** (tune +2.3, final +1.0) | ✅ (1 AM) |
 | Supreme Day → Supreme Night (same day) | z −3.7 | no gain on tune + final | ❌ |
 | Raja Rani Day → Star Day (same day) | z −3.6 | no gain on tune | ❌ |
@@ -110,3 +110,25 @@ Counted from the **20 Dec 2026** results. It is shown in every nightly KK-OC4x4R
 ## Files
 
 `tools/oc44_study.py` (features) · `tools/oc44_routes.py`, `tools/oc44_routes2.py` (tests) · `tools/oc44.py` (live) · `tools/oc44_mail.py` (email) · `spl/oc44_routes.md`, `spl/oc44_routes2.md` (raw results)
+
+## Data audit (2026-12-20)
+
+The panel charts (open panna, jodi, close panna by date) were downloaded for all 24 sets and every pair of sets was compared day by day.
+One problem was found: **Set 24 Maharani Night, 26 Apr 2021 – 20 Nov 2022 (its first 569 results), is a copy of Set 13 Maharani Day**
+(identical jodi on 574 days and identical pannas on 569). No other pair shows copying (all others below 3% equal jodis, chance ~1%).
+
+- The copied stretch is now left out (`SKIP_FIRST` in tools/oc44_study.py; panna study likewise) and the live model was retrained.
+- OC 4x4 effect: last 200 days of every set 19.83% before → 19.79% after (no real change); Set 24 22.5% → 22.0%.
+- Maharani family rule re-tested on the clean days only (after 20 Nov 2022): Maharani Night's digit in that day's Maharani + Maharani Day digits
+  OPEN 21.5% v 35.5% shuffled, CLOSE 29.8% v 36.1% (z −10.0). The copied days had hidden this (all days: z +18.5). The exclusion rule stays.
+  Maharani Day avoiding Maharani: z −12.2 after Nov 2022 (−10.4 all days).
+
+## Panna checks (2026-12-20)
+
+- Do today's pannas avoid the earlier family **panna** digits (all 3 digits of each panna)? No: Maharani→Maharani Day z +0.8,
+  Maharani+Day→Night z 0.0, Sridevi Night→next Sridevi z +1.9, Supreme pairs z −0.7 / −1.3. Only the jodi digits carry the signal.
+- Panna digits as extra OC 4x4 features: final 19.36% → 18.71% (worse) – not used.
+- Within a digit, the 3 most common pannas beat history models (12 pannas a side: 8.77% most-common v 8.80% ML v 5.45% chance).
+- Updated-grid rates re-measured on clean days with exact dates (panel pages), model learned on the first 65% of each chart,
+  judged on the unseen 35% (Dec 2022 onward for Set 24): Maharani Day 24.0% → 27.2% (n 716; last 200 days 21.0% → 26.5%),
+  Maharani Night 22.2% → 29.1% (n 388; last 200 days 22.0% → 33.5%). The earlier 29.1% / 27.1% figures included the copied stretch.

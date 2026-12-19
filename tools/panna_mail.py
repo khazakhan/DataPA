@@ -49,6 +49,13 @@ def build():
     intro = (f'<div style="margin:12px 0 4px;font:12px/1.5 Arial,sans-serif;color:{INK}">For each OPEN 4 and CLOSE 4 digit of today\'s KK-OC4x4RGUN grid, its '
              f'<b>3 most common pannas</b> (from 105,794 pannas on all 24 panel charts). Tested on the newest 10%: the open panna falls inside its 12 about '
              f'<b>8.8%</b> of the time (chance 5.45%), the same for the close panna. Honest: past pannas did not predict the next one better than this list.</div>')
+    try:
+        PT = json.load(open('day24/panna_tally.json'))
+        live = (f'<b>LIVE TALLY</b> (since {nice(PT["from"])}, checked {PT["scored"][:10]}): OPEN panna <b>{PT["open_hits"]} of {PT["n"]}</b> ({100*PT["open_hits"]/PT["n"]:.1f}%) · '
+                f'CLOSE panna <b>{PT["close_hits"]} of {PT["n"]}</b> ({100*PT["close_hits"]/PT["n"]:.1f}%) · expected ~8.8%, chance 5.45%') if PT['n'] else ''
+    except Exception: live = ''
+    live = live or '<b>LIVE TALLY</b>: starts with the first weekly panel check (every Sunday)'
+    intro += f'<div style="margin:4px 0 6px;padding:7px 10px;background:#fff;border-left:4px solid {GOLD};border-radius:6px;font:12px Arial,sans-serif;color:{INK}">{live}</div>'
     keyt = (f'<div style="margin:10px 0 12px;background:#fff;border:1px solid #e3e7ef;border-radius:10px;padding:6px;overflow:hidden">'
             f'<div style="font:bold 10px Arial;color:{MUTE};letter-spacing:1.5px;margin:0 0 4px 4px">PANNA KEY – digit → its 3 most common pannas</div>'
             f'<table cellpadding="0" cellspacing="0"><tr>{key}</tr></table></div>')

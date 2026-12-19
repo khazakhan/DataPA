@@ -257,7 +257,7 @@ def oc44sec(T, DATE, prev):
     foot = (f'<div style="margin-top:8px;padding:10px 14px;background:#f7f8fb;border-radius:8px;font:11px/1.5 Arial,sans-serif;color:{MUTE}">'
             f'How it was tested: every past result of the 24 charts predicted from its own past only; the newest 10% was kept aside and judged once – 19.2% passed '
             f'(always-same-digits 16.9%, chance 16%) ≈ 4 sets a day; 23 of 24 sets above chance. Sets 13 and 24 get an updated grid in the 👑 MAHARANI MID-DAY email '
-            f'(today\'s earlier Maharani digits dropped: 25.9% → 29.1% and 21.5% → 27.1%); the live tally scores that updated grid for them. Set 02 Sridevi leaves out yesterday\'s Sridevi Night digits (fair test 18.0% → 19.9%). Honest: a small edge, never a sure hit.</div>')
+            f'(today\'s earlier Maharani digits dropped: 24.0% → 27.2% and 22.2% → 29.1%, clean unseen days); the live tally scores that updated grid for them. Set 02 Sridevi leaves out yesterday\'s Sridevi Night digits (fair test 18.0% → 19.9%). Honest: a small edge, never a sure hit.</div>')
     css = (f'<style>.cd{{display:inline-block;vertical-align:top;width:150px;margin:0 6px 8px 0;padding:8px 7px 7px;background:#fff;border:1px solid #e3e7ef;border-radius:12px;box-shadow:0 1px 3px rgba(20,33,61,.08)}}'
            f'.n{{display:inline-block;background:{NAVY};color:{GOLD};font:bold 11px Arial,sans-serif;border-radius:6px;padding:2px 6px}}.nm{{font:bold 12px Arial,sans-serif;color:{INK}}}'
            f'.g{{border-collapse:separate;margin:auto}}.h{{width:27px;height:25px;text-align:center}}'

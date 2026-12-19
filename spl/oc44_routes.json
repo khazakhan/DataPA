@@ -1,0 +1,1 @@
+{"winner": "R3", "gbm_cfg": {"it": 150, "lr": 0.05, "leaves": 7, "msl": 800}, "top8": ["gap", "step_all", "lag1", "fr5", "gap2", "rk_gap", "lag2", "frall"]}

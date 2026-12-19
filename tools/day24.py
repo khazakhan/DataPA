@@ -260,6 +260,8 @@ def make(day):
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
     try: get16_fill(day)
     except Exception as e: print('GET16 not made:', e)
+    try: subprocess.run([sys.executable, 'tools/oc44.py', 'fill', day], check=True)   # 🎯 OC 4x4 (user 2026-12-19)
+    except Exception as e: print('OC 4x4 not made:', e)
     try: old_fill(day)
     except Exception as e: print('old SUPREME-40 list not made:', e)
     make_extra(day)
@@ -548,6 +550,8 @@ def verify(day, nxt, heal=False):
         json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0); json.dump(N, open(f'{LI}/{nxt}.json', 'w'), indent=0)
         try: get16_fill(nxt); old_fill(nxt)
         except Exception as e: print('GET16/old after heal:', e)
+        try: subprocess.run([sys.executable, 'tools/oc44.py', 'fill', nxt], check=True)
+        except Exception as e: print('OC 4x4 after heal:', e)
         return verify(day, nxt, heal=False)
     for pf in sorted(glob.glob(f'{LI}/20??-??-??.json')):                    # (c) the last 3 days' ** must fall on closed weekdays too
         pd = os.path.basename(pf)[:10]

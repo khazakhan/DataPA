@@ -19,3 +19,5 @@ day24/spl_morning_*
 day24/mailed_steps_*
 day24/final3_started_*
 day24/dupcheck_*
+spl/oc44_feats*.npz
+tools/*.before_*

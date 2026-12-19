@@ -181,6 +181,57 @@ def opensec(T, DATE, prev):
             f'<table border="1" cellpadding="4" style="border-collapse:collapse;border-color:#bbb;{F};font-size:13px">'
             f'<tr style="background:#e6f4ea"><th>Set</th><th>💪 OPEN</th><th>Next 2</th><th>CLOSE 4</th><th>Weakest</th></tr>{rows}</table>')
 
+def oc44sec(T, DATE, prev):
+    """🎯 OC 4x4 (user 2026-12-19, tools/oc44.py): OPEN 4 x CLOSE 4 = 16 numbers per set from the final formula
+    (logistic formula + gradient boosting, 36 history features).  Frozen test on the newest 10% (never touched): 19.22%
+    (chance 16%, fixed-digit bar 16.9%); unseen sets 18.4-18.6%; 23 of 24 sets above 16%.  Live counted from 20 Dec 2026."""
+    import glob
+    h = m = 0
+    for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
+        dd = os.path.basename(f)[:10]
+        if dd >= DATE or dd < '2026-12-20': continue
+        P = json.load(open(f))
+        for s in d.SETS:
+            r = P.get(s) or {}; v = r.get('result'); g = r.get('oc44')
+            if v in (None, '**') or not g: continue
+            m += 1; h += int(v) in g['grid']
+    yl = ''
+    pf = f'day24/lists/{prev}.json'
+    if os.path.exists(pf) and prev >= '2026-12-20':
+        P = json.load(open(pf)); ok = [s for s in d.SETS if (P.get(s) or {}).get('oc44') and P[s].get('result') not in (None, '**')]
+        w = [f'{s} ({int(P[s]["result"]):02d})' for s in ok if int(P[s]['result']) in P[s]['oc44']['grid']]
+        if ok: yl = f' Yesterday: <b>{len(w)} of {len(ok)}</b>' + (f' – Set {", ".join(w)}' if w else '') + '.'
+    live = f'Live so far: <b>{h} of {m}</b> ({100*h/m:.1f}%).' if m else 'Live tally starts with the 20 Dec results.'
+    def grid(g):
+        hd = ''.join(f'<td style="padding:1px 4px;color:#7a4a00;font-weight:bold">{u}</td>' for u in g['close'])
+        body = ''.join(f'<tr><td style="padding:1px 4px;color:#1f3b63;font-weight:bold">{t}</td>' + ''.join(f'<td style="padding:1px 4px">{t}{u}</td>' for u in g['close']) + '</tr>' for t in g['open'])
+        return f'<table style="font:13px Consolas,monospace;border-collapse:collapse;margin:auto"><tr><td></td>{hd}</tr>{body}</table>'
+    cells = ''.join(f'<td style="padding:5px 6px;border:1px solid #d9c9a8;border-radius:6px;text-align:center;vertical-align:top;{F}">'
+                    f'<div style="font-size:11px;color:#555;margin-bottom:2px">{s} {d.NAMES.get(s, "")}</div>{grid(T[s]["oc44"])}</td>'
+                    + ('</tr><tr>' if i % 6 == 5 else '') for i, s in enumerate([s for s in d.SETS if (T.get(s) or {}).get('oc44')]))
+    return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#7a4a00;color:#fff;border-radius:6px;{F}">🎯 OC 4x4 – OPEN 4 x CLOSE 4 – 24 sets – for {nice(DATE)}</h2>'
+            f'<p style="{F};font-size:12px;color:#555;margin:2px 0">Per set: <b style="color:#1f3b63">OPEN 4</b> down the side x <b style="color:#7a4a00">CLOSE 4</b> across the top = 16 numbers. '
+            f'New formula (36 history features, two models agreeing). Frozen test on the newest 10% of every chart, never seen while building: <b>19.2%</b> '
+            f'(chance 16%, always-same-digits 16.9%) = about 4 sets a day; 23 of 24 sets above chance. Honest: a small edge, never a sure hit. {live}{yl}</p>'
+            f'<table cellspacing="6" style="border-collapse:separate"><tr>{cells}</tr></table>')
+
+def oc44_send(DATE, dry=False):
+    """🎯 OC 4x4 in its own small email (user 2026-12-19) - the GAPS email is already near Gmail's 102 KB clip."""
+    import time
+    T = json.load(open(f'day24/lists/{DATE}.json'))
+    if not any((T.get(s) or {}).get('oc44') for s in d.SETS): print('OC 4x4: not in the lists file - no email'); return
+    prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat()
+    html = f'<div style="{F};max-width:900px">' + oc44sec(T, DATE, prev) + '</div>'
+    text = '\n'.join(f'Set {s} {d.NAMES.get(s, "")}: OPEN 4 {" ".join(map(str, T[s]["oc44"]["open"]))} x CLOSE 4 {" ".join(map(str, T[s]["oc44"]["close"]))}'
+                     for s in d.SETS if (T.get(s) or {}).get('oc44'))
+    subj = f'🎯 OC 4x4 – OPEN 4 x CLOSE 4 – 24 sets – for {nice(DATE)}'
+    print(subj, len(html.encode()), 'bytes')
+    if dry: open(os.path.expanduser('~/.cache/oc44_preview.html'), 'w').write(html); return
+    import oma_mail
+    for t in range(3):
+        try: oma_mail.send(subj, html, text); print('OC 4x4 email sent'); return
+        except Exception as e: print('OC 4x4 email failed', t + 1, e); time.sleep(20)
+
 def build(DATE):
     T = json.load(open(f'day24/lists/{DATE}.json'))
     prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat(); pf = f'day24/lists/{prev}.json'; yl = yt = ''
@@ -217,3 +268,4 @@ if __name__ == '__main__':
         open(os.path.expanduser('~/.cache/gaps_preview.html'), 'w').write(html); sys.exit()
     import oma_mail; oma_mail.send(subj, html, text)
     print('GAPS-SUPREME-40 email sent')
+    oc44_send(DATE)

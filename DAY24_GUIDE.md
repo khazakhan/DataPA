@@ -14,7 +14,7 @@ Folder: `cd ~/DataScinceAnal`
 
 A timer missed while the laptop was off runs as soon as it wakes. Timers keep running when you are logged out.
 **What stops them:** the laptop switched off, or no internet.
-**Lid closed:** after the one-time setup (`sudo bash ~/.config/day24/lid_setup.sh`, laptop-only, not in git) the laptop keeps running with the lid closed **on the charger**, and **on battery** it wakes itself 1 minute before each job and sleeps again when the job is done. Test: `bash ~/.config/day24/lidtest.sh`.
+**Lid closed:** set up 2026-12-20 (`sudo bash ~/.config/day24/lid_setup.sh`, laptop-only, not in git; lid-closed mail test passed): the laptop keeps running with the lid closed **on the charger**, and **on battery** it wakes itself 1 minute before each job and sleeps again when the job is done. Test: `bash ~/.config/day24/lidtest.sh`.
 
 ## 2. A set's result is missing on the chart
 
@@ -60,3 +60,121 @@ Each warning is mailed once per distinct problem.
 
 Logs: `day24/watch.log` (1 AM run), `day24/maharani_mid.log`, `day24/panna_tally.log`, `day24/oc44_retrain.log`, `journalctl --user -u day24-final3`.
 Mail settings (password) only in `~/.config/day24/send.env` – never in git.
+
+## 5. COMPLETE command list (everything built since the start)
+
+All from `cd ~/DataScinceAnal`. `[DAY]` = 2026-12-20 style; `--dry` = build only, send nothing.
+
+### 5a. DAY-24 daily – `bash day24.sh …`
+| Command | What it does |
+|---|---|
+| `bash day24.sh` / `bash day24.sh DAY` | the day's table (lists + results so far) |
+| `bash day24.sh allmail [DAY]` (= `sendnow`) | **all 6 emails at once** after the data check |
+| `bash day24.sh check [DAY]` | data check only |
+| `bash day24.sh confirm DAY "set NN: RR"` | save a live result you read yourself |
+| `bash day24.sh score DAY "set 3: 74"` | record result(s), show + send, then asks Team A y/n |
+| `bash day24.sh site [DAY]` | read the 17 site sets for DAY, show + send, Team A y/n |
+| `bash day24.sh teamA [DAY]` | Team A table (shown + sent) |
+| `bash day24.sh tally` | passes per day (live and Team A) |
+| `bash day24.sh tally-panna` | KK-PANNA live tally |
+| `bash day24.sh send [DAY]` | send the live table again |
+| `bash day24.sh timers` / `help` | timers next/last run / this command list |
+
+### 5b. DAY-24 engine – `python3 tools/day24.py …`
+| Command | What it does |
+|---|---|
+| `status` | last 3 results of every set + whether today's lists exist |
+| `add NN r1 r2 …` | catch-up: append missed results to set NN (no scoring) |
+| `sync NN "…"` | line up set NN's chart with given results |
+| `make [DAY]` | SUPREME-40 lists (+ OC 4x4, GET16, old list) for the next result of every set |
+| `score DAY "01=23 02=45 …"` | score, append, update tracker, make next lists |
+| `show [DAY]` / `showA [DAY]` | live table / Team A table |
+| `site [DAY]` / `extra [DAY]` | read the site sets / the extra charts |
+| `final3` | the 1 AM job by hand (what the timer runs) |
+| `sendnow [DAY]` / `check [DAY]` / `confirm DAY "…"` | as in 5a |
+| `ocfill` / `get16` / `oldfill [DAY]` | rebuild only the OPEN/CLOSE line / GET16 / old SUPREME-40 list in DAY's lists file |
+| `tally` | passes per day |
+| `watch` / `cron` | old 5-minute / hourly checks (timers OFF on purpose) |
+
+### 5c. Each email by itself
+| Command | Email |
+|---|---|
+| `python3 tools/day24_allmail.py DAY [--dry]` | MAIN (all-in-one) |
+| `python3 tools/oma_mail.py DAY [--dry]` | ONE MEN ARMY (`oma_mail.py train` = retrain its model) |
+| `python3 tools/oc44_mail.py LISTDAY [--dry]` | 🎯 KK-OC4x4RGUN |
+| `python3 tools/panna_mail.py LISTDAY [--dry]` | 🎴 KK-PANNA |
+| `python3 tools/gaps_mail.py LISTDAY [--dry]` | 🔫 4 GUN BULLETS (GAPS-SUPREME-40) |
+| `python3 tools/mp_seq_mail.py LISTDAY [--dry]` | 🌼 ALL LISTS (MANGALPUSHPA + Sets 01-24) |
+| `python3 tools/maharani_mid.py [DAY] [--dry]` | 👑 Maharani mid-day emails |
+| `python3 tools/spl_mail.py DAY [--dry]` / `python3 tools/sptd_mail.py DAY` | SPL / TARA DP section |
+| `python3 tools/day24_send.py [DAY] [--dry]` | live table email |
+| `python3 tools/day24_final.py` / `day24_entry.py` / `day24_review.py DAY [--dry]` | older separate final / entry / review emails |
+| `python3 tools/failmail.py test` | test ⚠️ STOPPED email |
+
+LISTDAY = the day the lists are for (the day after the results day).
+
+### 5d. OC 4x4 and panna
+| Command | What it does |
+|---|---|
+| `python3 tools/oc44.py show [SET]` | next OPEN 4 / CLOSE 4 per set |
+| `python3 tools/oc44.py fill DAY` | save the grid into day24/lists/DAY.json |
+| `python3 tools/oc44.py train` | retrain the model (all history) |
+| `sh tools/oc44_monthly.sh` | the monthly retrain with check + restore (what the timer runs) |
+| `python3 tools/oc44_study.py build` / `test` | rebuild features / frozen test report |
+| `python3 tools/panel_fetch.py fetch [SET …] [--force]` / `parse` | download panel pages once / parse + line-up check |
+| `python3 tools/panna.py freq` / `show` | rebuild panna table (keep FROZEN during the tally) / show top 3 per digit |
+| `python3 tools/panna_tally.py run` / `score` | download + score / score only |
+
+### 5e. SPL, TARA DP, OPS-4
+| Command | What it does |
+|---|---|
+| `python3 tools/spl_fetch.py dp` (or `ll`, `all`; add `--only-missing`) | fetch SPL charts |
+| `python3 tools/spl_entry.py DAY [--results] [--dry]` | SPL picks / results |
+| `python3 tools/sptd_daily.py [--fetch] [--train]` / `sptd_fetch.py tr` (or `p2`, `all`) | TARA DP daily / fetch |
+| `python3 tools/ops4.py [DAY]` | OPS-4 operation queue |
+
+### 5f. RRR rounds (series pages)
+| Command | What it does |
+|---|---|
+| `tools/round.sh show rrr_datasets/af341.txt` | print the page, change nothing |
+| `tools/round.sh af N RESULT` | one round: dataset + record + counters + next page |
+| `python3 DataProcessing.py < rrr_datasets/X.txt` | same page directly |
+| `python3 tools/chat_page.py rrr_datasets/X.txt` | the chat page only |
+| `python3 tools/builder60.py …` / `python3 tools/record_round.py …` | BHARAT BUILDER 60 / record a round |
+| `./run.sh` | old paste-in runner (type END to finish) |
+
+### 5g. 24-set test and checks
+| Command | What it does |
+|---|---|
+| `python3 tools/holdout_status.py` | 24-set test progress |
+| `bash tools/resume_holdout.sh` | resume the 24-set test after a shutdown |
+| `python3 tools/holdout7.py holdout_sets/set01.txt [K] [JOBS]` / `allrounds.py …` | walk-forward tests |
+| `python3 tools/stars_check.py DAY …` | star checks for days |
+| `python3 tools/f4_block_check.py` / `sharp_block_check.py` / `vote40_block_check.py` / `oc_grid_block_check.py NO NC` | block checks |
+| `python3 tools/list_audit.py` | list audit |
+
+### 5h. Laptop (not in git)
+| Command | What it does |
+|---|---|
+| `sudo bash ~/.config/day24/lid_setup.sh` (`… undo`) | lid-closed setup (done 2026-12-20) / remove it |
+| `bash ~/.config/day24/lidtest.sh` | wake + mail test with the lid closed |
+
+### 5i. Studies (research only – each prints or writes its own test report in `spl/`)
+`oc44_routes.py`, `oc44_routes2.py`, `panna_study.py`, `panna_routes.py`, `oc_deep_study.py`, `oc_mix_study.py`, `openclose_study.py`, `open_robust_study.py`,
+`oma_oc_study.py`, `edrpass_test.py`, `edrpass_replay.py`, `spl_test.py`, `spl_model.py`, `sptd_test.py`, `sptd_miss_study.py`, `books_study.py`, `near1_study.py`,
+`randomness_tests.py`, `single_pick_study.py`, `simple_rules.py`, `slot4_study.py`, `final4_combo_search.py`, `f4_*`, `fff40_*`, `final40_*`, `sup40_*`,
+`supreme10_*`, `supreme40_*`, `sharp*`, `star*`, `guarantee_*`, `newset_*`, `follower_test.py`, `specialist24_test.py` (+ the `*_run.sh` wrappers that chain them).
+
+## 6. What was built, from the start until now
+
+| When (2026) | Built |
+|---|---|
+| Jul – Nov | RRR rounds (series A … AF): `DataProcessing.py` page, table 4, OCJP FINAL 4 / FINAL 8 / FINAL 10, ONE-MEN-ARMY, BOOSTER, BHARAT BUILDER 60, `tools/round.sh` |
+| 27 Nov | 24-set FINAL 4 walk-forward test finished (4.26% v 4% chance, 54,709 rounds) |
+| 2 Dec | DAY-24 tracker: SUPREME-40 for all 24 sets, daily passes |
+| 4 – 8 Dec | SPL single prediction, TARA DP (SPTD), ONE MEN ARMY OPEN/CLOSE, OPS-4, 1 AM timer + one email |
+| 10 – 11 Dec | ALL LISTS email (MANGALPUSHPA + Sets 01-24), 4 GUN BULLETS / GAPS email, ROBUST GET16, Maharani mid-day emails |
+| 12 – 13 Dec | one dpboss visit per run (dpcache, mirrors), DEEP SUPREME-40 live |
+| 15 – 18 Dec | VERIFY BEFORE ANY MAIL (held + hourly retries), site overrides, user-confirmed results, sattamatkaji LIVE UPDATES box |
+| 19 Dec | 🎯 KK-OC4x4RGUN (OPEN 4 × CLOSE 4, 19.2% v 16.9% bar) + Maharani / Sridevi family rules |
+| 20 Dec | 🎴 KK-PANNA + weekly live tally; Set 24 copied-stretch fix; monthly OC retrain; live result from dpboss headers; ⚠️ warning emails; `allmail` / `check` / `confirm`; lid-closed setup; this guide |

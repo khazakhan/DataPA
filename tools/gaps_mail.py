@@ -182,10 +182,16 @@ def opensec(T, DATE, prev):
             f'<tr style="background:#e6f4ea"><th>Set</th><th>💪 OPEN</th><th>Next 2</th><th>CLOSE 4</th><th>Weakest</th></tr>{rows}</table>')
 
 def oc44sec(T, DATE, prev):
-    """🎯 OC 4x4 (user 2026-12-19, tools/oc44.py): OPEN 4 x CLOSE 4 = 16 numbers per set from the final formula
-    (logistic formula + gradient boosting, 36 history features).  Frozen test on the newest 10% (never touched): 19.22%
-    (chance 16%, fixed-digit bar 16.9%); unseen sets 18.4-18.6%; 23 of 24 sets above 16%.  Live counted from 20 Dec 2026."""
+    """🎯 KK-OC4x4RGUN (user 2026-12-19/20, tools/oc44.py): OPEN 4 x CLOSE 4 = 16 numbers per set from the final formula
+    (logistic formula + gradient boosting, 36 history features).  Frozen test on the newest 10% (never touched): 19.2%
+    (chance 16%, fixed-digit bar 16.9%); unseen sets 18.4-18.6%; 23 of 24 sets above 16%.  Live counted from 20 Dec 2026.
+    Design (user 2026-12-20 'design this very beautifully'): navy/gold cards that wrap 2-up on a phone."""
     import glob
+    NAVY, GOLD, INK, MUTE, CREAM = '#14213d', '#f4a300', '#1d2433', '#6b7280', '#fff8e7'
+    MID = json.load(open('day24/maharani_mid.json')) if os.path.exists('day24/maharani_mid.json') else {}
+    def used(day, s, g):   # Sets 13/24: the UPDATED grid from the Maharani mid-day email is the one the user plays (user 2026-12-20)
+        u = (MID.get(day) or {}).get(f'oc44_{s}')
+        return {t * 10 + c for t in u['open'] for c in u['close']} if u else set(g['grid'])
     h = m = 0
     for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
         dd = os.path.basename(f)[:10]
@@ -194,26 +200,66 @@ def oc44sec(T, DATE, prev):
         for s in d.SETS:
             r = P.get(s) or {}; v = r.get('result'); g = r.get('oc44')
             if v in (None, '**') or not g: continue
-            m += 1; h += int(v) in g['grid']
-    yl = ''
+            m += 1; h += int(v) in used(dd, s, g)
+    yhits, yn = [], 0
     pf = f'day24/lists/{prev}.json'
     if os.path.exists(pf) and prev >= '2026-12-20':
         P = json.load(open(pf)); ok = [s for s in d.SETS if (P.get(s) or {}).get('oc44') and P[s].get('result') not in (None, '**')]
-        w = [f'{s} ({int(P[s]["result"]):02d})' for s in ok if int(P[s]['result']) in P[s]['oc44']['grid']]
-        if ok: yl = f' Yesterday: <b>{len(w)} of {len(ok)}</b>' + (f' – Set {", ".join(w)}' if w else '') + '.'
-    live = f'Live so far: <b>{h} of {m}</b> ({100*h/m:.1f}%).' if m else 'Live tally starts with the 20 Dec results.'
-    def grid(g):
-        hd = ''.join(f'<td style="padding:1px 4px;color:#7a4a00;font-weight:bold">{u}</td>' for u in g['close'])
-        body = ''.join(f'<tr><td style="padding:1px 4px;color:#1f3b63;font-weight:bold">{t}</td>' + ''.join(f'<td style="padding:1px 4px">{t}{u}</td>' for u in g['close']) + '</tr>' for t in g['open'])
-        return f'<table style="font:13px Consolas,monospace;border-collapse:collapse;margin:auto"><tr><td></td>{hd}</tr>{body}</table>'
-    cells = ''.join(f'<td style="padding:5px 6px;border:1px solid #d9c9a8;border-radius:6px;text-align:center;vertical-align:top;{F}">'
-                    f'<div style="font-size:11px;color:#555;margin-bottom:2px">{s} {d.NAMES.get(s, "")}</div>{grid(T[s]["oc44"])}</td>'
-                    + ('</tr><tr>' if i % 6 == 5 else '') for i, s in enumerate([s for s in d.SETS if (T.get(s) or {}).get('oc44')]))
-    return (f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#7a4a00;color:#fff;border-radius:6px;{F}">🎯 OC 4x4 – OPEN 4 x CLOSE 4 – 24 sets – for {nice(DATE)}</h2>'
-            f'<p style="{F};font-size:12px;color:#555;margin:2px 0">Per set: <b style="color:#1f3b63">OPEN 4</b> down the side x <b style="color:#7a4a00">CLOSE 4</b> across the top = 16 numbers. '
-            f'New formula (36 history features, two models agreeing). Frozen test on the newest 10% of every chart, never seen while building: <b>19.2%</b> '
-            f'(chance 16%, always-same-digits 16.9%) = about 4 sets a day; 23 of 24 sets above chance. Honest: a small edge, never a sure hit. {live}{yl}<br><b>Sets 13 Maharani Day and 24 Maharani Night: wait for the 👑 MAHARANI MID-DAY email</b> – it sends an UPDATED grid without today\'s earlier Maharani digits (fair test 25.9% → 29.1% and 21.5% → 27.1%).</p>'
-            f'<table cellspacing="6" style="border-collapse:separate"><tr>{cells}</tr></table>')
+        yn = len(ok); yhits = [(s, int(P[s]['result'])) for s in ok if int(P[s]['result']) in used(prev, s, P[s]['oc44'])]
+    wd = datetime.date.fromisoformat(DATE).weekday()
+    off = set()
+    for s in d.SETS:
+        try:
+            if wd in d.closed_weekdays(s): off.add(s)
+        except Exception: pass
+    chip = lambda big, small: (f'<div style="display:inline-block;vertical-align:top;margin:0 5px 6px 0;background:#22335a;border:1px solid #8a6a1e;border-radius:9px;padding:4px 7px;text-align:center;min-width:52px">'
+                               f'<div style="font:bold 16px Georgia,serif;color:{GOLD}">{big}</div><div style="font:10px Arial,sans-serif;color:#d6dbe6">{small}</div></div>')
+    live = f'{h} of {m}' if m else 'Day 1'; lives = f'live ({100*h/m:.1f}%)' if m else 'live tally'
+    yb = f'{len(yhits)} of {yn}' if yn else 'first day'
+    nrun = len([s for s in d.SETS if (T.get(s) or {}).get('oc44') and s not in off])
+    head = (f'<div style="background:{NAVY};background-image:linear-gradient(135deg,#14213d 0%,#24365f 100%);border-radius:14px;padding:16px 16px 10px">'
+            f'<div style="font:bold 10px Arial,sans-serif;color:{GOLD};letter-spacing:2px">OPEN 4 × CLOSE 4 · 16 NUMBERS A SET</div>'
+            f'<div style="font:bold 25px Georgia,serif;color:#ffffff;margin-top:4px">🎯 KK-OC4x4RGUN</div>'
+            f'<div style="font:14px Arial,sans-serif;color:#d6dbe6;margin:2px 0 10px">{nice(DATE)} · {nrun} sets running today</div>'
+            f'{chip("19.2%", "tested")}{chip(live, lives)}{chip(yb, "yesterday")}{chip("16%", "chance")}</div>')
+    ystrip = ''
+    if yn:
+        items = ' '.join(f'<span style="display:inline-block;background:#e7f6ec;border:1px solid #9bd3ae;color:#16653a;border-radius:20px;padding:3px 10px;margin:3px 4px 0 0;font:bold 12px Arial,sans-serif">Set {s} · {v:02d}</span>' for s, v in yhits)
+        ystrip = (f'<div style="margin:12px 0 0;padding:10px 14px;background:#f5fbf7;border-left:4px solid #2e9e4f;border-radius:8px;font:13px Arial,sans-serif;color:{INK}">'
+                  f'<b>✅ Yesterday {len(yhits)} of {yn} passed</b>' + (f'<div>{items}</div>' if items else ' – no set passed yesterday.') + '</div>')
+    run = [s for s in d.SETS if (T.get(s) or {}).get('oc44') and s not in off and 'conf' in T[s]['oc44']]
+    star = set(sorted(run, key=lambda s: -T[s]['oc44']['conf'])[:5])
+    def card(s, g):
+        dim = s in off
+        oo, cc = sorted(g['open']), sorted(g['close'])
+        top = ''.join(f'<td class="h"><span class="k">{u}</span></td>' for u in cc)
+        rows = ''.join(f'<tr><td class="h"><span class="o">{t}</span></td>' + ''.join(f'<td class="c">{t}{u}</td>' for u in cc) + '</tr>' for t in oo)
+        crown = (f'<div style="margin-top:6px;padding:4px 6px;background:#fbeaf3;border-radius:6px;font:bold 10px Arial,sans-serif;color:#7a1f5c">👑 wait for the mid-day UPDATED grid</div>'
+                 if s in ('13', '24') and not dim else '')
+        tag = ''
+        dm = ' style="opacity:.45"' if dim else (f' style="border-color:{GOLD};box-shadow:0 0 0 1px {GOLD};background:#fffdf5"' if s in star else '')
+        return (f'<div class="cd"{dm}><div style="margin-bottom:6px">{tag}<span class="n">{s}</span> <span class="nm">{"⭐ " if s in star else ""}{d.NAMES.get(s, "")}</span></div>'
+                f'<table cellpadding="0" cellspacing="0" class="g"><tr><td></td>{top}</tr>{rows}</table>{crown}</div>')
+    have = [s for s in d.SETS if (T.get(s) or {}).get('oc44')]
+    cards = ''.join(card(s, T[s]['oc44']) for s in have if s not in off)
+    if any(s in off for s in have):
+        cards += (f'<div style="margin:10px 0 8px;font:bold 12px Arial,sans-serif;color:{MUTE};letter-spacing:2px">OFF TODAY</div>'
+                  + ''.join(card(s, T[s]['oc44']) for s in have if s in off))
+    legend = (f'<div style="margin:14px 0 6px;font:12px Arial,sans-serif;color:{MUTE}">'
+              f'<span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:{NAVY};vertical-align:middle"></span> OPEN digit &nbsp; '
+              f'<span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:{GOLD};vertical-align:middle"></span> CLOSE digit &nbsp; '
+              f'each grid = the 16 numbers for that set'
+              + (f'<br>⭐ <b>gold card = one of today\'s surest 5</b> (the formula is most sure about these; tested: its surest 20% passed 21.9% v 17.2% for its least sure – a small edge)' if star else '') + '</div>')
+    foot = (f'<div style="margin-top:8px;padding:10px 14px;background:#f7f8fb;border-radius:8px;font:11px/1.5 Arial,sans-serif;color:{MUTE}">'
+            f'How it was tested: every past result of the 24 charts predicted from its own past only; the newest 10% was kept aside and judged once – 19.2% passed '
+            f'(always-same-digits 16.9%, chance 16%) ≈ 4 sets a day; 23 of 24 sets above chance. Sets 13 and 24 get an updated grid in the 👑 MAHARANI MID-DAY email '
+            f'(today\'s earlier Maharani digits dropped: 25.9% → 29.1% and 21.5% → 27.1%); the live tally scores that updated grid for them. Honest: a small edge, never a sure hit.</div>')
+    css = (f'<style>.cd{{display:inline-block;vertical-align:top;width:150px;margin:0 6px 8px 0;padding:8px 7px 7px;background:#fff;border:1px solid #e3e7ef;border-radius:12px;box-shadow:0 1px 3px rgba(20,33,61,.08)}}'
+           f'.n{{display:inline-block;background:{NAVY};color:{GOLD};font:bold 11px Arial,sans-serif;border-radius:6px;padding:2px 6px}}.nm{{font:bold 12px Arial,sans-serif;color:{INK}}}'
+           f'.g{{border-collapse:separate;margin:auto}}.h{{width:27px;height:25px;text-align:center}}'
+           f'.o,.k{{display:inline-block;width:22px;line-height:22px;border-radius:11px;font:bold 13px Arial,sans-serif}}.o{{background:{NAVY};color:#fff}}.k{{background:{GOLD};color:#2b1d00}}'
+           f'.c{{width:27px;height:25px;text-align:center;background:{CREAM};border:2px solid #fff;border-radius:6px;font:bold 13px Consolas,Menlo,monospace;color:{INK}}}</style>')
+    return css + f'<div style="max-width:760px;margin:auto">{head}{ystrip}{legend}<div>{cards}</div>{foot}</div>'
 
 def oc44_send(DATE, dry=False):
     """🎯 OC 4x4 in its own small email (user 2026-12-19) - the GAPS email is already near Gmail's 102 KB clip."""
@@ -221,15 +267,16 @@ def oc44_send(DATE, dry=False):
     T = json.load(open(f'day24/lists/{DATE}.json'))
     if not any((T.get(s) or {}).get('oc44') for s in d.SETS): print('OC 4x4: not in the lists file - no email'); return
     prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat()
-    html = f'<div style="{F};max-width:900px">' + oc44sec(T, DATE, prev) + '</div>'
+    sec = oc44sec(T, DATE, prev); css, body = sec.split('</style>', 1)
+    html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">{css}</style></head><body style="margin:0;background:#eef1f6"><div style="{F};background:#eef1f6;padding:8px">{body}</div></body></html>'
     text = '\n'.join(f'Set {s} {d.NAMES.get(s, "")}: OPEN 4 {" ".join(map(str, T[s]["oc44"]["open"]))} x CLOSE 4 {" ".join(map(str, T[s]["oc44"]["close"]))}'
                      for s in d.SETS if (T.get(s) or {}).get('oc44'))
-    subj = f'🎯 OC 4x4 – OPEN 4 x CLOSE 4 – 24 sets – for {nice(DATE)}'
+    subj = f'🎯 KK-OC4x4RGUN – OPEN 4 x CLOSE 4 – 24 sets – for {nice(DATE)}'
     print(subj, len(html.encode()), 'bytes')
     if dry: open(os.path.expanduser('~/.cache/oc44_preview.html'), 'w').write(html); return
     import oma_mail
     for t in range(3):
-        try: oma_mail.send(subj, html, text); print('OC 4x4 email sent'); return
+        try: oma_mail.send(subj, html, text); print('KK-OC4x4RGUN email sent'); return
         except Exception as e: print('OC 4x4 email failed', t + 1, e); time.sleep(20)
 
 def build(DATE):
@@ -268,4 +315,3 @@ if __name__ == '__main__':
         open(os.path.expanduser('~/.cache/gaps_preview.html'), 'w').write(html); sys.exit()
     import oma_mail; oma_mail.send(subj, html, text)
     print('GAPS-SUPREME-40 email sent')
-    oc44_send(DATE)

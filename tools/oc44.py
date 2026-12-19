@@ -46,7 +46,9 @@ def predict(s, mdl=None):
     rk = lambda S: np.argsort(np.argsort(S, 1), 1)
     sc = rk(p_lr) + rk(p_gb) + 1e-3 * p_gb
     order = [list(map(int, np.argsort(-sc[k], kind='stable'))) for k in (0, 1)]
-    return {'open': order[0][:4], 'close': order[1][:4], 'open_all': order[0], 'close_all': order[1],
+    pn = p_gb / p_gb.sum(1, keepdims=True)          # user 2026-12-20: model's own sureness -> '⭐ surest 5' (tested: top 20% 21.9% v bottom 17.2%)
+    conf = float(sum(pn[0][x] for x in order[0][:4]) * sum(pn[1][x] for x in order[1][:4]))
+    return {'conf': round(conf, 5), 'open': order[0][:4], 'close': order[1][:4], 'open_all': order[0], 'close_all': order[1],
             'grid': sorted(t * 10 + u for t in order[0][:4] for u in order[1][:4])}
 
 

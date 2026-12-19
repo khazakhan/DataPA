@@ -59,6 +59,17 @@ def tally():
 
 OC_MID = {}
 
+def ocrec(s):
+    """live record of the UPDATED grid v the 1 AM grid for set s (user 2026-12-20 gap check)."""
+    A = json.load(open(SF)) if os.path.exists(SF) else {}; u = o = n = 0
+    for day, st in A.items():
+        g = st.get(f'oc44_{s}'); f = f'{d.LI}/{day}.json'
+        if not g or day >= DAY or not os.path.exists(f): continue
+        r = (json.load(open(f)).get(s) or {}); v = r.get('result')
+        if v in (None, '**') or not r.get('oc44'): continue
+        v = int(v); n += 1; u += v // 10 in g['open'] and v % 10 in g['close']; o += v in r['oc44']['grid']
+    return f'Live so far: UPDATED <b>{u} of {n}</b>, 1 AM grid {o} of {n}.' if n else 'Live record starts with today.'
+
 def mail(s, new, old, earlier, T):
     name = d.NAMES[s]; added = sorted(set(new) - set(old)); dropped = sorted(set(old) - set(new))
     cell = lambda v: f'<span style="background:#c8f0d2;color:#0b5d1e;border-radius:4px;padding:0 2px">{v:02d}</span>' if v in added else f'{v:02d}'
@@ -84,17 +95,19 @@ def mail(s, new, old, earlier, T):
     if g:   # 🎯 OC 4x4 same-day update (user 2026-12-20): drop the digits of today's earlier Maharani results.
         ed = {x for _, v in earlier for x in divmod(v, 10)}
         uo = [x for x in g['open_all'] if x not in ed][:4]; uc = [x for x in g['close_all'] if x not in ed][:4]; OC_MID.update(open=uo, close=uc)
-        def ocg(op, cl, hl):
-            hd = ''.join(f'<td style="padding:1px 5px;color:#7a4a00;font-weight:bold">{u}</td>' for u in cl)
-            bd = ''.join(f'<tr><td style="padding:1px 5px;color:#1f3b63;font-weight:bold">{t}</td>' + ''.join(f'<td style="padding:1px 5px">{t}{u}</td>' for u in cl) + '</tr>' for t in op)
-            return f'<table style="font:bold 14px Consolas,monospace;border-collapse:collapse;background:{hl}"><tr><td></td>{hd}</tr>{bd}</table>'
-        html += (f'<h2 style="margin:20px 0 6px;padding:8px 12px;background:#7a4a00;color:#fff;border-radius:6px;{F}">🎯 OC 4x4 – Set {s} {name} – USE THE UPDATED GRID for {nice(DAY)}</h2>'
+        def ocg(op, cl, hl):   # same navy/gold look as the KK-OC4x4RGUN email (user 2026-12-20)
+            op, cl = sorted(op), sorted(cl)
+            pill = lambda x, bg, fg: f'<td style="width:30px;height:28px;text-align:center"><span style="display:inline-block;width:24px;line-height:24px;border-radius:12px;background:{bg};color:{fg};font:bold 14px Arial,sans-serif">{x}</span></td>'
+            hd = ''.join(pill(u, '#f4a300', '#2b1d00') for u in cl)
+            bd = ''.join(f'<tr>{pill(t, "#14213d", "#ffffff")}' + ''.join(f'<td style="width:30px;height:28px;text-align:center;background:{hl};border:2px solid #fff;border-radius:6px;font:bold 14px Consolas,Menlo,monospace;color:#1d2433">{t}{u}</td>' for u in cl) + '</tr>' for t in op)
+            return f'<table cellpadding="0" cellspacing="0" style="border-collapse:separate;margin-top:4px"><tr><td></td>{hd}</tr>{bd}</table>'
+        html += (f'<h2 style="margin:20px 0 6px;padding:10px 14px;background:#14213d;color:#f4a300;border-radius:10px;font-size:17px;{F}">🎯 KK-OC4x4RGUN – Set {s} {name} – USE THE UPDATED GRID for {nice(DAY)}</h2>'
                  f'<p style="{F};font-size:13px;margin:2px 0">Today\'s earlier Maharani digits <b>{" ".join(map(str, sorted(ed)))}</b> are dropped and the next best digits move in. '
-                 f'Fair test (unseen part of the chart): Maharani Day 25.9% → <b>29.1%</b>, Maharani Night 21.5% → <b>27.1%</b> (chance 16%). Not sure hits.</p>'
-                 f'<table cellspacing="10"><tr><td style="vertical-align:top;{F}"><b style="color:#2e9e4f">✅ UPDATED – USE THIS</b><br>OPEN {" ".join(map(str, uo))} · CLOSE {" ".join(map(str, uc))}<br>{ocg(uo, uc, "#e8f7ec")}</td>'
-                 f'<td style="vertical-align:top;{F};color:#777"><b>1 AM grid (comparison)</b><br>OPEN {" ".join(map(str, g["open"]))} · CLOSE {" ".join(map(str, g["close"]))}<br>{ocg(g["open"], g["close"], "#f2f2f2")}</td></tr></table>')
+                 f'Fair test (unseen part of the chart): Maharani Day 25.9% → <b>29.1%</b>, Maharani Night 21.5% → <b>27.1%</b> (chance 16%). Not sure hits. {ocrec(s)}</p>'
+                 f'<div style="display:inline-block;vertical-align:top;margin:6px 10px 6px 0;padding:10px 12px;background:#fff;border:2px solid #2e9e4f;border-radius:12px;{F}"><b style="color:#2e9e4f">✅ UPDATED – USE THIS</b>{ocg(uo, uc, "#e8f7ec")}</div>'
+                 f'<div style="display:inline-block;vertical-align:top;margin:6px 10px 6px 0;padding:10px 12px;background:#fff;border:1px solid #d5d9e2;border-radius:12px;opacity:.6;{F}"><b style="color:#6b7280">1 AM grid (comparison)</b>{ocg(g["open"], g["close"], "#f2f2f2")}</div>')
     text = f'Set {s} {name} NEW 40 for {DAY}: ' + ' '.join(f'{v:02d}' for v in so) + f'\nchanged in: {added}\nout: {dropped}'
-    subj = f'👑 MAHARANI MID-DAY – Set {s} {name} – use the OLD 1 AM list (NEW shown for comparison)' + (' + 🎯 OC 4x4 update' if OC_MID else '') + f' – {nice(DAY)}'
+    subj = f'👑 MAHARANI MID-DAY – Set {s} {name} – use the OLD 1 AM list (NEW shown for comparison)' + (' + 🎯 KK-OC4x4RGUN update' if OC_MID else '') + f' – {nice(DAY)}'
     if DRY: open(os.path.expanduser(f'~/.cache/maharani_mid_{s}.html'), 'w').write(html); print(subj); print(text); return True
     import oma_mail; oma_mail.send(subj, html, text); print('MAHARANI MID-DAY email sent', s); return True
 

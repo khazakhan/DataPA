@@ -228,7 +228,7 @@ def oc44sec(T, DATE, prev):
         ystrip = (f'<div style="margin:12px 0 0;padding:10px 14px;background:#f5fbf7;border-left:4px solid #2e9e4f;border-radius:8px;font:13px Arial,sans-serif;color:{INK}">'
                   f'<b>✅ Yesterday {len(yhits)} of {yn} passed</b>' + (f'<div>{items}</div>' if items else ' – no set passed yesterday.') + '</div>')
     run = [s for s in d.SETS if (T.get(s) or {}).get('oc44') and s not in off and 'conf' in T[s]['oc44']]
-    star = set(sorted(run, key=lambda s: -T[s]['oc44']['conf'])[:5])
+    star = set()   # ⭐ surest 5 switched OFF 2026-12-20: fair 3-19 Dec check, gold 15/85 (17.6%) v others 73/289 (25.3%) - not shown until live data proves it (conf still saved)
     def card(s, g):
         dim = s in off
         oo, cc = sorted(g['open']), sorted(g['close'])

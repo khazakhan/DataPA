@@ -1,5 +1,7 @@
 # Running the RRR rounds locally (same tables as in chat)
 
+> DAY-24 daily emails, timers, warnings and all commands: see **DAY24_GUIDE.md** (single command for all emails: `bash day24.sh allmail`).
+
 Everything the chat shows comes from `DataProcessing.py`; the chat only copies its tables.
 
 ## See the current page (changes nothing)

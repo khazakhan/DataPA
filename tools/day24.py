@@ -259,9 +259,9 @@ def make(day):
     out['_made_at'] = datetime.datetime.now().strftime('%d %b %Y %H:%M')
     json.dump(out, open(f'{LI}/{day}.json', 'w'), indent=0)
     try: get16_fill(day)
-    except Exception as e: print('GET16 not made:', e)
+    except Exception as e: print('GET16 not made:', e); alert([f'GET16 list for {day} NOT made ({str(e)[:120]})'], day)
     try: subprocess.run([sys.executable, 'tools/oc44.py', 'fill', day], check=True)   # 🎯 OC 4x4 (user 2026-12-19)
-    except Exception as e: print('OC 4x4 not made:', e)
+    except Exception as e: print('OC 4x4 not made:', e); alert([f'🎯 KK-OC4x4RGUN grid for {day} NOT made ({str(e)[:120]}) - main email still goes; KK-OC4x4RGUN / KK-PANNA will wait'], day)
     try: old_fill(day)
     except Exception as e: print('old SUPREME-40 list not made:', e)
     make_extra(day)
@@ -456,7 +456,10 @@ def final_mail(day):
             except Exception as e: print('GAPS-SUPREME-40 email failed:', e)
             time.sleep(30)
     # user 2026-12-07: everything in ONE email (final + EDRPASS/SPL + review + the 4 PDF sheets) - tools/day24_allmail.py
-    if 'final' in done or 'all' in done: ocmail(); pannamail(); gapsmail(); mpseq(); return                        # this day's email already went (old 7-email days included)
+    def sidecheck():                             # user 2026-12-20: any extra email still not sent after its 3 tries -> warning email at once
+        miss = [n for k, n in (('oc44', '🎯 KK-OC4x4RGUN'), ('panna', '🎴 KK-PANNA'), ('gaps', '🔫 4 GUN BULLETS'), ('mpseq', '🌼 ALL LISTS')) if k not in done]
+        if miss and ('all' in done or 'final' in done): alert([f'{nxt} lists: these emails did NOT go after 3 tries (tried again next hourly run): ' + ', '.join(miss)], day)
+    if 'final' in done or 'all' in done: ocmail(); pannamail(); gapsmail(); mpseq(); sidecheck(); return                        # this day's email already went (old 7-email days included)
     steps = [('all', ['tools/day24_allmail.py', day])]
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     if 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email
@@ -478,33 +481,52 @@ def final_mail(day):
             done[k] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1)
             open(f'{D}/mailed_final_{day}', 'w').write(done[k]); open(f'{D}/mailed_entry_{nxt}', 'w').write(done[k])
         else: failed.append(k)
-    ocmail(); pannamail(); gapsmail(); mpseq()   # user 2026-12-20: KK-OC4x4RGUN right after the main email, then KK-PANNA, then 4 GUN BULLETS
+    ocmail(); pannamail(); gapsmail(); mpseq(); sidecheck()   # user 2026-12-20: KK-OC4x4RGUN right after the main email, then KK-PANNA, then 4 GUN BULLETS
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
 USER_OK = json.load(open(f'{D}/user_confirmed.json')) if os.path.exists(f'{D}/user_confirmed.json') else {}
-def live_board(s, url, day):
+def _ank_ok(op, j, cp):
+    """a real result: both pannas valid (digits ascending, 0 counts as 10) and the jodi = their digit sums."""
+    ok = lambda p: [10 if c == '0' else int(c) for c in p] == sorted(10 if c == '0' else int(c) for c in p)
+    return ok(op) and ok(cp) and j == f'{sum(map(int, op)) % 10}{sum(map(int, cp)) % 10}'
+def live_board(s, url, day, last=None):
     """user 2026-12-18: on a sattamatkaji panel page the LIVE UPDATES box ('180-99-450' = open panna-jodi-close panna) is the day's result
     when the chart rows have not posted it yet. Used ONLY if (1) the box is for this set and shows a full result (not a half '140-5'),
     (2) now is after the day's close time and before 1 hour ahead of the next day's open time (the box cannot yet show the next day),
     (3) its pannas differ from the last posted cell on the chart (not the old result still showing). Returns the jodi or None."""
-    if 'sattamatkaji.bet/panna/' not in url: return None
+    import dpcache
+    dp = dpcache.is_dp(url)
+    if 'sattamatkaji.bet/panna/' not in url and not dp: return None
     o = next((x for x in json.load(open(f'{D}/app_order.json')) if x['set'] == s), None)
     if not o: return None
     t = lambda d, hm: datetime.datetime.strptime(f'{d} {hm}', '%Y-%m-%d %I:%M %p')
     nxt = (datetime.date.fromisoformat(day) + datetime.timedelta(days=1)).isoformat()
     import urllib.request
     if not (t(day, o['close']) <= datetime.datetime.now() <= t(nxt, o['open']) - datetime.timedelta(hours=1)): return None
-    try: h = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read().decode('utf8', 'ignore')
-    except Exception: return None
-    i = h.find('LIVE UPDATES'); box = re.sub(r'<[^>]+>', ' ', h[i:i + 1500]) if i >= 0 else ''
-    m = re.search(r'([A-Za-z][A-Za-z -]+?)\s+(\d{3})-(\d{2})-(\d{3})\b', re.sub(r'\s+', ' ', box))
-    if not m or m.group(1).strip().lower() != NAMES[s].lower(): return None
-    cells = re.findall(r'(\d)\s*<br>\s*(\d)\s*<br>\s*(\d)\s*</font>\s*</td>\s*<th>\s*<font[^>]*>\s*(\d\d)\s*</font>\s*</th>\s*<td>\s*<font[^>]*>\s*(\d)\s*<br>\s*(\d)\s*<br>\s*(\d)', h)
-    if not cells: return None
-    last = cells[-1]
-    if (''.join(last[:3]), ''.join(last[4:])) == (m.group(2), m.group(4)): return None      # the box still shows the last posted day
-    v = m.group(3); ov = json.load(open(f'{D}/site_overrides.json'))
+    if dp:                                                              # user 2026-12-20: dpboss jodi page header 'NAME • 226-08-170' = latest result
+        h = dpcache.cached(url)                                         # the page already read this run - never an extra visit
+        if not h: return None
+        m = re.search(r'class="s-mkt">\s*([^<]+?)\s*</span>\s*<span class="s-sep">[^<]*</span>\s*<span class="s-num">\s*(\d{3})-(\d{2})-(\d{3})\s*<', h)
+        title = re.search(r'<title>\s*(.+?)\s+jodi\b', h, re.I | re.S)
+        if not m or not title or re.sub(r'\W', '', m.group(1)).lower() != re.sub(r'\W', '', title.group(1)).lower(): return None
+        if not _ank_ok(m.group(2), m.group(3), m.group(4)): return None
+        if last is not None and f'{int(last):02d}' == m.group(3): return None     # header still shows the last posted day
+        v = m.group(3)
+    else:
+        v = None
+    if v is None:
+      try: h = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30).read().decode('utf8', 'ignore')
+      except Exception: return None
+      i = h.find('LIVE UPDATES'); box = re.sub(r'<[^>]+>', ' ', h[i:i + 1500]) if i >= 0 else ''
+      m = re.search(r'([A-Za-z][A-Za-z -]+?)\s+(\d{3})-(\d{2})-(\d{3})\b', re.sub(r'\s+', ' ', box))
+      if not m or m.group(1).strip().lower() != NAMES[s].lower() or not _ank_ok(m.group(2), m.group(3), m.group(4)): return None
+      cells = re.findall(r'(\d)\s*<br>\s*(\d)\s*<br>\s*(\d)\s*</font>\s*</td>\s*<th>\s*<font[^>]*>\s*(\d\d)\s*</font>\s*</th>\s*<td>\s*<font[^>]*>\s*(\d)\s*<br>\s*(\d)\s*<br>\s*(\d)', h)
+      if not cells: return None
+      lc = cells[-1]
+      if (''.join(lc[:3]), ''.join(lc[4:])) == (m.group(2), m.group(4)): return None      # the box still shows the last posted day
+      v = m.group(3)
+    ov = json.load(open(f'{D}/site_overrides.json'))
     ov.setdefault(url, {})[day] = v; json.dump(ov, open(f'{D}/site_overrides.json', 'w'), indent=1, ensure_ascii=False)
-    print(f'set {s}: {day} not on the chart rows yet - LIVE UPDATES box shows {m.group(2)}-{v}-{m.group(4)} (saved in site_overrides.json)')
+    print(f'set {s}: {day} not on the chart rows yet - {"page header" if dp else "LIVE UPDATES box"} shows {m.group(2)}-{v}-{m.group(4)} (saved in site_overrides.json)')
     return v
 def verify(day, nxt, heal=False):
     """User 2026-12-15: 'check carefully before sending the mail - all results correct, after number correct, site correct and its data
@@ -535,7 +557,7 @@ def verify(day, nxt, heal=False):
             if len(at) != 1: seen.append(f'{host}: our latest 12 found {len(at)} times'); continue
             nxt_site = site[at[0]] if at[0] < len(site) else None
             uc = USER_OK.get(day, {}).get(s)                                  # user 2026-12-17: a result the user confirmed counts ONLY while the site shows nothing
-            if nxt_site is None and not uc: uc = live_board(s, src, day)     # user 2026-12-18: else the page's own LIVE UPDATES box (guarded)
+            if nxt_site is None and not uc: uc = live_board(s, src, day, site[-1] if site else None)     # user 2026-12-18: else the page's own LIVE UPDATES box (guarded)
             if nxt_site is None and uc:
                 if res == '**': seen.append(f'{host}: not posted yet - confirmed {uc} (you / live box)'); fix[s] = uc; continue
                 if f"{int(res):02d}" == f"{int(uc):02d}": rep.append(f'✅ set {s} {NAMES[s]}: {res} confirmed by you / the live box (not on the {host} rows yet), after {have[-1]}'); seen = None; break
@@ -694,7 +716,18 @@ def sendnow(day=None):
                 print(f'{name}: not sent (try {t + 1} of 3)', r.stdout.strip()[-200:], r.stderr.strip()[-200:])
             except Exception as e: print(f'{name}: failed (try {t + 1} of 3)', e)
             time.sleep(20)
-        else: print(f'❌ {name} email NOT sent - check internet / ~/.config/day24/send.env')
+        else: print(f'❌ {name} email NOT sent - check internet / ~/.config/day24/send.env'); alert([f'{day}: {name} email NOT sent by "bash day24.sh allmail" after 3 tries'], day)
+def confirm(day, text):
+    """user 2026-12-20: a set's result missing on the chart -> the day's LIVE result read by hand (app / live box) is recorded here.
+    It counts ONLY while the site rows still show nothing for that day; a different site number later still fails the check."""
+    f = f'{D}/user_confirmed.json'; U = json.load(open(f)) if os.path.exists(f) else {}
+    got = {f'{int(a):02d}': f'{int(b):02d}' for a, b in re.findall(r'set\s*(\d+)\s*[:=]\s*(\d\d?)\b', text, re.I)}
+    if not got: print('nothing understood - write it like:  bash day24.sh confirm 2026-12-20 "set 13: 35, set 24: 56"'); return
+    bad = [k for k in got if k not in SETS]
+    if bad: print('unknown set number(s):', bad); return
+    U.setdefault(day, {}).update(got); json.dump(U, open(f, 'w'), indent=1, ensure_ascii=False)
+    for k, v in got.items(): print(f'✅ {day} set {k} {NAMES[k]}: {v} saved as YOUR live confirmation (used only while the site shows nothing)')
+    print('now:  bash day24.sh allmail ' + day + '   (checks again and sends every email)')
 def final3():
     """1:00 AM (timer, user 2026-12-08: no hourly emails, no reading the sites all day - ONE check at 1 AM, then ONE email).
     For every recent day not mailed yet (oldest first; covers a laptop that was off or asleep): read the sites once, close the day
@@ -795,6 +828,11 @@ if __name__ == '__main__':
     elif a[0] == 'sync': print(sync(f'{int(a[1]):02d}', ' '.join(a[2:])))
     elif a[0] == 'show': show(a[1] if len(a) > 1 else today)
     elif a[0] == 'sendnow': sendnow(a[1] if len(a) > 1 else None)
+    elif a[0] == 'confirm': confirm(a[1], ' '.join(a[2:]))
+    elif a[0] == 'check':                                  # user 2026-12-20: data check only, sends nothing
+        dy = a[1] if len(a) > 1 and a[1] else (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+        ok, rep = verify(dy, (datetime.date.fromisoformat(dy) + datetime.timedelta(days=1)).isoformat(), heal=False)
+        print('\n'.join(rep)); print(('✅ ' if ok else '⛔ ') + f'{dy}: data check ' + ('PASSED - emails can go' if ok else 'found a problem - nothing would be sent'))
     elif a[0] == 'watch': watch()
     elif a[0] == 'final3': print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M} final3'); final3()
     elif a[0] == 'cron': print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M}'); cron()

@@ -26,7 +26,8 @@ def train():
     mu, sd = X.reshape(-1, X.shape[2]).mean(0), X.reshape(-1, X.shape[2]).std(0) + 1e-9
     lr = LogisticRegression(C=0.05, max_iter=500).fit(long_X((X - mu) / sd, M[:, 1]), (np.tile(np.arange(10), len(Y)) == np.repeat(Y, 10)).astype(int))
     gb = o.fit_hgb(X, Y, rows, **CFG)
-    pickle.dump({'mu': mu, 'sd': sd, 'lr': lr, 'gb': gb, 'feats': o.FEATS, 'n_rounds': len(Y) // 2}, open(MODEL, 'wb'))
+    import sklearn
+    pickle.dump({'mu': mu, 'sd': sd, 'lr': lr, 'gb': gb, 'feats': o.FEATS, 'n_rounds': len(Y) // 2, 'sklearn': sklearn.__version__}, open(MODEL, 'wb'))
     print('saved', MODEL, 'trained on', len(Y), 'side-rows')
 
 
@@ -36,8 +37,23 @@ def next_cell(s):
     return (len(R) - 1, len(R[-1])) if len(R[-1]) < w else (len(R), 0)
 
 
+def load_model():
+    """robust load (2026-12-20): the pickle is tied to the sklearn version - warn loudly when it differs."""
+    import sklearn, warnings
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter('always'); mdl = pickle.load(open(MODEL, 'rb'))
+    v = mdl.get('sklearn', '1.7.2')
+    bad = [x for x in w if 'InconsistentVersion' in type(x.message).__name__]
+    if v != sklearn.__version__ or bad: print(f'⚠️ OC 4x4 model was saved with sklearn {v}, this machine has {sklearn.__version__} - retrain: python3 tools/oc44.py train')
+    if mdl.get('feats') != o.FEATS: raise RuntimeError('OC 4x4 model features differ from tools/oc44_study.py FEATS - retrain')
+    return mdl
+
+
+SAME_DAY_PREV = {'02': '14'}   # 2026-12-20: yesterday's Sridevi Night digits avoided by today's Sridevi (raw z -4.8; 4x4 tune 17.5->19.8, final 19.2->20.2)
+
+
 def predict(s, mdl=None):
-    mdl = mdl or pickle.load(open(MODEL, 'rb'))
+    mdl = mdl or load_model()
     seq = o.load_set(s); ri, ci = next_cell(s); seq = seq + [(0, ri, ci)]     # dummy next result: its features use only the past
     X, _, _ = o.build_set(s, seq=seq, last_only=True)                         # rows: [open, close] for the next position
     side = np.array([0, 1])
@@ -55,11 +71,20 @@ def predict(s, mdl=None):
 def fill(day):
     import importlib.util as _u
     sp = _u.spec_from_file_location('day24', 'tools/day24.py'); d = _u.module_from_spec(sp); a = sys.argv; sys.argv = ['x']; sp.loader.exec_module(d); sys.argv = a
-    f = f'day24/lists/{day}.json'; L = json.load(open(f)); mdl = pickle.load(open(MODEL, 'rb')); done = 0
+    import datetime
+    f = f'day24/lists/{day}.json'; L = json.load(open(f)); mdl = load_model(); done = 0
+    pf = f'day24/lists/{(datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()}.json'
+    Lp = json.load(open(pf)) if os.path.exists(pf) else {}
     for s in d.SETS:
         r = L.get(s) or {}
         if r.get('n_results') != len(d.results(s)): continue
-        r['oc44'] = predict(s, mdl); done += 1
+        g = predict(s, mdl)
+        src = SAME_DAY_PREV.get(s); w = (Lp.get(src) or {}).get('result') if src else None
+        if w not in (None, '**'):
+            ed = set(divmod(int(w), 10)); g['raw'] = {'open': g['open'], 'close': g['close']}
+            g['open'] = [x for x in g['open_all'] if x not in ed][:4]; g['close'] = [x for x in g['close_all'] if x not in ed][:4]
+            g['grid'] = sorted(t * 10 + u for t in g['open'] for u in g['close']); g['adj'] = f'{src}:{int(w):02d}'
+        r['oc44'] = g; done += 1
     json.dump(L, open(f, 'w'), indent=0); print(f'OC 4x4 made for {done} of 24 sets ({day})')
 
 
@@ -67,7 +92,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'train': train()
     elif a[0] == 'show':
-        mdl = pickle.load(open(MODEL, 'rb'))
+        mdl = load_model()
         for k in ([a[1]] if len(a) > 1 else [f'{i:02d}' for i in range(1, 25)]):
             p = predict(k, mdl); print(f'Set {k}: OPEN 4 {" ".join(map(str, p["open"]))} | CLOSE 4 {" ".join(map(str, p["close"]))}')
     elif a[0] == 'fill': fill(a[1])

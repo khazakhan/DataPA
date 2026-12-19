@@ -236,6 +236,10 @@ def oc44sec(T, DATE, prev):
         rows = ''.join(f'<tr><td class="h"><span class="o">{t}</span></td>' + ''.join(f'<td class="c">{t}{u}</td>' for u in cc) + '</tr>' for t in oo)
         crown = (f'<div style="margin-top:6px;padding:4px 6px;background:#fbeaf3;border-radius:6px;font:bold 10px Arial,sans-serif;color:#7a1f5c">👑 wait for the mid-day UPDATED grid</div>'
                  if s in ('13', '24') and not dim else '')
+        if g.get('adj') and not dim:
+            src, wv = g['adj'].split(':')
+            crown += (f'<div style="margin-top:6px;padding:4px 6px;background:#e8f1fb;border-radius:6px;font:bold 10px Arial,sans-serif;color:#1f3b63">'
+                      f'🌙 yesterday\'s {d.NAMES.get(src, src)} {wv} – digits {wv[0]} {wv[1]} left out</div>')
         tag = ''
         dm = ' style="opacity:.45"' if dim else (f' style="border-color:{GOLD};box-shadow:0 0 0 1px {GOLD};background:#fffdf5"' if s in star else '')
         return (f'<div class="cd"{dm}><div style="margin-bottom:6px">{tag}<span class="n">{s}</span> <span class="nm">{"⭐ " if s in star else ""}{d.NAMES.get(s, "")}</span></div>'
@@ -253,7 +257,7 @@ def oc44sec(T, DATE, prev):
     foot = (f'<div style="margin-top:8px;padding:10px 14px;background:#f7f8fb;border-radius:8px;font:11px/1.5 Arial,sans-serif;color:{MUTE}">'
             f'How it was tested: every past result of the 24 charts predicted from its own past only; the newest 10% was kept aside and judged once – 19.2% passed '
             f'(always-same-digits 16.9%, chance 16%) ≈ 4 sets a day; 23 of 24 sets above chance. Sets 13 and 24 get an updated grid in the 👑 MAHARANI MID-DAY email '
-            f'(today\'s earlier Maharani digits dropped: 25.9% → 29.1% and 21.5% → 27.1%); the live tally scores that updated grid for them. Honest: a small edge, never a sure hit.</div>')
+            f'(today\'s earlier Maharani digits dropped: 25.9% → 29.1% and 21.5% → 27.1%); the live tally scores that updated grid for them. Set 02 Sridevi leaves out yesterday\'s Sridevi Night digits (fair test 18.0% → 19.9%). Honest: a small edge, never a sure hit.</div>')
     css = (f'<style>.cd{{display:inline-block;vertical-align:top;width:150px;margin:0 6px 8px 0;padding:8px 7px 7px;background:#fff;border:1px solid #e3e7ef;border-radius:12px;box-shadow:0 1px 3px rgba(20,33,61,.08)}}'
            f'.n{{display:inline-block;background:{NAVY};color:{GOLD};font:bold 11px Arial,sans-serif;border-radius:6px;padding:2px 6px}}.nm{{font:bold 12px Arial,sans-serif;color:{INK}}}'
            f'.g{{border-collapse:separate;margin:auto}}.h{{width:27px;height:25px;text-align:center}}'
@@ -265,7 +269,10 @@ def oc44_send(DATE, dry=False):
     """🎯 OC 4x4 in its own small email (user 2026-12-19) - the GAPS email is already near Gmail's 102 KB clip."""
     import time
     T = json.load(open(f'day24/lists/{DATE}.json'))
-    if not any((T.get(s) or {}).get('oc44') for s in d.SETS): print('OC 4x4: not in the lists file - no email'); return
+    if not any((T.get(s) or {}).get('oc44') for s in d.SETS):
+        print('OC 4x4: not in the lists file - no email')
+        if not dry: d.alert([f'KK-OC4x4RGUN for {DATE} was NOT made (no OC 4x4 in the lists file) - check: python3 tools/oc44.py fill {DATE}'], DATE)   # never fail silently (2026-12-20)
+        return
     prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat()
     sec = oc44sec(T, DATE, prev); css, body = sec.split('</style>', 1)
     html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">{css}</style></head><body style="margin:0;background:#eef1f6"><div style="{F};background:#eef1f6;padding:8px">{body}</div></body></html>'

@@ -437,6 +437,15 @@ def final_mail(day):
                     done['oc44'] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1); return
             except Exception as e: print('KK-OC4x4RGUN email failed:', e)
             time.sleep(30)
+    def pannamail():                             # user 2026-12-20: KK-PANNA - own email right after KK-OC4x4RGUN
+        if 'all' not in done and 'final' not in done or 'panna' in done or 'oc44' not in done: return
+        for t in range(3):
+            try:
+                r = subprocess.run([sys.executable, 'tools/panna_mail.py', nxt], capture_output=True, text=True, timeout=300); print(r.stdout.strip()[-300:], r.stderr.strip()[-300:])
+                if 'KK-PANNA email sent' in r.stdout or 'no OC 4x4 in the lists file' in r.stdout:
+                    done['panna'] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1); return
+            except Exception as e: print('KK-PANNA email failed:', e)
+            time.sleep(30)
     def gapsmail():                              # user 2026-12-11: GAPS-SUPREME-40 (FFF-30/40 numbers not in SUPREME-40) - own separate email
         if 'all' not in done and 'final' not in done or 'gaps' in done: return
         for t in range(3):
@@ -447,7 +456,7 @@ def final_mail(day):
             except Exception as e: print('GAPS-SUPREME-40 email failed:', e)
             time.sleep(30)
     # user 2026-12-07: everything in ONE email (final + EDRPASS/SPL + review + the 4 PDF sheets) - tools/day24_allmail.py
-    if 'final' in done or 'all' in done: ocmail(); gapsmail(); mpseq(); return                        # this day's email already went (old 7-email days included)
+    if 'final' in done or 'all' in done: ocmail(); pannamail(); gapsmail(); mpseq(); return                        # this day's email already went (old 7-email days included)
     steps = [('all', ['tools/day24_allmail.py', day])]
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     if 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email
@@ -469,7 +478,7 @@ def final_mail(day):
             done[k] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1)
             open(f'{D}/mailed_final_{day}', 'w').write(done[k]); open(f'{D}/mailed_entry_{nxt}', 'w').write(done[k])
         else: failed.append(k)
-    ocmail(); gapsmail(); mpseq()   # user 2026-12-20: KK-OC4x4RGUN right after the main email, then 4 GUN BULLETS
+    ocmail(); pannamail(); gapsmail(); mpseq()   # user 2026-12-20: KK-OC4x4RGUN right after the main email, then KK-PANNA, then 4 GUN BULLETS
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
 USER_OK = json.load(open(f'{D}/user_confirmed.json')) if os.path.exists(f'{D}/user_confirmed.json') else {}
 def live_board(s, url, day):
@@ -675,6 +684,7 @@ def sendnow(day=None):
     for name, cmd, ok in (('ONE MEN ARMY', ['tools/oma_mail.py', day], 'ONE MEN ARMY email sent'),
                           ('MAIN (all-in-one)', ['tools/day24_allmail.py', day], 'all-in-one email sent'),
                           ('KK-OC4x4RGUN', ['tools/oc44_mail.py', nxt], 'KK-OC4x4RGUN email sent'),
+                          ('KK-PANNA', ['tools/panna_mail.py', nxt], 'KK-PANNA email sent'),
                           ('4 GUN BULLETS', ['tools/gaps_mail.py', nxt], 'GAPS-SUPREME-40 email sent'),
                           ('ALL LISTS', ['tools/mp_seq_mail.py', nxt], 'MANGALPUSHPA + 1-24 email sent')):
         for t in range(3):

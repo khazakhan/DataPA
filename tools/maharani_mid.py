@@ -101,11 +101,15 @@ def mail(s, new, old, earlier, T):
             hd = ''.join(pill(u, '#f4a300', '#2b1d00') for u in cl)
             bd = ''.join(f'<tr>{pill(t, "#14213d", "#ffffff")}' + ''.join(f'<td style="width:30px;height:28px;text-align:center;background:{hl};border:2px solid #fff;border-radius:6px;font:bold 14px Consolas,Menlo,monospace;color:#1d2433">{t}{u}</td>' for u in cl) + '</tr>' for t in op)
             return f'<table cellpadding="0" cellspacing="0" style="border-collapse:separate;margin-top:4px"><tr><td></td>{hd}</tr>{bd}</table>'
+        import panna as P_
+        pan = (f'<p style="{F};font-size:13px;margin:6px 0"><b>🎴 KK-PANNA for the UPDATED digits</b> (3 most common pannas each):<br>OPEN: '
+               + ' · '.join(f'<b>{x}</b> {" ".join(P_.top(x))}' for x in sorted(uo)) + '<br>CLOSE: ' + ' · '.join(f'<b>{x}</b> {" ".join(P_.top(x))}' for x in sorted(uc)) + '</p>')
         html += (f'<h2 style="margin:20px 0 6px;padding:10px 14px;background:#14213d;color:#f4a300;border-radius:10px;font-size:17px;{F}">🎯 KK-OC4x4RGUN – Set {s} {name} – USE THE UPDATED GRID for {nice(DAY)}</h2>'
                  f'<p style="{F};font-size:13px;margin:2px 0">Today\'s earlier Maharani digits <b>{" ".join(map(str, sorted(ed)))}</b> are dropped and the next best digits move in. '
                  f'Fair test (unseen part of the chart): Maharani Day 25.9% → <b>29.1%</b>, Maharani Night 21.5% → <b>27.1%</b> (chance 16%). Not sure hits. {ocrec(s)}</p>'
                  f'<div style="display:inline-block;vertical-align:top;margin:6px 10px 6px 0;padding:10px 12px;background:#fff;border:2px solid #2e9e4f;border-radius:12px;{F}"><b style="color:#2e9e4f">✅ UPDATED – USE THIS</b>{ocg(uo, uc, "#e8f7ec")}</div>'
                  f'<div style="display:inline-block;vertical-align:top;margin:6px 10px 6px 0;padding:10px 12px;background:#fff;border:1px solid #d5d9e2;border-radius:12px;opacity:.6;{F}"><b style="color:#6b7280">1 AM grid (comparison)</b>{ocg(g["open"], g["close"], "#f2f2f2")}</div>')
+    if g: html += pan
     text = f'Set {s} {name} NEW 40 for {DAY}: ' + ' '.join(f'{v:02d}' for v in so) + f'\nchanged in: {added}\nout: {dropped}'
     subj = f'👑 MAHARANI MID-DAY – Set {s} {name} – use the OLD 1 AM list (NEW shown for comparison)' + (' + 🎯 KK-OC4x4RGUN update' if OC_MID else '') + f' – {nice(DAY)}'
     if DRY: open(os.path.expanduser(f'~/.cache/maharani_mid_{s}.html'), 'w').write(html); print(subj); print(text); return True

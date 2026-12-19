@@ -21,3 +21,5 @@ day24/final3_started_*
 day24/dupcheck_*
 spl/oc44_feats*.npz
 tools/*.before_*
+spl/panna*.npz
+spl/panel/raw/

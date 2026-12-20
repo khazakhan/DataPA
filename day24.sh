@@ -7,7 +7,7 @@
 #   bash day24.sh site [DAY]            read the 17 site sets (dpbossss.com) for DAY, show + send, then Team A y/n
 #   bash day24.sh teamA [DAY]           Team A table (shown + sent)
 #   bash day24.sh tally                 passes per day so far (live and Team A)
-#   bash day24.sh allmail [DAY]         ALL emails now with ONE command (same as sendnow): ONE MEN ARMY, MAIN, 🎯 KK-OC4x4RGUN,
+#   bash day24.sh allmail [DAY]         ALL emails now with ONE command (same as sendnow): ONE MEN ARMY, MAIN,
 #                                       🎴 KK-PANNA, 🔫 4 GUN BULLETS, 🌼 ALL LISTS - for the finished DAY (default yesterday); data check first
 #   bash day24.sh confirm DAY "set 13: 35, set 24: 56"   a result missing on the chart: save the LIVE result you read (app / live box)
 #   bash day24.sh check [DAY]           data check only (results v sites, live headers) - sends nothing

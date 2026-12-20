@@ -181,6 +181,7 @@ def opensec(T, DATE, prev):
             f'<table border="1" cellpadding="4" style="border-collapse:collapse;border-color:#bbb;{F};font-size:13px">'
             f'<tr style="background:#e6f4ea"><th>Set</th><th>💪 OPEN</th><th>Next 2</th><th>CLOSE 4</th><th>Weakest</th></tr>{rows}</table>')
 
+COMBO_FROM = '2026-12-21'   # 🤝 COMBO live tally starts with the 21 Dec lists (user 2026-12-20 'combine with GET16 and SUPREME-40')
 def oc44sec(T, DATE, prev):
     """🎯 KK-OC4x4RGUN (user 2026-12-19/20, tools/oc44.py): OPEN 4 x CLOSE 4 = 16 numbers per set from the final formula
     (logistic formula + gradient boosting, 36 history features).  Frozen test on the newest 10% (never touched): 19.2%
@@ -192,7 +193,7 @@ def oc44sec(T, DATE, prev):
     def used(day, s, g):   # Sets 13/24: the UPDATED grid from the Maharani mid-day email is the one the user plays (user 2026-12-20)
         u = (MID.get(day) or {}).get(f'oc44_{s}')
         return {t * 10 + c for t in u['open'] for c in u['close']} if u else set(g['grid'])
-    h = m = 0
+    h = m = ch = cm = 0
     for f in sorted(glob.glob('day24/lists/20??-??-??.json')):
         dd = os.path.basename(f)[:10]
         if dd >= DATE or dd < '2026-12-20': continue
@@ -201,11 +202,13 @@ def oc44sec(T, DATE, prev):
             r = P.get(s) or {}; v = r.get('result'); g = r.get('oc44')
             if v in (None, '**') or not g: continue
             m += 1; h += int(v) in used(dd, s, g)
-    yhits, yn = [], 0
+            if r.get('get16') and dd >= COMBO_FROM: cm += 1; ch += int(v) in used(dd, s, g) | set(r['get16'])   # 🤝 COMBO tally
+    yhits, yn, ycombo = [], 0, []
     pf = f'day24/lists/{prev}.json'
     if os.path.exists(pf) and prev >= '2026-12-20':
         P = json.load(open(pf)); ok = [s for s in d.SETS if (P.get(s) or {}).get('oc44') and P[s].get('result') not in (None, '**')]
         yn = len(ok); yhits = [(s, int(P[s]['result'])) for s in ok if int(P[s]['result']) in used(prev, s, P[s]['oc44'])]
+        ycombo = [(s, int(P[s]['result'])) for s in ok if P[s].get('get16') and int(P[s]['result']) not in used(prev, s, P[s]['oc44']) and int(P[s]['result']) in P[s]['get16']]
     wd = datetime.date.fromisoformat(DATE).weekday()
     off = set()
     for s in d.SETS:
@@ -221,19 +224,25 @@ def oc44sec(T, DATE, prev):
             f'<div style="font:bold 10px Arial,sans-serif;color:{GOLD};letter-spacing:2px">OPEN 4 × CLOSE 4 · 16 NUMBERS A SET</div>'
             f'<div style="font:bold 25px Georgia,serif;color:#ffffff;margin-top:4px">🎯 KK-OC4x4RGUN</div>'
             f'<div style="font:14px Arial,sans-serif;color:#d6dbe6;margin:2px 0 10px">{nice(DATE)} · {nrun} sets running today</div>'
-            f'{chip("19.2%", "tested")}{chip(live, lives)}{chip(yb, "yesterday")}{chip("16%", "chance")}</div>')
+            f'{chip("19.2%", "tested")} {chip(live, lives)} {chip(yb, "yesterday")} {chip("16%", "chance")} '
+            f'{chip(f"{ch} of {cm}" if cm else "32.9%", "🤝 COMBO")}</div>')
     ystrip = ''
     if yn:
         items = ' '.join(f'<span style="display:inline-block;background:#e7f6ec;border:1px solid #9bd3ae;color:#16653a;border-radius:20px;padding:3px 10px;margin:3px 4px 0 0;font:bold 12px Arial,sans-serif">Set {s} · {v:02d}</span>' for s, v in yhits)
         ystrip = (f'<div style="margin:12px 0 0;padding:10px 14px;background:#f5fbf7;border-left:4px solid #2e9e4f;border-radius:8px;font:13px Arial,sans-serif;color:{INK}">'
-                  f'<b>✅ Yesterday {len(yhits)} of {yn} passed</b>' + (f'<div>{items}</div>' if items else ' – no set passed yesterday.') + '</div>')
+                  f'<b>✅ Yesterday {len(yhits)} of {yn} passed</b>' + (f'<div>{items}</div>' if items else ' – no set passed yesterday.')
+                  + (f'<div style="margin-top:4px">🤝 COMBO also caught: ' + ' '.join(f'<b>Set {s} · {v:02d}</b>' for s, v in ycombo) + '</div>' if ycombo else '') + '</div>')
     run = [s for s in d.SETS if (T.get(s) or {}).get('oc44') and s not in off and 'conf' in T[s]['oc44']]
     star = set()   # ⭐ surest 5 switched OFF 2026-12-20: fair 3-19 Dec check, gold 15/85 (17.6%) v others 73/289 (25.3%) - not shown until live data proves it (conf still saved)
     def card(s, g):
         dim = s in off
         oo, cc = sorted(g['open']), sorted(g['close'])
         top = ''.join(f'<td class="h"><span class="k">{u}</span></td>' for u in cc)
-        rows = ''.join(f'<tr><td class="h"><span class="o">{t}</span></td>' + ''.join(f'<td class="c">{t}{u}</td>' for u in cc) + '</tr>' for t in oo)
+        g16 = set(T[s].get('get16') or []) if not dim else set()
+        rows = ''.join(f'<tr><td class="h"><span class="o">{t}</span></td>' + ''.join(f'<td class="c{" b" if t * 10 + u in g16 else ""}">{t}{u}</td>' for u in cc) + '</tr>' for t in oo)
+        extra = [x for x in (T[s].get('get16') or []) if x not in {t * 10 + u for t in oo for u in cc}] if not dim else []
+        combo = (f'<div style="margin-top:6px;padding:4px 5px;background:#eef8f1;border-radius:6px;font:10px Arial,sans-serif;color:#16653a">🤝 <b>+ GET16</b><br>'
+                 + ' '.join(f'<span style="font:bold 12px Consolas,Menlo,monospace;color:#16653a">{x:02d}</span>' for x in sorted(extra)) + '</div>') if extra else ''
         crown = (f'<div style="margin-top:6px;padding:4px 6px;background:#fbeaf3;border-radius:6px;font:bold 10px Arial,sans-serif;color:#7a1f5c">👑 wait for the mid-day UPDATED grid</div>'
                  if s in ('13', '24') and not dim else '')
         if g.get('adj') and not dim:
@@ -243,7 +252,7 @@ def oc44sec(T, DATE, prev):
         tag = ''
         dm = ' style="opacity:.45"' if dim else (f' style="border-color:{GOLD};box-shadow:0 0 0 1px {GOLD};background:#fffdf5"' if s in star else '')
         return (f'<div class="cd"{dm}><div style="margin-bottom:6px">{tag}<span class="n">{s}</span> <span class="nm">{"⭐ " if s in star else ""}{d.NAMES.get(s, "")}</span></div>'
-                f'<table cellpadding="0" cellspacing="0" class="g"><tr><td></td>{top}</tr>{rows}</table>{crown}</div>')
+                f'<table cellpadding="0" cellspacing="0" class="g"><tr><td></td>{top}</tr>{rows}</table>{combo}{crown}</div>')
     have = [s for s in d.SETS if (T.get(s) or {}).get('oc44')]
     cards = ''.join(card(s, T[s]['oc44']) for s in have if s not in off)
     if any(s in off for s in have):
@@ -252,17 +261,22 @@ def oc44sec(T, DATE, prev):
     legend = (f'<div style="margin:14px 0 6px;font:12px Arial,sans-serif;color:{MUTE}">'
               f'<span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:{NAVY};vertical-align:middle"></span> OPEN digit &nbsp; '
               f'<span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:{GOLD};vertical-align:middle"></span> CLOSE digit &nbsp; '
-              f'each grid = the 16 numbers for that set'
+              f'each grid = the 16 numbers for that set<br>'
+              f'🤝 <b>COMBO = grid + the green “+ GET16” numbers</b> (about 28 numbers)<br>'
+              f'<span style="display:inline-block;border:2px solid #2e9e4f;border-radius:4px;padding:0 3px;background:#e7f6ec">green edge</span> = that grid number is in GET16 too'
               + (f'<br>⭐ <b>gold card = one of today\'s surest 5</b> (the formula is most sure about these; tested: its surest 20% passed 21.9% v 17.2% for its least sure – a small edge)' if star else '') + '</div>')
     foot = (f'<div style="margin-top:8px;padding:10px 14px;background:#f7f8fb;border-radius:8px;font:11px/1.5 Arial,sans-serif;color:{MUTE}">'
             f'How it was tested: every past result of the 24 charts predicted from its own past only; the newest 10% was kept aside and judged once – 19.2% passed '
             f'(always-same-digits 16.9%, chance 16%) ≈ 4 sets a day; 23 of 24 sets above chance. Sets 13 and 24 get an updated grid in the 👑 MAHARANI MID-DAY email '
-            f'(today\'s earlier Maharani digits dropped: 24.0% → 27.2% and 22.2% → 29.1%, clean unseen days); the live tally scores that updated grid for them. Set 02 Sridevi leaves out yesterday\'s Sridevi Night digits (fair test 18.0% → 19.9%). Honest: a small edge, never a sure hit.</div>')
+            f'(today\'s earlier Maharani digits dropped: 24.0% → 27.2% and 22.2% → 29.1%, clean unseen days); the live tally scores that updated grid for them. Set 02 Sridevi leaves out yesterday\'s Sridevi Night digits (fair test 18.0% → 19.9%). '
+            f'🤝 COMBO (OC 4x4 grid + GET16, about 28 numbers, they share only ~4): tested on 3 separate frozen stretches 31.2% / 32.4% / 32.9% '
+            f'(chance about 27.5%; SUPREME-40\'s own top numbers of the same size 29.7% / 31.4% / 31.9%) ≈ 7 sets a day. Honest: a small edge, never a sure hit.</div>')
     css = (f'<style>.cd{{display:inline-block;vertical-align:top;width:150px;margin:0 6px 8px 0;padding:8px 7px 7px;background:#fff;border:1px solid #e3e7ef;border-radius:12px;box-shadow:0 1px 3px rgba(20,33,61,.08)}}'
            f'.n{{display:inline-block;background:{NAVY};color:{GOLD};font:bold 11px Arial,sans-serif;border-radius:6px;padding:2px 6px}}.nm{{font:bold 12px Arial,sans-serif;color:{INK}}}'
            f'.g{{border-collapse:separate;margin:auto}}.h{{width:27px;height:25px;text-align:center}}'
            f'.o,.k{{display:inline-block;width:22px;line-height:22px;border-radius:11px;font:bold 13px Arial,sans-serif}}.o{{background:{NAVY};color:#fff}}.k{{background:{GOLD};color:#2b1d00}}'
-           f'.c{{width:27px;height:25px;text-align:center;background:{CREAM};border:2px solid #fff;border-radius:6px;font:bold 13px Consolas,Menlo,monospace;color:{INK}}}</style>')
+           f'.c{{width:27px;height:25px;text-align:center;background:{CREAM};border:2px solid #fff;border-radius:6px;font:bold 13px Consolas,Menlo,monospace;color:{INK}}}'
+           f'.b{{border-color:#2e9e4f;background:#e7f6ec}}</style>')
     return css + f'<div style="max-width:760px;margin:auto">{head}{ystrip}{legend}<div>{cards}</div>{foot}</div>'
 
 def oc44_send(DATE, dry=False):

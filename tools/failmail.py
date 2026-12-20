@@ -5,7 +5,7 @@ import os, sys, subprocess, smtplib, datetime
 from email.message import EmailMessage
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, 'tools')
 unit = sys.argv[1] if len(sys.argv) > 1 else '?'
-WHAT = {'day24-final3.service': ('1 AM nightly run (lists + all 5 emails)', 'bash day24.sh sendnow'),
+WHAT = {'day24-final3.service': ('1 AM nightly run (lists + all emails)', 'bash day24.sh sendnow'),
         'day24-maharani.service': ('Maharani mid-day emails (Sets 13 / 24)', 'python3 tools/maharani_mid.py'),
         'day24-panna.service': ('KK-PANNA weekly live tally', 'python3 tools/panna_tally.py run'),
         'day24-oc44retrain.service': ('KK-OC4x4RGUN monthly retrain (old model already put back)', 'sh tools/oc44_monthly.sh')}

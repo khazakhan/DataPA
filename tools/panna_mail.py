@@ -22,7 +22,7 @@ def build():
             if wd in d.closed_weekdays(s): off.add(s)
         except Exception: pass
     def side(digs, cls):
-        return ''.join(f'<tr><td class="h"><span class="{cls}">{x}</span></td><td class="p">{" ".join(panna.top(x))}</td></tr>' for x in sorted(digs))
+        return ''.join(f'<tr><td class="h"><span class="{cls}">{x}</span></td><td class="p">{" ".join(panna.chip(q) for q in panna.top(x))}</td></tr>' for x in sorted(digs))
     def card(s):
         g = T[s]['oc44']; dm = ' style="opacity:.45"' if s in off else ''
         note = ('<div class="nt" style="background:#fbeaf3;color:#7a1f5c">👑 Maharani mid-day email has the UPDATED digits + pannas</div>' if s in ('13', '24') and s not in off else '')
@@ -35,7 +35,7 @@ def build():
     if any(s in off for s in have):
         cards += f'<div style="margin:10px 0 8px;font:bold 12px Arial,sans-serif;color:{MUTE};letter-spacing:2px">OFF TODAY</div>' + ''.join(card(s) for s in have if s in off)
     key = ''.join(f'<td style="padding:3px 6px;text-align:center;border-right:1px solid #e3e7ef"><div style="font:bold 13px Arial;color:{NAVY}">{x}</div>'
-                  f'<div style="font:11px Consolas,monospace;color:{INK}">{"<br>".join(panna.top(x))}</div></td>' for x in range(10))
+                  f'<div style="font:11px Consolas,monospace;color:{INK}">{"<br>".join(panna.chip(q) for q in panna.top(x))}</div></td>' for x in range(10))
     css = (f'<style>.cd{{display:inline-block;vertical-align:top;width:150px;margin:0 6px 8px 0;padding:8px 7px 7px;background:#fff;border:1px solid #e3e7ef;border-radius:12px;box-shadow:0 1px 3px rgba(20,33,61,.08)}}'
            f'.n{{display:inline-block;background:{NAVY};color:{GOLD};font:bold 11px Arial,sans-serif;border-radius:6px;padding:2px 6px}}.nm{{font:bold 12px Arial,sans-serif;color:{INK}}}'
            f'.lb{{font:bold 9px Arial,sans-serif;color:{MUTE};letter-spacing:1.5px;margin:2px 0}}.h{{width:24px;height:22px}}'
@@ -57,7 +57,7 @@ def build():
     live = live or '<b>LIVE TALLY</b>: starts with the first weekly panel check (every Sunday)'
     intro += f'<div style="margin:4px 0 6px;padding:7px 10px;background:#fff;border-left:4px solid {GOLD};border-radius:6px;font:12px Arial,sans-serif;color:{INK}">{live}</div>'
     keyt = (f'<div style="margin:10px 0 12px;background:#fff;border:1px solid #e3e7ef;border-radius:10px;padding:6px;overflow:hidden">'
-            f'<div style="font:bold 10px Arial;color:{MUTE};letter-spacing:1.5px;margin:0 0 4px 4px">PANNA KEY – digit → its 3 most common pannas</div>'
+            f'<div style="font:bold 10px Arial;color:{MUTE};letter-spacing:1.5px;margin:0 0 4px 4px">PANNA KEY – digit → its 3 most common pannas</div><div style="margin:0 0 5px 4px">' + panna.legend() + '</div>'
             f'<table cellpadding="0" cellspacing="0"><tr>{key}</tr></table></div>')
     body = f'<div style="max-width:760px;margin:auto">{head}{intro}{keyt}<div>{cards}</div></div>'
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">{css}</head>'

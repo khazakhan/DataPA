@@ -103,7 +103,7 @@ def mail(s, new, old, earlier, T):
             return f'<table cellpadding="0" cellspacing="0" style="border-collapse:separate;margin-top:4px"><tr><td></td>{hd}</tr>{bd}</table>'
         import panna as P_
         pan = (f'<p style="{F};font-size:13px;margin:6px 0"><b>🎴 KK-PANNA for the UPDATED digits</b> (3 most common pannas each):<br>OPEN: '
-               + ' · '.join(f'<b>{x}</b> {" ".join(P_.top(x))}' for x in sorted(uo)) + '<br>CLOSE: ' + ' · '.join(f'<b>{x}</b> {" ".join(P_.top(x))}' for x in sorted(uc)) + '</p>')
+               + ' · '.join(f'<b>{x}</b> {" ".join(P_.chip(q) for q in P_.top(x))}' for x in sorted(uo)) + '<br>CLOSE: ' + ' · '.join(f'<b>{x}</b> {" ".join(P_.chip(q) for q in P_.top(x))}' for x in sorted(uc)) + '<br>' + P_.legend() + '</p>')
         html += (f'<h2 style="margin:20px 0 6px;padding:10px 14px;background:#14213d;color:#f4a300;border-radius:10px;font-size:17px;{F}">🎯 KK-OC4x4RGUN – Set {s} {name} – USE THE UPDATED GRID for {nice(DAY)}</h2>'
                  f'<p style="{F};font-size:13px;margin:2px 0">Today\'s earlier Maharani digits <b>{" ".join(map(str, sorted(ed)))}</b> are dropped and the next best digits move in. '
                  f'Fair test (unseen part of the chart): Maharani Day 24.0% → <b>27.2%</b>, Maharani Night 22.2% → <b>29.1%</b> (chance 16%). Not sure hits. {ocrec(s)}</p>'

@@ -177,4 +177,4 @@ LISTDAY = the day the lists are for (the day after the results day).
 | 12 – 13 Dec | one dpboss visit per run (dpcache, mirrors), DEEP SUPREME-40 live |
 | 15 – 18 Dec | VERIFY BEFORE ANY MAIL (held + hourly retries), site overrides, user-confirmed results, sattamatkaji LIVE UPDATES box |
 | 19 Dec | 🎯 KK-OC4x4RGUN (OPEN 4 × CLOSE 4, 19.2% v 16.9% bar) + Maharani / Sridevi family rules |
-| 20 Dec | 🎴 KK-PANNA + weekly live tally; Set 24 copied-stretch fix; monthly OC retrain; live result from dpboss headers; ⚠️ warning emails; `allmail` / `check` / `confirm`; lid-closed setup; this guide |
+| 20 Dec | 🎴 KK-PANNA (single panna red, double green, triple blue) + weekly live tally; Set 24 copied-stretch fix; monthly OC retrain; live result from dpboss headers; ⚠️ warning emails; `allmail` / `check` / `confirm`; lid-closed setup; this guide |

@@ -29,6 +29,24 @@ def top(d, k=K):
     return sorted(ps_, key=lambda p: (-_C[p], p))[:k]
 
 
+COLOUR = {'single': '#d62828', 'double': '#1e8e3e', 'triple': '#1d4ed8'}   # user 2026-12-20: single red, double green, triple blue
+
+
+def kind(p):
+    """single (3 different digits) / double (2 same) / triple (all same)."""
+    return {3: 'single', 2: 'double', 1: 'triple'}[len(set(p))]
+
+
+def chip(p):
+    """the panna in its colour (inline style, works in every mail app)."""
+    return f'<span style="color:{COLOUR[kind(p)]};font-weight:bold">{p}</span>'
+
+
+def legend():
+    return ('<span style="font:bold 11px Arial,sans-serif">'
+            + ' &nbsp; '.join(f'<span style="color:{c}">■ {k.upper()} PANNA</span>' for k, c in COLOUR.items()) + '</span>')
+
+
 if __name__ == '__main__':
     if sys.argv[1] == 'freq': build_freq()
     elif sys.argv[1] == 'show':

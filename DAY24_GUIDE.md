@@ -7,7 +7,7 @@ Folder: `cd ~/DataScinceAnal`
 
 | When | Job | What it does |
 |---|---|---|
-| 1:00 AM, then every hour 02–23 until mailed | `day24-final3.timer` | reads the sites once, **checks every result** (results = sites, every "after" = chart latest), closes the day, makes the next lists + 🎯 OC 4x4 grid, then sends: MAIN → 🎴 KK-PANNA → 🔫 4 GUN BULLETS → 🌼 ALL LISTS (+ ONE MEN ARMY) |
+| 1:00 AM, then every hour 02–23 until mailed | `day24-final3.timer` | reads the sites once, **checks every result** (results = sites, every "after" = chart latest), closes the day, makes the next lists + 🎯 OC 4x4 grid, then sends: MAIN → 🎯 KK-OC4x4RGUN → 🎴 KK-PANNA → 🔫 4 GUN BULLETS → 🌼 ALL LISTS (+ ONE MEN ARMY) |
 | 14:40 onward (Maharani times) | `day24-maharani.timer` | 👑 Maharani Day / Night mid-day emails: UPDATED 4x4 grid + its pannas |
 | Sunday 12:30 | `day24-panna.timer` | 🎴 KK-PANNA live tally: downloads the 24 panel pages once and scores |
 | 1st of month 11:00 | `day24-oc44retrain.timer` | 🎯 OC 4x4 retrain from our local charts; if anything fails, the previous model is put back |
@@ -46,7 +46,7 @@ Each warning is mailed once per distinct problem.
 
 | Command | What it does |
 |---|---|
-| `bash day24.sh allmail [DAY]` | **ALL emails with ONE command** (same as `sendnow`): ONE MEN ARMY, MAIN, 🎴 KK-PANNA, 🔫 4 GUN BULLETS, 🌼 ALL LISTS for the finished DAY (default yesterday). Runs the data check first; if it fails, nothing is sent and it says why |
+| `bash day24.sh allmail [DAY]` | **ALL emails with ONE command** (same as `sendnow`): ONE MEN ARMY, MAIN, 🎯 KK-OC4x4RGUN, 🎴 KK-PANNA, 🔫 4 GUN BULLETS, 🌼 ALL LISTS for the finished DAY (default yesterday). Runs the data check first; if it fails, nothing is sent and it says why |
 | `DAY24_FORCE=1 bash day24.sh allmail DAY` | send even though the check failed (only after you checked the sites yourself) |
 | `bash day24.sh check [DAY]` | data check only – sends nothing |
 | `bash day24.sh confirm DAY "set NN: RR, set MM: RR"` | save a live result you read yourself (see 2) |
@@ -102,10 +102,13 @@ All from `cd ~/DataScinceAnal`. `[DAY]` = 2026-12-20 style; `--dry` = build only
 | `python3 tools/day24_allmail.py DAY [--dry]` | MAIN (all-in-one) |
 | `python3 tools/oma_mail.py DAY [--dry]` | ONE MEN ARMY (`oma_mail.py train` = retrain its model) |
 | `python3 tools/g3_mail.py LISTDAY [--dry]` | **switched OFF 20 Dec (user; DEEP SUPREME-40 = main list) - still runs by hand.** 🛡️ KK-G1G2G3: G1-16 / G2-16 / G3-16 (GET ranks 1-16 / 17-32 / 33-48, 48 numbers, no repeats; above the 40 cap by the user's choice) + G1/G2/G3 OPEN and CLOSE PANNA lines (all 10 digits once: 4 / 4 / 2, 3 most common pannas each); live tally from the 21 Dec lists |
-| `python3 tools/oc44_mail.py LISTDAY [--dry]` | **switched OFF 20 Dec (user) - the OC 4x4 grid is still made every night for KK-PANNA and the Maharani mid-day mail; mail by hand only.** 🎯 KK-OC4x4RGUN, now with 🤝 COMBO: each card shows the grid plus the green "+ GET16" numbers (about 28 in all); green-edged grid numbers are in GET16 too; COMBO live tally from the 21 Dec lists |
+| `python3 tools/oc44_mail.py LISTDAY [--dry]` | 🎯 KK-OC4x4RGUN (switched off and back ON 20 Dec by the user), now with 🤝 COMBO: each card shows the grid plus the green "+ GET16" numbers (about 28 in all); green-edged grid numbers are in GET16 too; COMBO live tally from the 21 Dec lists |
 | `python3 tools/panna_mail.py LISTDAY [--dry]` | 🎴 KK-PANNA |
 | `python3 tools/gaps_mail.py LISTDAY [--dry]` | 🔫 4 GUN BULLETS (GAPS-SUPREME-40) |
 | `python3 tools/mp_seq_mail.py LISTDAY [--dry]` | 🌼 ALL LISTS (MANGALPUSHPA + Sets 01-24) |
+| `python3 tools/shubho_mail.py LISTDAY [--dry]` | 🌅 SHUBHODAYAM-MANGALAM: 15 mangalgames charts – 40 numbers (Team A) + 🎯 OC 4x4 + 🎴 PANNA 12+12, with yesterday's PASS ✅ / FAIL ❌ result list and live tally (nightly after the main mail chain; off: add 'shubho' to MAILS_OFF) |
+| `python3 tools/mg_panel.py SLUG ...` | read mangalgames PANEL charts (pannas) into spl/charts/mgp_SLUG.json |
+| `cat spl/shubho.json` / `spl/shubho_test.md` | its current lists + live PASS/miss log / the fair test report |
 | `python3 tools/maharani_mid.py [DAY] [--dry]` | 👑 Maharani mid-day emails |
 | `python3 tools/spl_mail.py DAY [--dry]` / `python3 tools/sptd_mail.py DAY` | SPL / TARA DP section |
 | `python3 tools/day24_send.py [DAY] [--dry]` | live table email |
@@ -178,4 +181,6 @@ LISTDAY = the day the lists are for (the day after the results day).
 | 12 – 13 Dec | one dpboss visit per run (dpcache, mirrors), DEEP SUPREME-40 live |
 | 15 – 18 Dec | VERIFY BEFORE ANY MAIL (held + hourly retries), site overrides, user-confirmed results, sattamatkaji LIVE UPDATES box |
 | 19 Dec | 🎯 KK-OC4x4RGUN (OPEN 4 × CLOSE 4, 19.2% v 16.9% bar) + Maharani / Sridevi family rules |
-| 20 Dec | 🎴 KK-PANNA (single panna red, double green, triple blue) + weekly live tally; Set 24 copied-stretch fix; monthly OC retrain; live result from dpboss headers; ⚠️ warning emails; `allmail` / `check` / `confirm`; lid-closed setup; this guide; 🤝 COMBO (OC 4x4 grid + GET16, about 28 numbers: 31.2 / 32.4 / 32.9% on 3 frozen stretches v SUPREME's own top-28 29.7 / 31.4 / 31.9%) added to KK-OC4x4RGUN; 🛡️ KK-G1G2G3 mail (G1-16 19.6%, G2-16 17.2%, G3-16 16.8%, all 48 about 53.6%, about 12 sets a day, NOT 24/24); evening: **DEEP SUPREME-40 = the main list**, KK-OC4x4RGUN + KK-G1G2G3 mails switched OFF (`MAILS_OFF` in tools/day24.py; remove a key to switch one back on) |
+| 20 Dec | 🎴 KK-PANNA (single panna red, double green, triple blue) + weekly live tally; Set 24 copied-stretch fix; monthly OC retrain; live result from dpboss headers; ⚠️ warning emails; `allmail` / `check` / `confirm`; lid-closed setup; this guide; 🤝 COMBO (OC 4x4 grid + GET16, about 28 numbers: 31.2 / 32.4 / 32.9% on 3 frozen stretches v SUPREME's own top-28 29.7 / 31.4 / 31.9%) added to KK-OC4x4RGUN; 🛡️ KK-G1G2G3 mail (G1-16 19.6%, G2-16 17.2%, G3-16 16.8%, all 48 about 53.6%, about 12 sets a day, NOT 24/24); evening: **DEEP SUPREME-40 = the main list**, KK-G1G2G3 mail switched OFF (KK-OC4x4RGUN off, then back ON the same evening) (`MAILS_OFF` in tools/day24.py; remove a key to switch one back on) |
+| 22 Dec | 🌅 SHUBHODAYAM-MANGALAM – 15 mangalgames charts (Mangal Morning/Day/Night, Milan Morning, Madhyana, Subhodaya, Pushpa, Pushpa Day/Night, Mangal Bazar, Bahubali, Triveni Morning/Day, Mahalaxmi, Sitara Bazar), 40 numbers each from Team A. Fair test, newest 150 results of each chart held out: Team A 49.73% (1119 of 2250) v DEEP 46.27%, MANGALPUSHPA model 44.93%, frequency 42.05%, chance 40%. Own email nightly after ALL LISTS (also in `allmail`). Lucky Ank Starline left out (single digit). dpbosse.mobi used by hand for Set 24 on 21 Dec (`confirm`). |
+| 22 Dec (later) | SHUBHODAYAM-MANGALAM gets 🎯 OC 4x4 (fair 19.29% v 16%, freq grid 16.93%) and 🎴 PANNA 12+12 from a Mangal panna table (open 9.83% / close 9.12% v 5.45%; spl/mg_panna_freq.json frozen), plus a daily RESULT LIST PASS/FAIL table (40 · OPEN digit · CLOSE digit · OC jodi · OPEN panna · CLOSE panna). Half results ('4' = open only) count as not out. |

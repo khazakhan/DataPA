@@ -1,73 +1,73 @@
 {
 "dp_central-mumbai": {
-"n": 1054,
+"n": 1055,
 "open": 9,
-"close": 0,
-"made": "2026-12-19",
-"after": 41
+"close": 1,
+"made": "2026-12-21",
+"after": 62
 },
 "dp_milan-bazar-night": {
-"n": 2117,
-"open": 0,
+"n": 2119,
+"open": 4,
 "close": 3,
-"made": "2026-12-19",
-"after": 75
+"made": "2026-12-21",
+"after": 51
 },
 "dp_night-janta": {
-"n": 809,
+"n": 810,
 "open": 6,
-"close": 0,
-"made": "2026-12-19",
-"after": 81
+"close": 1,
+"made": "2026-12-21",
+"after": 72
 },
 "dp_old-main-mumbai": {
-"n": 1875,
+"n": 1877,
 "open": 1,
-"close": 1,
-"made": "2026-12-19",
-"after": 23
+"close": 0,
+"made": "2026-12-21",
+"after": 29
 },
 "dp_bombay-day": {
-"n": 2087,
-"open": 0,
+"n": 2089,
+"open": 9,
 "close": 0,
-"made": "2026-12-19",
-"after": 38
+"made": "2026-12-21",
+"after": 74
 },
 "dp_worli-mumbai-day": {
-"n": 2795,
-"open": 8,
+"n": 2797,
+"open": 9,
 "close": 2,
-"made": "2026-12-19",
-"after": 14
+"made": "2026-12-21",
+"after": 1
 },
 "dp_kamal-morning": {
-"n": 1487,
-"open": 2,
-"close": 4,
-"made": "2026-12-19",
-"after": 13
+"n": 1489,
+"open": 7,
+"close": 8,
+"made": "2026-12-21",
+"after": 21
 },
 "dp_mangal-day": {
-"n": 1026,
-"open": 2,
+"n": 1028,
+"open": 1,
 "close": 7,
-"made": "2026-12-19",
-"after": 10
+"made": "2026-12-21",
+"after": 25
 },
 "dp_kamal-day": {
-"n": 1495,
-"open": 2,
-"close": 0,
-"made": "2026-12-19",
-"after": 45
+"n": 1497,
+"open": 9,
+"close": 8,
+"made": "2026-12-21",
+"after": 86
 },
 "dp_lucky-day": {
-"n": 850,
-"open": 3,
+"n": 852,
+"open": 4,
 "close": 3,
-"made": "2026-12-19",
-"after": 90
+"made": "2026-12-21",
+"after": 16
 },
 "log": [
 [
@@ -852,6 +852,132 @@
 "dp_lucky-day",
 90,
 1,
+0
+],
+[
+"2026-12-20",
+"dp_milan-bazar-night",
+92,
+0,
+0
+],
+[
+"2026-12-20",
+"dp_old-main-mumbai",
+77,
+0,
+0
+],
+[
+"2026-12-20",
+"dp_bombay-day",
+86,
+0,
+0
+],
+[
+"2026-12-20",
+"dp_worli-mumbai-day",
+60,
+0,
+0
+],
+[
+"2026-12-20",
+"dp_kamal-morning",
+49,
+0,
+0
+],
+[
+"2026-12-20",
+"dp_mangal-day",
+82,
+0,
+0
+],
+[
+"2026-12-20",
+"dp_kamal-day",
+52,
+0,
+0
+],
+[
+"2026-12-20",
+"dp_lucky-day",
+7,
+0,
+0
+],
+[
+"2026-12-21",
+"dp_central-mumbai",
+62,
+0,
+0
+],
+[
+"2026-12-21",
+"dp_milan-bazar-night",
+51,
+0,
+0
+],
+[
+"2026-12-21",
+"dp_night-janta",
+72,
+0,
+0
+],
+[
+"2026-12-21",
+"dp_old-main-mumbai",
+29,
+0,
+0
+],
+[
+"2026-12-21",
+"dp_bombay-day",
+74,
+0,
+0
+],
+[
+"2026-12-21",
+"dp_worli-mumbai-day",
+1,
+0,
+0
+],
+[
+"2026-12-21",
+"dp_kamal-morning",
+21,
+1,
+0
+],
+[
+"2026-12-21",
+"dp_mangal-day",
+25,
+1,
+0
+],
+[
+"2026-12-21",
+"dp_kamal-day",
+86,
+0,
+0
+],
+[
+"2026-12-21",
+"dp_lucky-day",
+16,
+0,
 0
 ]
 ]

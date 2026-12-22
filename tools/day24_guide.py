@@ -196,6 +196,20 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('<b>Updated 2026-12-15 - 
             ('python3 tools/mg_fetch.py', 'Download all mangalgames.com jodi charts into spl/charts/mg_*.txt.'),
             ('python3 tools/chart_pick_test.py 150 CHART ...', 'Fair best-of-best test for any charts (e.g. dp_mangal-day mg_pushpa-day); result spl/chart_pick_test.md.'),
             ('cat spl/mangalpushpa.json', 'The 3 charts\' current 40 numbers and the live PASS / miss log.')], W)]
+S += [Spacer(1, 8), Paragraph('16. SHUBHODAYAM-MANGALAM - 15 Mangal charts, 40 numbers each (22 Dec 2026, own email nightly)', H2),
+     Paragraph('15 mangalgames.com charts: Mangal Morning, Mangal Day, Mangal Night, Milan Morning, Madhyana, Subhodaya, Pushpa, Pushpa Day, Pushpa Night, Mangal Bazar, Bahubali, '
+               'Triveni Morning, Triveni Day, Mahalaxmi, Sitara Bazar. Fair test with the newest 150 results of every chart held out (2,250 rounds, history cut before each): '
+               'Team A 49.73% (1119 of 2250, z +9.4) v DEEP SUPREME-40 46.27%, MANGALPUSHPA model 44.93%, plain frequency 42.05%, chance 40%. So the list is Team A. '
+               'Every night after the ALL LISTS email (and in bash day24.sh allmail) it reads the 15 charts once, checks that the newest result sits in the day\'s column, '
+               'scores last time\'s list on the first result after it, and makes the next 40. Lucky Ank Starline is a single-digit chart, so no 40 list. Honest: about half the charts pass on an average day, never sure.', N),
+     Paragraph('Added 22 Dec (later): every chart also gets OC 4x4 (OPEN 4 x CLOSE 4; fair test 19.29% v 16% chance, frequency grid 16.93%) and PANNA 12+12 '
+               '(3 most common Mangal pannas for each OC digit, spl/mg_panna_freq.json frozen; open 9.83% / close 9.12% v 5.45%). The mail starts with the RESULT LIST of the '
+               'day before: PASS / FAIL for the 40, OPEN digit, CLOSE digit, OC 4x4 jodi, OPEN panna and CLOSE panna, plus a live tally of each.', N),
+     table([('python3 tools/shubho_mail.py LISTDAY [--dry]', 'Make + send the mail by hand (--dry = preview ~/.cache/shubho_preview.html, nothing saved).'),
+            ('python3 tools/mg_panel.py SLUG ...', 'Read mangalgames panel charts (pannas) into spl/charts/mgp_SLUG.json.'),
+            ('cat spl/shubho.json', 'Current 40s of the 15 charts + live PASS / miss log.'),
+            ('spl/shubho_test.md', 'The fair test report (per chart, all methods).'),
+            ("MAILS_OFF = {'g3', 'shubho'}", 'In tools/day24.py: switches this mail off.')], W)]
 S += [Spacer(1, 8), Paragraph('15. Check before every email + weekly schedule (15 Dec 2026)', H2),
      Paragraph('Every night before the emails: (1) each set\'s result = the chart cell after its history; (2) each next-day list\'s "after" = the chart\'s latest result and its length matches; '
                '(3) every site is read again - our latest 12 results must appear exactly once and the next cell must be the result; (4) ** is allowed only on the set\'s closed weekday or when the site shows **; '

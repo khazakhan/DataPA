@@ -1,0 +1,1090 @@
+{
+"ll_1000-dollar-day": {
+"name": "1000 Dollar Day (lottoluck)",
+"pick": 26,
+"result": "16",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 6
+},
+"ll_1000-dollar-night": {
+"name": "1000 Dollar Night (lottoluck)",
+"pick": 1,
+"result": "39",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 1
+},
+"ll_amar-bazar": {
+"name": "Amar Bazar (lottoluck)",
+"pick": 34,
+"result": "20",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 33
+},
+"ll_andhra-day": {
+"name": "Andhra Day (lottoluck)",
+"pick": 14,
+"result": "39",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 80
+},
+"ll_andhra-morning": {
+"name": "Andhra Morning (lottoluck)",
+"pick": 77,
+"result": "73",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 39
+},
+"ll_andhra-night": {
+"name": "Andhra Night (lottoluck)",
+"pick": 44,
+"result": "08",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 19
+},
+"ll_asha-bazar": {
+"name": "Asha Bazar (lottoluck)",
+"pick": 25,
+"result": "12",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 25
+},
+"ll_bombay-day": {
+"name": "Bombay Day (lottoluck)",
+"pick": 38,
+"result": "47",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 1
+},
+"ll_bombay-rajshree-day": {
+"name": "Bombay Rajshree Day (lottoluck)",
+"pick": 34,
+"result": "83",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 34
+},
+"ll_bombay-rajshree-night": {
+"name": "Bombay Rajshree Night (lottoluck)",
+"pick": 91,
+"result": "00",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 4
+},
+"ll_cb": {
+"name": "Cb (lottoluck)",
+"pick": 29,
+"result": "98",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 4
+},
+"ll_central-bombay": {
+"name": "Central Bombay (lottoluck)",
+"pick": 53,
+"result": "19",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 47
+},
+"ll_central-mumbai": {
+"name": "Central Mumbai (lottoluck)",
+"pick": 80,
+"result": "67",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 68
+},
+"ll_chandni-morning": {
+"name": "Chandni Morning (lottoluck)",
+"pick": 87,
+"result": "07",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 87
+},
+"ll_country-bazar": {
+"name": "Country Bazar (lottoluck)",
+"pick": 87,
+"result": "80",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 29
+},
+"ll_day-bombay": {
+"name": "Day Bombay (lottoluck)",
+"pick": 71,
+"result": "84",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 64
+},
+"ll_delhi-bazar": {
+"name": "Delhi Bazar (lottoluck)",
+"pick": 71,
+"result": "99",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 71
+},
+"ll_diamond-night": {
+"name": "Diamond Night (lottoluck)",
+"pick": 30,
+"result": "27",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 30
+},
+"ll_diamond": {
+"name": "Diamond (lottoluck)",
+"pick": 49,
+"result": "09",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 14
+},
+"ll_gama-day": {
+"name": "Gama Day (lottoluck)",
+"pick": 37,
+"result": "64",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 35
+},
+"ll_gama-morning": {
+"name": "Gama Morning (lottoluck)",
+"pick": 50,
+"result": "11",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 1
+},
+"ll_gama-night": {
+"name": "Gama Night (lottoluck)",
+"pick": 95,
+"result": "31",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 62
+},
+"ll_geeta-morning": {
+"name": "Geeta Morning (lottoluck)",
+"pick": 39,
+"result": "09",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 80
+},
+"ll_gowa": {
+"name": "Gowa (lottoluck)",
+"pick": 23,
+"result": "72",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 23
+},
+"ll_gujrat-morning": {
+"name": "Gujrat Morning (lottoluck)",
+"pick": 97,
+"result": "72",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 47
+},
+"ll_gujrat-night": {
+"name": "Gujrat Night (lottoluck)",
+"pick": 10,
+"result": "99",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 10
+},
+"ll_janta-morning": {
+"name": "Janta Morning (lottoluck)",
+"pick": 9,
+"result": "34",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 9
+},
+"ll_jay-shree-day": {
+"name": "Jay Shree Day (lottoluck)",
+"pick": 59,
+"result": "16",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 55
+},
+"ll_kalyan-morning": {
+"name": "Kalyan Morning (lottoluck)",
+"pick": 24,
+"result": "42",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 22
+},
+"ll_kalyan-night": {
+"name": "Kalyan Night (lottoluck)",
+"pick": 5,
+"result": "92",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 42
+},
+"ll_kalyan-sridevi-night": {
+"name": "Kalyan Sridevi Night (lottoluck)",
+"pick": 43,
+"result": "77",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 48
+},
+"ll_kalyan-sridevi": {
+"name": "Kalyan Sridevi (lottoluck)",
+"pick": 36,
+"result": "31",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 36
+},
+"ll_kalyan": {
+"name": "Kalyan (lottoluck)",
+"pick": 77,
+"result": "21",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 2
+},
+"ll_kamal-day": {
+"name": "Kamal Day (lottoluck)",
+"pick": 47,
+"result": "40",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 20
+},
+"ll_kamal-morning": {
+"name": "Kamal Morning (lottoluck)",
+"pick": 59,
+"result": "89",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 11
+},
+"ll_kamal-night": {
+"name": "Kamal Night (lottoluck)",
+"pick": 68,
+"result": "48",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 98
+},
+"ll_karnataka-day": {
+"name": "Karnataka Day (lottoluck)",
+"pick": 2,
+"result": "66",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 2
+},
+"ll_khatri-morning": {
+"name": "Khatri Morning (lottoluck)",
+"pick": 29,
+"result": "91",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 28
+},
+"ll_kohinoor-day": {
+"name": "Kohinoor Day (lottoluck)",
+"pick": 92,
+"result": "13",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 19
+},
+"ll_kohinoor-night": {
+"name": "Kohinoor Night (lottoluck)",
+"pick": 65,
+"result": "29",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 57
+},
+"ll_kuber-morning": {
+"name": "Kuber Morning (lottoluck)",
+"pick": 61,
+"result": "70",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 1
+},
+"ll_lucky-day": {
+"name": "Lucky Day (lottoluck)",
+"pick": 7,
+"result": "30",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 7
+},
+"ll_madhur-day": {
+"name": "Madhur Day (lottoluck)",
+"pick": 19,
+"result": "14",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 17
+},
+"ll_madhur-morning": {
+"name": "Madhur Morning (lottoluck)",
+"pick": 15,
+"result": "23",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 4
+},
+"ll_madhur-night": {
+"name": "Madhur Night (lottoluck)",
+"pick": 81,
+"result": "75",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 21
+},
+"ll_madhuri-night": {
+"name": "Madhuri Night (lottoluck)",
+"pick": 14,
+"result": "37",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 96
+},
+"ll_madhuri": {
+"name": "Madhuri (lottoluck)",
+"pick": 28,
+"result": "03",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 28
+},
+"ll_mahadevi-morning": {
+"name": "Mahadevi Morning (lottoluck)",
+"pick": 90,
+"result": "63",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 1
+},
+"ll_mahadevi-night": {
+"name": "Mahadevi Night (lottoluck)",
+"pick": 9,
+"result": "16",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 9
+},
+"ll_mahadevi": {
+"name": "Mahadevi (lottoluck)",
+"pick": 82,
+"result": "86",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 82
+},
+"ll_mahakal": {
+"name": "Mahakal (lottoluck)",
+"pick": 87,
+"result": "83",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 87
+},
+"ll_maharani-day": {
+"name": "Maharani Day (lottoluck)",
+"pick": 93,
+"result": "90",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 23
+},
+"ll_maharani": {
+"name": "Maharani (lottoluck)",
+"pick": 77,
+"result": "32",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 11
+},
+"ll_main-bazar-day": {
+"name": "Main Bazar Day (lottoluck)",
+"pick": 13,
+"result": "91",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 23
+},
+"ll_main-bazar-morning": {
+"name": "Main Bazar Morning (lottoluck)",
+"pick": 49,
+"result": "31",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 6
+},
+"ll_main-mumbai-night": {
+"name": "Main Mumbai Night (lottoluck)",
+"pick": 72,
+"result": "33",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 2
+},
+"ll_main-mumbai-rk": {
+"name": "Main Mumbai Rk (lottoluck)",
+"pick": 70,
+"result": "93",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 27
+},
+"ll_main-sridevi-day": {
+"name": "Main Sridevi Day (lottoluck)",
+"pick": 31,
+"result": "90",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 35
+},
+"ll_main-sridevi": {
+"name": "Main Sridevi (lottoluck)",
+"pick": 22,
+"result": "26",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 22
+},
+"ll_mangal-bazar": {
+"name": "Mangal Bazar (lottoluck)",
+"pick": 97,
+"result": "49",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 1
+},
+"ll_mangal-day": {
+"name": "Mangal Day (lottoluck)",
+"pick": 37,
+"result": "07",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 38
+},
+"ll_mangal-morning": {
+"name": "Mangal Morning (lottoluck)",
+"pick": 40,
+"result": "58",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 60
+},
+"ll_mangal-night": {
+"name": "Mangal Night (lottoluck)",
+"pick": 57,
+"result": "43",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 7
+},
+"ll_maya-bazar": {
+"name": "Maya Bazar (lottoluck)",
+"pick": 35,
+"result": "59",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 6
+},
+"ll_meena-bazar-day": {
+"name": "Meena Bazar Day (lottoluck)",
+"pick": 36,
+"result": "08",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 46
+},
+"ll_meena-bazar": {
+"name": "Meena Bazar (lottoluck)",
+"pick": 25,
+"result": "16",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 20
+},
+"ll_meena-morning": {
+"name": "Meena Morning (lottoluck)",
+"pick": 89,
+"result": "57",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 19
+},
+"ll_milan-bazar-day": {
+"name": "Milan Bazar Day (lottoluck)",
+"pick": 67,
+"result": "92",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 7
+},
+"ll_milan-bazar-morning": {
+"name": "Milan Bazar Morning (lottoluck)",
+"pick": 53,
+"result": "25",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 52
+},
+"ll_milan-bazar-night": {
+"name": "Milan Bazar Night (lottoluck)",
+"pick": 90,
+"result": "72",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 5
+},
+"ll_milan-day": {
+"name": "Milan Day (lottoluck)",
+"pick": 81,
+"result": "97",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 21
+},
+"ll_milan-morning": {
+"name": "Milan Morning (lottoluck)",
+"pick": 12,
+"result": "31",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 12
+},
+"ll_milan-night": {
+"name": "Milan Night (lottoluck)",
+"pick": 62,
+"result": "44",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 62
+},
+"ll_mohini": {
+"name": "Mohini (lottoluck)",
+"pick": 94,
+"result": "73",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 17
+},
+"ll_mumbai-day": {
+"name": "Mumbai Day (lottoluck)",
+"pick": 12,
+"result": "12",
+"ok": true,
+"made": "2026-12-20 01:19",
+"freq1": 51
+},
+"ll_new-time-bazar": {
+"name": "New Time Bazar (lottoluck)",
+"pick": 35,
+"result": "50",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 35
+},
+"ll_night-bombay": {
+"name": "Night Bombay (lottoluck)",
+"pick": 95,
+"result": "90",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 53
+},
+"ll_night-time-bazar": {
+"name": "Night Time Bazar (lottoluck)",
+"pick": 34,
+"result": "65",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 17
+},
+"ll_ntr-day": {
+"name": "Ntr Day (lottoluck)",
+"pick": 62,
+"result": "64",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 13
+},
+"ll_ntr-morning": {
+"name": "Ntr Morning (lottoluck)",
+"pick": 97,
+"result": "00",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 34
+},
+"ll_ntr-night": {
+"name": "Ntr Night (lottoluck)",
+"pick": 30,
+"result": "90",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 50
+},
+"ll_old-main-mumbai": {
+"name": "Old Main Mumbai (lottoluck)",
+"pick": 78,
+"result": "59",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 22
+},
+"ll_padmavathi-night": {
+"name": "Padmavathi Night (lottoluck)",
+"pick": 73,
+"result": "82",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 73
+},
+"ll_padmavathi": {
+"name": "Padmavathi (lottoluck)",
+"pick": 56,
+"result": "79",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 6
+},
+"ll_parel-day": {
+"name": "Parel Day (lottoluck)",
+"pick": 5,
+"result": "26",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 39
+},
+"ll_prabhat-night": {
+"name": "Prabhat Night (lottoluck)",
+"pick": 87,
+"result": "65",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 7
+},
+"ll_prabhat": {
+"name": "Prabhat (lottoluck)",
+"pick": 35,
+"result": "74",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 39
+},
+"ll_puna-bazar": {
+"name": "Puna Bazar (lottoluck)",
+"pick": 83,
+"result": "91",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 32
+},
+"ll_rajdhani-day": {
+"name": "Rajdhani Day (lottoluck)",
+"pick": 1,
+"result": "88",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 1
+},
+"ll_rajdhani-morning": {
+"name": "Rajdhani Morning (lottoluck)",
+"pick": 28,
+"result": "58",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 26
+},
+"ll_rajdhani-night": {
+"name": "Rajdhani Night (lottoluck)",
+"pick": 9,
+"result": "75",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 9
+},
+"ll_rakhi-morning": {
+"name": "Rakhi Morning (lottoluck)",
+"pick": 60,
+"result": "38",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 43
+},
+"ll_ratan-day": {
+"name": "Ratan Day (lottoluck)",
+"pick": 42,
+"result": "76",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 27
+},
+"ll_ratan-khatri": {
+"name": "Ratan Khatri (lottoluck)",
+"pick": 29,
+"result": "03",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 88
+},
+"ll_ratna-day": {
+"name": "Ratna Day (lottoluck)",
+"pick": 92,
+"result": "18",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 1
+},
+"ll_ratna-morning": {
+"name": "Ratna Morning (lottoluck)",
+"pick": 97,
+"result": "80",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 7
+},
+"ll_ratna-night": {
+"name": "Ratna Night (lottoluck)",
+"pick": 0,
+"result": "19",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 93
+},
+"ll_rose-bazar-day": {
+"name": "Rose Bazar Day (lottoluck)",
+"pick": 17,
+"result": "56",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 34
+},
+"ll_sangam": {
+"name": "Sangam (lottoluck)",
+"pick": 76,
+"result": "14",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 69
+},
+"ll_shri-day": {
+"name": "Shri Day (lottoluck)",
+"pick": 39,
+"result": "78",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 39
+},
+"ll_shri-night": {
+"name": "Shri Night (lottoluck)",
+"pick": 42,
+"result": "15",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 45
+},
+"ll_sita-day": {
+"name": "Sita Day (lottoluck)",
+"pick": 52,
+"result": "22",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 14
+},
+"ll_sita-morning": {
+"name": "Sita Morning (lottoluck)",
+"pick": 21,
+"result": "79",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 23
+},
+"ll_sita-night": {
+"name": "Sita Night (lottoluck)",
+"pick": 2,
+"result": "76",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 2
+},
+"ll_sitara-bazar": {
+"name": "Sitara Bazar (lottoluck)",
+"pick": 47,
+"result": "39",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 87
+},
+"ll_sri-dhanalaxmi": {
+"name": "Sri Dhanalaxmi (lottoluck)",
+"pick": 10,
+"result": "20",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 58
+},
+"ll_sridevi-day": {
+"name": "Sridevi Day (lottoluck)",
+"pick": 84,
+"result": "52",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 3
+},
+"ll_sridevi-morning": {
+"name": "Sridevi Morning (lottoluck)",
+"pick": 19,
+"result": "95",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 21
+},
+"ll_sridevi-night": {
+"name": "Sridevi Night (lottoluck)",
+"pick": 74,
+"result": "27",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 12
+},
+"ll_sridevi": {
+"name": "Sridevi (lottoluck)",
+"pick": 9,
+"result": "44",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 3
+},
+"ll_srilakshmi": {
+"name": "Srilakshmi (lottoluck)",
+"pick": 12,
+"result": "89",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 42
+},
+"ll_srilaxmi-day": {
+"name": "Srilaxmi Day (lottoluck)",
+"pick": 17,
+"result": "78",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 17
+},
+"ll_star-tara-day": {
+"name": "Star Tara Day (lottoluck)",
+"pick": 15,
+"result": "77",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 5
+},
+"ll_star-tara-morning": {
+"name": "Star Tara Morning (lottoluck)",
+"pick": 19,
+"result": "86",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 7
+},
+"ll_star-tara-night": {
+"name": "Star Tara Night (lottoluck)",
+"pick": 67,
+"result": "45",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 18
+},
+"ll_sunday-bazar": {
+"name": "Sunday Bazar (lottoluck)",
+"pick": 23,
+"result": "16",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 6
+},
+"ll_super-goa-day": {
+"name": "Super Goa Day (lottoluck)",
+"pick": 34,
+"result": "64",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 9
+},
+"ll_super-king-night": {
+"name": "Super King Night (lottoluck)",
+"pick": 20,
+"result": "14",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 22
+},
+"ll_super-king": {
+"name": "Super King (lottoluck)",
+"pick": 42,
+"result": "30",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 42
+},
+"ll_super-matka": {
+"name": "Super Matka (lottoluck)",
+"pick": 33,
+"result": "21",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 3
+},
+"ll_super-time": {
+"name": "Super Time (lottoluck)",
+"pick": 51,
+"result": "26",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 31
+},
+"ll_supreme-day": {
+"name": "Supreme Day (lottoluck)",
+"pick": 95,
+"result": "35",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 51
+},
+"ll_supreme-night": {
+"name": "Supreme Night (lottoluck)",
+"pick": 63,
+"result": "63",
+"ok": true,
+"made": "2026-12-20 01:19",
+"freq1": 3
+},
+"ll_tara-mumbai-day": {
+"name": "Tara Mumbai Day (lottoluck)",
+"pick": 80,
+"result": "19",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 18
+},
+"ll_tara-mumbai-night": {
+"name": "Tara Mumbai Night (lottoluck)",
+"pick": 22,
+"result": "17",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 11
+},
+"ll_teen-patti": {
+"name": "Teen Patti (lottoluck)",
+"pick": 86,
+"result": "95",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 86
+},
+"ll_time-bazar-day": {
+"name": "Time Bazar Day (lottoluck)",
+"pick": 43,
+"result": "66",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 3
+},
+"ll_time-bazar-morning": {
+"name": "Time Bazar Morning (lottoluck)",
+"pick": 60,
+"result": "51",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 26
+},
+"ll_time-bazar": {
+"name": "Time Bazar (lottoluck)",
+"pick": 75,
+"result": "35",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 75
+},
+"ll_time-night": {
+"name": "Time Night (lottoluck)",
+"pick": 42,
+"result": "43",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 42
+},
+"ll_tulsi-morning": {
+"name": "Tulsi Morning (lottoluck)",
+"pick": 38,
+"result": "07",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 38
+},
+"ll_worli-morning": {
+"name": "Worli Morning (lottoluck)",
+"pick": 94,
+"result": "95",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 6
+},
+"ll_worli-mumbai-day": {
+"name": "Worli Mumbai Day (lottoluck)",
+"pick": 30,
+"result": "98",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 10
+},
+"ll_worli-mumbai-night": {
+"name": "Worli Mumbai Night (lottoluck)",
+"pick": 46,
+"result": "66",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 46
+},
+"ll_worli-mumbai": {
+"name": "Worli Mumbai (lottoluck)",
+"pick": 96,
+"result": "88",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 18
+},
+"ll_worli-night": {
+"name": "Worli Night (lottoluck)",
+"pick": 33,
+"result": "11",
+"ok": false,
+"made": "2026-12-20 01:19",
+"freq1": 0
+}
+}

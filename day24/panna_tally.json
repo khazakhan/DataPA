@@ -1,10 +1,387 @@
 {
- "scored": "2026-12-20T04:19",
+ "scored": "2026-12-22T02:49",
  "from": "2026-12-20",
- "n": 0,
- "open_hits": 0,
+ "n": 37,
+ "open_hits": 2,
  "close_hits": 0,
  "both": 0,
- "days": {},
- "skipped": []
+ "days": {
+  "2026-12-20": {
+   "01": {
+    "open": "280",
+    "close": "349",
+    "jodi": "06",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "02": {
+    "open": "268",
+    "close": "190",
+    "jodi": "60",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "03": {
+    "open": "455",
+    "close": "139",
+    "jodi": "43",
+    "odig": true,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "04": {
+    "open": "390",
+    "close": "128",
+    "jodi": "21",
+    "odig": false,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "06": {
+    "open": "599",
+    "close": "378",
+    "jodi": "38",
+    "odig": false,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "07": {
+    "open": "367",
+    "close": "150",
+    "jodi": "66",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "10": {
+    "open": "167",
+    "close": "778",
+    "jodi": "42",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "11": {
+    "open": "390",
+    "close": "567",
+    "jodi": "28",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "13": {
+    "open": "199",
+    "close": "269",
+    "jodi": "97",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": true
+   },
+   "14": {
+    "open": "490",
+    "close": "889",
+    "jodi": "35",
+    "odig": false,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "16": {
+    "open": "557",
+    "close": "460",
+    "jodi": "70",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "17": {
+    "open": "690",
+    "close": "245",
+    "jodi": "51",
+    "odig": false,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "22": {
+    "open": "129",
+    "close": "389",
+    "jodi": "20",
+    "odig": true,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "24": {
+    "open": "660",
+    "close": "589",
+    "jodi": "22",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": true
+   }
+  },
+  "2026-12-21": {
+   "01": {
+    "open": "270",
+    "close": "567",
+    "jodi": "98",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "02": {
+    "open": "118",
+    "close": "799",
+    "jodi": "05",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "03": {
+    "open": "360",
+    "close": "114",
+    "jodi": "96",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "04": {
+    "open": "249",
+    "close": "458",
+    "jodi": "57",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "05": {
+    "open": "449",
+    "close": "488",
+    "jodi": "70",
+    "odig": false,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "06": {
+    "open": "560",
+    "close": "235",
+    "jodi": "10",
+    "odig": true,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "07": {
+    "open": "179",
+    "close": "489",
+    "jodi": "71",
+    "odig": false,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "08": {
+    "open": "370",
+    "close": "180",
+    "jodi": "09",
+    "odig": true,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "09": {
+    "open": "359",
+    "close": "116",
+    "jodi": "78",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "10": {
+    "open": "579",
+    "close": "789",
+    "jodi": "14",
+    "odig": true,
+    "cdig": false,
+    "opan": true,
+    "cpan": false,
+    "updated": false
+   },
+   "11": {
+    "open": "700",
+    "close": "770",
+    "jodi": "74",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "12": {
+    "open": "347",
+    "close": "600",
+    "jodi": "46",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "13": {
+    "open": "389",
+    "close": "456",
+    "jodi": "05",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": true
+   },
+   "14": {
+    "open": "569",
+    "close": "558",
+    "jodi": "08",
+    "odig": true,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "15": {
+    "open": "389",
+    "close": "190",
+    "jodi": "00",
+    "odig": true,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "16": {
+    "open": "357",
+    "close": "679",
+    "jodi": "52",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "17": {
+    "open": "667",
+    "close": "270",
+    "jodi": "99",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "18": {
+    "open": "567",
+    "close": "170",
+    "jodi": "88",
+    "odig": true,
+    "cdig": true,
+    "opan": true,
+    "cpan": false,
+    "updated": false
+   },
+   "19": {
+    "open": "125",
+    "close": "899",
+    "jodi": "86",
+    "odig": true,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "20": {
+    "open": "123",
+    "close": "800",
+    "jodi": "68",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "21": {
+    "open": "169",
+    "close": "570",
+    "jodi": "62",
+    "odig": false,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "22": {
+    "open": "167",
+    "close": "260",
+    "jodi": "48",
+    "odig": false,
+    "cdig": false,
+    "opan": false,
+    "cpan": false,
+    "updated": false
+   },
+   "24": {
+    "open": "369",
+    "close": "248",
+    "jodi": "84",
+    "odig": false,
+    "cdig": true,
+    "opan": false,
+    "cpan": false,
+    "updated": true
+   }
+  }
+ },
+ "skipped": [
+  "2026-12-21 23 not on panel page yet"
+ ]
 }

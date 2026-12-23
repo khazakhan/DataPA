@@ -147,7 +147,7 @@ def build(DAY, dry=False):
             f'<b>LIVE TALLY</b> (from 22 Dec 2026): 40 numbers {pct(*t40)} · OC 4x4 {pct(*toc)} · OPEN panna {pct(*top_)} · CLOSE panna {pct(*tcp)}'
             f'<br><span style="color:#666">Tested on 2,250 held-out results: 40 → 49.7% (chance 40%) · OC 4x4 → 19.3% (chance 16%) · OPEN panna 9.8% / CLOSE panna 9.1% (chance 5.45%). Never sure hits.</span></div>')
     def card(name, h, s):
-        g = '<br>'.join(' '.join(f'{x:02d}' for x in s['list'][i:i + 8]) for i in range(0, 40, 8))
+        g = '<br>'.join(' '.join(f'{x:02d}' for x in sorted(s['list'])[i:i + 8]) for i in range(0, 40, 8))
         oc = s.get('oc') or {'open': [], 'close': []}; pn = s.get('pan') or {'open': [], 'close': []}
         jod = ' '.join(f'{a}{b}' for a in oc['open'] for b in oc['close'])
         pr = lambda L: ' '.join(panna.chip(p) for p in L)
@@ -171,7 +171,7 @@ def build(DAY, dry=False):
             f'<div style="margin:10px 0 0;font:bold 13px Arial;color:#1f3b63">NEW LISTS – for {nx} (or the chart\'s next open day) &nbsp; {panna.legend()}</div>'
             + ''.join(card(*c) for c in cards) + '</div></body></html>')
     txt = f'SHUBHODAYAM-MANGALAM – results of {dn}, lists for {nx}\n' + '\n'.join(
-        f'{n:16s} 40: {" ".join(f"{x:02d}" for x in s["list"])} | OC {"".join(map(str, s["oc"]["open"]))}x{"".join(map(str, s["oc"]["close"]))} | '
+        f'{n:16s} 40: {" ".join(f"{x:02d}" for x in sorted(s["list"]))} | OC {"".join(map(str, s["oc"]["open"]))}x{"".join(map(str, s["oc"]["close"]))} | '
         f'OP {" ".join(s["pan"]["open"])} | CP {" ".join(s["pan"]["close"])}' for n, h, s in cards)
     subj = (f'🌅 SHUBHODAYAM-MANGALAM – 15 Mangal charts – 40 + OC 4x4 + PANNA – for {nx}'
             + (f' | {dn[:10]}: 40 {n40}/{len(scored)} · OC {noc} · panna {nop}+{ncp}' if scored else ''))

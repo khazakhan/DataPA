@@ -81,3 +81,42 @@ the panel jodi must equal the jodi chart on the same date - 2,248 of 2,250 days 
 
 Live: the Mangal table rebuilt from all 15,542 Mangal pannas up to 21 Dec 2026 and FROZEN: spl/mg_panna_freq.json.
 The three tables are within noise of each other (about 1 SD); all are well above chance. Never sure hits.
+
+## 🎯 STRONG OC 4x4 – Mangal-trained model (2026-12-23, user: "work for strong OPEN and CLOSE 4x4")
+
+Same 36 history features + rank-average of logistic and boosting as KK-OC4x4RGUN, but trained on the 15 Mangal charts (tools/oc44mg.py,
+study tools/oc44mg_study.py). Chart files ending Tue 22 Dec; newest 150 results per chart held out (2,250).
+
+Picked on a VALIDATION window (results 300-151 back, model trained on older data only):
+
+| variant | validation grid |
+|---|---|
+| current 24-set model | 21.42% |
+| frequency 150 | 16.27% |
+| **Mangal-trained, 36 features, rank-avg** | **25.60%** ← chosen |
+| Mangal, 54 features | 23.11% |
+| Mangal, 36 + family (yesterday's 15 charts) | 24.58% |
+| Mangal, 54 + family | 24.84% |
+| Mangal + current (4-way) | 24.18% |
+
+Then scored ONCE on the newest 150 (TEST):
+
+| method | OC 4x4 grid | open 4 | close 4 |
+|---|---|---|---|
+| **Mangal-trained model** | **25.20% (z +11.9)** | 50.0% | 50.4% |
+| current 24-set model | 19.38% (z +4.4) | 44.8% | 45.1% |
+| own-chart frequency 150 | 17.11% | 40.8% | 40.9% |
+| own-chart all-history top 4 | 17.11% | 41.2% | 40.6% |
+| fixed Mangal-pool top 4 digits | 16.62% | 41.6% | 43.3% |
+| chance | 16% | 40% | 40% |
+
+- Leave-one-chart-out (each chart judged by a model trained on the other 14 only): **24.13%** (z +10.5) - not memory of a chart.
+- Halves of the test window: 26.0% / 24.4% (current 20.4 / 18.3). New-only hits 335, current-only 204.
+- Copy check: 6-result stretches of the test window found in training data: only Pushpa Day 12 + Pushpa Night 14 (copies of Pushpa's early history).
+- Per chart new v current: Madhyana 36.0 v 24.0, Subhodaya 35.3 v 18.7, Triveni Day 34.0 v 18.7, Triveni Morning 30.0 v 22.7, Mangal Day 29.3 v 18.7,
+  Mahalaxmi 28.7 v 24.7, Pushpa Day 28.0 v 22.7, Bahubali 22.7 v 20.0, Mangal Morning 22.0 v 20.0, Pushpa Night 22.0 v 14.0, Sitara Bazar 20.0 v 23.3,
+  Pushpa 19.3 v 17.3, Mangal Night 18.7 v 20.7, Mangal Bazar 18.0 v 12.7, Milan Morning 14.0 v 12.7.
+- PANNA 12+12 with the new digits: OPEN 12.01% / CLOSE 10.19% (current digits 10.19 / 9.25), chance 5.45%, 2,248 dated line-ups.
+- Last 7 days (16-22 Dec, inside the test window): OC 4x4 19 of 97 with the new model v 9 of 97 with the current one.
+- LIVE from the 1 AM mail of 24 Dec 2026. Monthly retrain added to tools/oc44_monthly.sh (restores the old model on failure).
+Honest: about 3-4 of 15 charts a day on average; any single day can be 0. Never sure hits.

@@ -10,3 +10,11 @@ if /usr/bin/python3 tools/oc44_study.py build && /usr/bin/python3 tools/oc44.py 
 else
   cp $B $M; echo "RETRAIN FAILED - previous model restored"; exit 1
 fi
+# 🌅 SHUBHODAYAM Mangal OC model (2026-12-23): same monthly refresh from spl/charts/mg_*.txt (kept fresh by the nightly mail); restore on failure
+G=tools/oc44mg_model.pkl; GB=tools/oc44mg_model_$(date +%Y-%m).pkl
+cp $G $GB || exit 1
+if /usr/bin/python3 tools/oc44mg.py train && /usr/bin/python3 tools/oc44mg.py check | grep -qx "charts OK 15"; then
+  echo "Mangal OC retrain OK - previous kept as $GB"
+else
+  cp $GB $G; echo "MANGAL OC RETRAIN FAILED - previous model restored"; exit 1
+fi

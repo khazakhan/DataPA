@@ -25,3 +25,4 @@ spl/panna*.npz
 spl/panel/raw/
 tools/oc44_model_20??-??.pkl
 *.before_*
+tools/oc44mg_model_20??-??.pkl

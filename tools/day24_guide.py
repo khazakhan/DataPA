@@ -205,8 +205,13 @@ S += [Spacer(1, 8), Paragraph('16. SHUBHODAYAM-MANGALAM - 15 Mangal charts, 40 n
      Paragraph('Added 22 Dec (later): every chart also gets OC 4x4 (OPEN 4 x CLOSE 4; fair test 19.29% v 16% chance, frequency grid 16.93%) and PANNA 12+12 '
                '(3 most common Mangal pannas for each OC digit, spl/mg_panna_freq.json frozen; open 9.83% / close 9.12% v 5.45%). The mail starts with the RESULT LIST of the '
                'day before: PASS / FAIL for the 40, OPEN digit, CLOSE digit, OC 4x4 jodi, OPEN panna and CLOSE panna, plus a live tally of each.', N),
+     Paragraph('Added 23 Dec: STRONG OC 4x4 - the OPEN 4 x CLOSE 4 now comes from a model trained on the 15 Mangal charts themselves (tools/oc44mg.py), '
+               'chosen on a validation window, then tested once on the newest 150 results of every chart: 25.20% v 19.38% for the 24-set model, plain digit grids 16.6-17.1%, chance 16%; '
+               'charts the model never saw 24.13%; pannas with the new digits open 12.0% / close 10.2%. Live from the 24 Dec mail; refreshed monthly with the KK-OC4x4RGUN retrain. '
+               'The result list now finds each result by its date position on the chart, so a late-filled or rewritten old cell cannot shift the scoring.', N),
      table([('python3 tools/shubho_mail.py LISTDAY [--dry]', 'Make + send the mail by hand (--dry = preview ~/.cache/shubho_preview.html, nothing saved).'),
             ('python3 tools/mg_panel.py SLUG ...', 'Read mangalgames panel charts (pannas) into spl/charts/mgp_SLUG.json.'),
+            ('python3 tools/oc44mg.py train | check', 'Retrain the Mangal OC 4x4 model (tools/oc44mg_model.pkl) / show the next OPEN 4 x CLOSE 4 per chart.'),
             ('cat spl/shubho.json', 'Current 40s of the 15 charts + live PASS / miss log.'),
             ('spl/shubho_test.md', 'The fair test report (per chart, all methods).'),
             ("MAILS_OFF = {'g3', 'shubho'}", 'In tools/day24.py: switches this mail off.')], W)]

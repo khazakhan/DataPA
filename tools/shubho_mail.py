@@ -1,10 +1,11 @@
 """🌅 SHUBHODAYAM-MANGALAM (user 2026-12-22): 15 mangalgames.com charts, three lists each + yesterday's PASS / FAIL table.
   1. 40 numbers  = Team A (tools/teamA_model.pkl)
-  2. OC 4x4      = KK-OC4x4RGUN model (tools/oc44_model.pkl): OPEN 4 x CLOSE 4 = 16 jodis
+  2. OC 4x4      = Mangal-trained model (tools/oc44mg.py, tools/oc44mg_model.pkl, from 2026-12-23; falls back to the 24-set KK-OC4x4RGUN model): OPEN 4 x CLOSE 4 = 16 jodis
   3. PANNA 12+12 = 3 most common Mangal pannas for each OC digit (spl/mg_panna_freq.json, frozen 2026-12-22)
 Fair tests (newest 150 results of every chart held out = 2,250 rounds, history cut before each; no model saw these charts):
   40: Team A 49.73% (z +9.4) v DEEP 46.27%, MANGALPUSHPA model 44.93%, frequency 42.05%, chance 40%
-  OC 4x4: 19.29% (z +4.3) v frequency grid 16.93%, chance 16%  (open 4 44.8%, close 4 45.1%, chance 40%)
+  OC 4x4: Mangal model 25.20% (z +11.9; leave-one-chart-out 24.13%) v 24-set model 19.38% v frequency grid 17.1%, chance 16%  (open 4 50.0%, close 4 50.4%)
+  PANNA with the Mangal OC digits: OPEN 12.0% / CLOSE 10.2% (24-set digits 10.2 / 9.3), chance 5.45%
   PANNA: open 9.83%, close 9.12% v chance 5.45% (24-chart table 9.03 / 8.50, each chart's own 9.30 / 9.07)
   Report: spl/shubho_test.md.  Lucky Ank Starline = single-digit chart, no jodi -> left out.
 Each run reads the 15 jodi + 15 panel charts once, checks the newest result is in the result day's column (and the panel jodi
@@ -14,7 +15,7 @@ import os, sys, re, json, tempfile, subprocess, datetime, importlib.util as u
 import numpy as np
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, 'tools')
 from sptd_fetch import get, text, toks
-import mg_panel, panna, oc44, oc44_study as o
+import mg_panel, panna, oc44, oc44mg, oc44_study as o
 CH = [('mangal-morning', 'Mangal Morning', 77), ('mangal-day', 'Mangal Day', 77), ('mangal-night', 'Mangal Night', 74),
       ('milan-morning', 'Milan Morning', 71), ('madhyana', 'Madhyana', 83), ('subhodaya', 'Subhodaya', 77),
       ('pushpa', 'Pushpa', 75), ('pushpa-day', 'Pushpa Day', 68), ('pushpa-night', 'Pushpa Night', 67),
@@ -80,8 +81,12 @@ def build(DAY, dry=False):
     prev = datetime.date.fromisoformat(DAY) - datetime.timedelta(days=1); wd = prev.weekday()
     dn, nx = prev.strftime('%a %d %b %Y'), datetime.date.fromisoformat(DAY).strftime('%a %d %b %Y')
     st = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    mdl = oc44.load_model(); idx = get('https://mangalgames.com/')
+    mdl = oc44mg.load_model(); oc_src = 'Mangal model'
+    if mdl is None: mdl = oc44.load_model(); oc_src = '24-set model (Mangal model missing - retrain: python3 tools/oc44mg.py train)'
+    idx = get('https://mangalgames.com/')
     res_rows, cards, warn, live_new = [], [], [], []
+    if oc_src != 'Mangal model': warn.append(f'OC 4x4 made by the {oc_src}')
+    ocm = 'mg' if oc_src == 'Mangal model' else '24'
     for slug, name, h in CH:
         try:
             full, v = fetch(slug, idx)
@@ -94,23 +99,26 @@ def build(DAY, dry=False):
         pl = P[-1] if P else None
         if pl and pl[2] != f'{seq[-1]:02d}': warn.append(f'{name}: panel chart latest {pl[2]} ({pl[0]}) is not the jodi chart latest {seq[-1]:02d} - pannas not scored'); pl = None
         old = st.get(slug); row = None
-        if old and len(seq) > old['n']:                                          # score the lists made last time on the first result after them
-            r = seq[old['n']]; a, b = r // 10, r % 10; ok40 = r in old['list']
+        if old and 'idx' not in old: old['idx'] = [i for i, x in enumerate(v) if x != '**'][old['n'] - 1]     # old state: by count (once)
+        newi = [i for i in range(old['idx'] + 1, len(v)) if v[i] != '**'] if old else []    # by POSITION: a late-filled old ** cell cannot shift it
+        if old and sum(1 for x in v[:old['idx'] + 1] if x != '**') != old['n']: warn.append(f'{name}: an older chart cell was filled in late by the site - scored by date, not affected')
+        if old and newi:                                                          # score the lists made last time on the first result after them
+            r = int(v[newi[0]]); a, b = r // 10, r % 10; ok40 = r in old['list']
             rec = next((x for x in P if old.get('pdate') and x[0] > old['pdate']), None) if P else None
             if rec and rec[2] != f'{r:02d}': rec = None
             oc = old.get('oc'); pn = old.get('pan')
-            row = {'name': name, 'r': f'{r:02d}', 'panel': f'{rec[1]}-{rec[2]}-{rec[3]}' if rec else '', 'late': not (fresh and len(seq) == old['n'] + 1),
+            row = {'name': name, 'r': f'{r:02d}', 'panel': f'{rec[1]}-{rec[2]}-{rec[3]}' if rec else '', 'late': not (fresh and len(newi) == 1),
                    'l40': ok40, 'od': (a in oc['open']) if oc else None, 'cd': (b in oc['close']) if oc else None,
                    'op': (rec[1] in pn['open']) if (rec and pn) else None, 'cp': (rec[3] in pn['close']) if (rec and pn) else None}
             row['oc'] = (row['od'] and row['cd']) if oc else None
             live_new.append([prev.isoformat(), slug, r, int(ok40), row['oc'], row['od'], row['cd'], row['op'], row['cp']])
-        if not old or len(seq) != old['n']:
+        if not old or last != old['idx']:
             nidx = last + max(1, (datetime.date.fromisoformat(DAY) - datetime.date.fromisoformat(pl[0])).days) if pl else last + 1
             g = oc_grid(v, nidx, mdl)
-            st[slug] = {'n': len(seq), 'after': seq[-1], 'list': teamA(v), 'oc': g, 'pan': pannas(g), 'made': DAY, 'pdate': pl[0] if pl else (P[-1][0] if P else None)}
+            st[slug] = {'n': len(seq), 'idx': last, 'after': seq[-1], 'list': teamA(v), 'oc': g, 'ocm': ocm, 'pan': pannas(g), 'made': DAY, 'pdate': pl[0] if pl else (P[-1][0] if P else None)}
         elif 'oc' not in st[slug]:                                                # first night: lists made before OC / panna were added
             nidx = last + max(1, (datetime.date.fromisoformat(DAY) - datetime.date.fromisoformat(pl[0])).days) if pl else last + 1
-            g = oc_grid(v, nidx, mdl); st[slug].update(oc=g, pan=pannas(g), pdate=pl[0] if pl else None)
+            g = oc_grid(v, nidx, mdl); st[slug].update(oc=g, ocm=ocm, pan=pannas(g), pdate=pl[0] if pl else None)
         if not fresh and old and not row: warn.append(f'{name}: no result in the {prev.strftime("%A")} column (closed / not posted)')
         res_rows.append(row or {'name': name, 'none': True, 'fresh': fresh, 'latest': f'{seq[-1]:02d}', 'panel': f'{pl[1]}-{pl[2]}-{pl[3]}' if pl and fresh else ''})
         cards.append((name, h, st[slug]))
@@ -145,7 +153,7 @@ def build(DAY, dry=False):
              f'<tr>{th}</tr>{tr}</table><div style="font-size:11px;color:#777;margin-top:3px">* = an older day the site posted late · – = not scored (no panel line-up / first night)</div>')
     live = (f'<div style="margin:8px 0;padding:8px 10px;background:#fff;border-left:4px solid #ffd166;border-radius:6px;font-size:12px;color:#222">'
             f'<b>LIVE TALLY</b> (from 22 Dec 2026): 40 numbers {pct(*t40)} · OC 4x4 {pct(*toc)} · OPEN panna {pct(*top_)} · CLOSE panna {pct(*tcp)}'
-            f'<br><span style="color:#666">Tested on 2,250 held-out results: 40 → 49.7% (chance 40%) · OC 4x4 → 19.3% (chance 16%) · OPEN panna 9.8% / CLOSE panna 9.1% (chance 5.45%). Never sure hits.</span></div>')
+            f'<br><span style="color:#666">Tested on 2,250 held-out results: 40 → 49.7% (chance 40%) · OC 4x4 → 25.2% with the Mangal-trained model from 24 Dec (old 24-set model 19.3%, chance 16%) · OPEN panna 12.0% / CLOSE panna 10.2% (chance 5.45%). Never sure hits.</span></div>')
     def card(name, h, s):
         g = '<br>'.join(' '.join(f'{x:02d}' for x in sorted(s['list'])[i:i + 8]) for i in range(0, 40, 8))
         oc = s.get('oc') or {'open': [], 'close': []}; pn = s.get('pan') or {'open': [], 'close': []}
@@ -156,7 +164,7 @@ def build(DAY, dry=False):
                 f'<tr><td style="background:#eef3fa;padding:7px 12px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:15px">{name}</b> <span style="color:#777;font-size:11px">· 40 tested {h}/150</span></td></tr>'
                 f'<tr><td style="padding:6px 12px 2px"><div style="font-size:11px;color:#777">40 NUMBERS (Team A) – for {nx}</div>'
                 f'<div style="font:bold 14px/1.7 Consolas,Menlo,monospace;letter-spacing:2px;background:#f7f9fc;padding:5px 9px;border-radius:6px">{g}</div></td></tr>'
-                f'<tr><td style="padding:6px 12px 2px;font-size:12px"><div style="font-size:11px;color:#777">🎯 OC 4x4</div>'
+                f'<tr><td style="padding:6px 12px 2px;font-size:12px"><div style="font-size:11px;color:#777">🎯 OC 4x4 · {"Mangal-trained model" if s.get("ocm") == "mg" else "24-set model"}</div>'
                 f'OPEN <b style="font:bold 15px Consolas,monospace;color:#b45309">{" ".join(map(str, sorted(oc["open"])))}</b> × CLOSE <b style="font:bold 15px Consolas,monospace;color:#1d4ed8">{" ".join(map(str, sorted(oc["close"])))}</b>'
                 f'<div style="font:12px/1.6 Consolas,monospace;color:#333">{jod}</div></td></tr>'
                 f'<tr><td style="padding:6px 12px 10px;font-size:12px"><div style="font-size:11px;color:#777">🎴 PANNA 12 + 12</div>'

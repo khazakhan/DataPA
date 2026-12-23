@@ -28,7 +28,8 @@ def build():
         note = ('<div class="nt" style="background:#fbeaf3;color:#7a1f5c">👑 Maharani mid-day email has the UPDATED digits + pannas</div>' if s in ('13', '24') and s not in off else '')
         if g.get('adj') and s not in off:
             src, wv = g['adj'].split(':'); note += f'<div class="nt" style="background:#e8f1fb;color:#1f3b63">🌙 yesterday\'s {d.NAMES.get(src, src)} {wv} digits left out</div>'
-        return (f'<div class="cd"{dm}><div style="margin-bottom:5px"><span class="n">{s}</span> <span class="nm">{d.NAMES.get(s, "")}</span></div>'
+        import set_marks as _sm
+        return (f'<div class="cd"{dm}><div style="margin-bottom:5px"><span class="n">{s}</span> <span class="nm">{d.NAMES.get(s, "")}</span><br>{_sm.badge(s, "panna")}</div>'
                 f'<div class="lb">OPEN PANNA</div><table cellpadding="0" cellspacing="0">{side(g["open"], "o")}</table>'
                 f'<div class="lb" style="margin-top:5px">CLOSE PANNA</div><table cellpadding="0" cellspacing="0">{side(g["close"], "k")}</table>{note}</div>')
     cards = ''.join(card(s) for s in have if s not in off)
@@ -57,7 +58,7 @@ def build():
     live = live or '<b>LIVE TALLY</b>: starts with the first weekly panel check (every Sunday)'
     intro += f'<div style="margin:4px 0 6px;padding:7px 10px;background:#fff;border-left:4px solid {GOLD};border-radius:6px;font:12px Arial,sans-serif;color:{INK}">{live}</div>'
     keyt = (f'<div style="margin:10px 0 12px;background:#fff;border:1px solid #e3e7ef;border-radius:10px;padding:6px;overflow:hidden">'
-            f'<div style="font:bold 10px Arial;color:{MUTE};letter-spacing:1.5px;margin:0 0 4px 4px">PANNA KEY – digit → its 3 most common pannas</div><div style="margin:0 0 5px 4px">' + panna.legend() + '</div>'
+            + __import__('set_marks').legend('panna') + f'<div style="font:bold 10px Arial;color:{MUTE};letter-spacing:1.5px;margin:0 0 4px 4px">PANNA KEY – digit → its 3 most common pannas</div><div style="margin:0 0 5px 4px">' + panna.legend() + '</div>'
             f'<table cellpadding="0" cellspacing="0"><tr>{key}</tr></table></div>')
     body = f'<div style="max-width:760px;margin:auto">{head}{intro}{keyt}<div>{cards}</div></div>'
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">{css}</head>'

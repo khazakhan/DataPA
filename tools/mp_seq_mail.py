@@ -27,7 +27,8 @@ def sec(t): return f'<h2 style="margin:24px 0 6px;padding:8px 12px;background:#1
 def build(DATE):
     T = json.load(open(f'day24/lists/{DATE}.json'))
     st = json.load(open('spl/mangalpushpa.json')); L = st.get('log', [])
-    mp = ''.join(card(i, n, f'tested {h}/150', f'list made after the {nice(st[c]["made"])} result', st[c]['list'], '#fdf3e1')
+    import set_marks as _sm
+    mp = ''.join(card(i, n, f'tested {h}/150 {_sm.mp_badge(c)}', f'list made after the {nice(st[c]["made"])} result', st[c]['list'], '#fdf3e1')
                  for i, (c, n, h) in enumerate(MP3, 1) if c in st)
     sets, np_, nr = '', 0, 0
     for s in d.SETS:
@@ -36,7 +37,7 @@ def build(DATE):
         elif v is None: res = f'<span style="color:#777">result not in yet</span>'
         else:
             ok = int(v) in l; np_ += ok; nr += 1; res = 'Result: ' + _badge(f"{int(v):02d} {'✅ PASS' if ok else '❌ miss'}")
-        sets += card(s, d.NAMES.get(s, ''), f'after {r.get("after", "?")}', res, l)
+        sets += card(s, d.NAMES.get(s, ''), f'after {r.get("after", "?")} {_sm.badge(s, "deep")}', res, l)
     tally = f' – {np_} of {nr} passed so far' if nr else ''
     # user 2026-12-10 "all set to this mail only": EDRPASS 20, SPECIAL SET TARA DP and ONE MEN ARMY in this mail too (saved files only)
     import spl_daily
@@ -61,7 +62,7 @@ def build(DATE):
             f'Never sure hits: SUPREME-40 tested about 44% per set, MANGALPUSHPA about 45-48% (chance 40%). '
             f'MANGALPUSHPA live so far {sum(x[3] for x in L)} of {len(L)}.</div>'
             + sec(f'🌼 MANGALPUSHPA – 3 charts – 40 numbers for {nice(DATE)}') + mp
-            + sec(f'📋 SETS 01-24 (your sequence) – 24 charts – {SUPL(DATE)} 40 numbers for {nice(DATE)}{tally}') + sets
+            + sec(f'📋 SETS 01-24 (your sequence) – 24 charts – {SUPL(DATE)} 40 numbers for {nice(DATE)}{tally}') + _sm.legend('deep') + sets
             + sec(f'🏅 EDRPASS 20 – {len(ER)} charts – 40 numbers for {nice(DATE)} (or the chart\'s next open day)')
             + f'<p style="{F};font-size:12px;color:#555;margin:2px 0">Tested about 46% per chart (fair replay), random 40%. "tested" = held-out last 60 results.</p>' + edr
             + sec(f'🎯 SPECIAL SET TARA DP – {len(TOP3)} charts – 40 numbers (next result)')

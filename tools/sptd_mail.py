@@ -49,6 +49,14 @@ def _badge(r):
     elif 'miss' in r: c, bg = '#9b1c1c', '#fde2e2'
     else: c, bg, r = '#6b6b6b', '#f0f0f0', '⏳ no new result (site not updated / closed)'
     return f'<span style="background:{bg};color:{c};padding:3px 9px;border-radius:12px;font-weight:bold;white-space:nowrap">{r}</span>'
+def _mpb(n, tag):
+    """⭐ / ⚠️ mark on the MANGALPUSHPA cards only (user 2026-12-23)."""
+    if 'MANGALPUSHPA' not in str(tag): return ''
+    c = {nm: ch for ch, nm, _ in MP3}.get(n)
+    try: import set_marks; return set_marks.mp_badge(c) if c else ''
+    except Exception: return ''
+
+
 def cards(rows, dn, nx, intro, tag):
     """Beautiful card layout (user 2026-12-10): count strip, one card per chart, 40 numbers as a 5 x 8 grid."""
     F = 'font-family:Arial,sans-serif'
@@ -63,7 +71,7 @@ def cards(rows, dn, nx, intro, tag):
         out += (f'<div style="display:inline-block;vertical-align:top;width:360px;margin:8px 10px 2px 0">'
                 f'<table cellpadding="0" cellspacing="0" style="{F};width:100%;border:1px solid #cdd6e4;border-radius:8px;border-collapse:separate">'
                 f'<tr><td style="background:#eef3fa;padding:8px 12px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:15px">{i}. {n}</b>'
-                f' <span style="color:#777;font-size:12px">· tested {h}/150</span></td></tr>'
+                f' <span style="color:#777;font-size:12px">· tested {h}/150</span> {_mpb(n, tag)}</td></tr>'
                 f'<tr><td style="padding:6px 12px;font-size:13px;height:34px">Result of {dn}:<br>{_badge(r)}</td></tr>'
                 f'<tr><td style="padding:2px 12px 10px"><div style="font-size:11px;color:#777;margin-bottom:3px">NEXT 40 – for {nx}</div>'
                 f'<div style="font:bold 15px/1.75 Consolas,Menlo,monospace;letter-spacing:2px;color:#1a1a1a;background:#f7f9fc;padding:6px 10px;border-radius:6px">{_grid(l)}</div></td></tr></table></div>')

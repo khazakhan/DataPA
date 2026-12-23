@@ -251,14 +251,15 @@ def oc44sec(T, DATE, prev):
                       f'🌙 yesterday\'s {d.NAMES.get(src, src)} {wv} – digits {wv[0]} {wv[1]} left out</div>')
         tag = ''
         dm = ' style="opacity:.45"' if dim else (f' style="border-color:{GOLD};box-shadow:0 0 0 1px {GOLD};background:#fffdf5"' if s in star else '')
-        return (f'<div class="cd"{dm}><div style="margin-bottom:6px">{tag}<span class="n">{s}</span> <span class="nm">{"⭐ " if s in star else ""}{d.NAMES.get(s, "")}</span></div>'
+        import set_marks as _sm
+        return (f'<div class="cd"{dm}><div style="margin-bottom:6px">{tag}<span class="n">{s}</span> <span class="nm">{"⭐ " if s in star else ""}{d.NAMES.get(s, "")}</span><br>{_sm.badge(s, "oc")}</div>'
                 f'<table cellpadding="0" cellspacing="0" class="g"><tr><td></td>{top}</tr>{rows}</table>{combo}{crown}</div>')
     have = [s for s in d.SETS if (T.get(s) or {}).get('oc44')]
     cards = ''.join(card(s, T[s]['oc44']) for s in have if s not in off)
     if any(s in off for s in have):
         cards += (f'<div style="margin:10px 0 8px;font:bold 12px Arial,sans-serif;color:{MUTE};letter-spacing:2px">OFF TODAY</div>'
                   + ''.join(card(s, T[s]['oc44']) for s in have if s in off))
-    legend = (f'<div style="margin:14px 0 6px;font:12px Arial,sans-serif;color:{MUTE}">'
+    legend = (__import__('set_marks').legend('oc') + f'<div style="margin:14px 0 6px;font:12px Arial,sans-serif;color:{MUTE}">'
               f'<span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:{NAVY};vertical-align:middle"></span> OPEN digit &nbsp; '
               f'<span style="display:inline-block;width:12px;height:12px;border-radius:6px;background:{GOLD};vertical-align:middle"></span> CLOSE digit &nbsp; '
               f'each grid = the 16 numbers for that set<br>'

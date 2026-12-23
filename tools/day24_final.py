@@ -38,7 +38,8 @@ xrows = ''.join(tr([r['name'], f"<b>{int(r['result']):02d}</b>" if r.get('result
                 for r in X.values())
 nrows = ''
 if N:
-    nrows = ''.join(tr([s, d.NAMES.get(s, ''), N[s]['after'], f'<span style="font-family:monospace">{" ".join(f"{v:02d}" for v in sorted(N[s]["list"]))}</span>']) for s in d.SETS)
+    import set_marks as _sm
+    nrows = ''.join(tr([s, d.NAMES.get(s, '') + '<br>' + _sm.badge(s, 'deep', compact=True), N[s]['after'], f'<span style="font-family:monospace">{" ".join(f"{v:02d}" for v in sorted(N[s]["list"]))}</span>']) for s in d.SETS)
     nx = N.get('extras', {})
     nxrows = ''.join(tr([r['name'], r['after'], f'<span style="font-family:monospace">{" ".join(f"{v:02d}" for v in sorted(r["listA"]))}</span>']) for r in nx.values())
 try:
@@ -53,7 +54,7 @@ html = f"""<div style="font-family:Arial,sans-serif;font-size:14px">
 <h3>Results – {nice(DAY)}</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">{tr(['<b>Set</b>', '<b>Name</b>', '<b>Result</b>', f'<b>{SUPL(DAY)}</b>', '<b>Team A</b>', '<b>±1 Result Set</b>'], '#dfe8f5')}{rows}</table>
 <p style="font-size:12px;color:#555">±1 Result Set = the result's two neighbours [result−1 result+1]; <b style="color:#0a6b2b">green</b> = in {SUPL(DAY)}; the number after [ ] = how many of the two were in it. <b>±1 near misses today: {pmm} of {pmn} misses</b> (normal for 40 numbers: a random 40 list shows about 64%).</p>
 {f'<h3>Extra charts (Team A) – {xp} of {xn} passed</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Chart</b>', '<b>Result</b>', '<b>Team A</b>'], '#dfe8f5') + xrows + '</table>' if X else ''}
-{f'<h3 style="margin-top:22px">New {SUPL(NXT)} lists for {nice(NXT)} (40 numbers each)</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Set</b>', '<b>Name</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nrows + '</table>' if N else '<p><i>Next day lists not made yet.</i></p>'}
+{f'<h3 style="margin-top:22px">New {SUPL(NXT)} lists for {nice(NXT)} (40 numbers each)</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Set</b>', '<b>Name</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nrows + '</table>' + __import__('set_marks').legend('deep') if N else '<p><i>Next day lists not made yet.</i></p>'}
 {f'<h3>Extra charts – new Team A lists for {nice(NXT)}</h3><table border="1" cellpadding="5" style="border-collapse:collapse;border-color:#bbb">' + tr(['<b>Chart</b>', '<b>After</b>', '<b>40 numbers</b>'], '#dfe8f5') + nxrows + '</table>' if N and N.get('extras') else ''}
 {SPLH}
 <p style="color:#777;font-size:12px">Sent automatically by your laptop (DAY-24). No result is promised.</p></div>"""

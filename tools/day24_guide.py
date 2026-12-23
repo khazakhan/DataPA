@@ -217,6 +217,12 @@ S += [Spacer(1, 8), Paragraph('16. SHUBHODAYAM-MANGALAM - 15 Mangal charts, 40 n
             ('cat spl/shubho.json', 'Current 40s of the 15 charts + live PASS / miss log.'),
             ('spl/shubho_test.md', 'The fair test report (per chart, all methods).'),
             ("MAILS_OFF = {'g3', 'shubho'}", 'In tools/day24.py: switches this mail off.')], W)]
+S += [Spacer(1, 8), Paragraph('17. STRONG / WEAK set marks (23 Dec 2026)', H2),
+     Paragraph('Every set card in the MAIN, KK-OC4x4RGUN, KK-PANNA and ALL LISTS emails carries a mark from a fair test where the set was predicted by a model that never saw it, '
+               'judged on its whole history and on each half. STRONG = both halves at or above the strong line (40: 47%, OC: 21%, panna: 9.5% a side); WEAK = near chance. '
+               'DEEP 40 STRONG 02, 07, 10, WEAK 21; OC 4x4 STRONG 04, 10, 24, WEAK 05, 12, 19, 21, 23; PANNA STRONG 10, 16, 24; MANGALPUSHPA STRONG Mangal Day. '
+               'Display only - the lists do not change. OC marks are the steadiest (older-half v newer-half rank +0.76), DEEP next (+0.53), PANNA weakest (+0.37).', N),
+     table([('python3 tools/set_marks_study.py', 'Re-make the marks (spl/set_marks.json + spl/set_marks.md); the emails read them through tools/set_marks.py.')], W)]
 S += [Spacer(1, 8), Paragraph('15. Check before every email + weekly schedule (15 Dec 2026)', H2),
      Paragraph('Every night before the emails: (1) each set\'s result = the chart cell after its history; (2) each next-day list\'s "after" = the chart\'s latest result and its length matches; '
                '(3) every site is read again - our latest 12 results must appear exactly once and the next cell must be the result; (4) ** is allowed only on the set\'s closed weekday or when the site shows **; '

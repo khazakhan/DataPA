@@ -59,6 +59,21 @@ def teamA(tokens):
             subprocess.run(['git', 'checkout', '--', l[3:]], stderr=subprocess.DEVNULL)
 
 
+# ⭐ / ⚠️ chart mark for the OC 4x4 (user 2026-12-23): Mangal-trained model, newest 150 results per chart, jodi pass rate (chance 16%).
+# STRONG = 25%+ in BOTH halves of the test; WEAK = near chance.  Frozen from spl/shubho_test.md - a guide, never a promise.
+OC_MARK = {'madhyana': ('⭐ STRONG', 37.3), 'mangal-day': ('⭐ STRONG', 30.7), 'triveni-day': ('⭐ STRONG', 30.0), 'subhodaya': ('⭐ STRONG', 29.3),
+           'triveni-morning': ('⭐ STRONG', 28.0), 'pushpa-day': ('', 27.3), 'mahalaxmi': ('', 27.3), 'pushpa-night': ('', 24.0), 'bahubali': ('', 23.3),
+           'mangal-night': ('', 20.0), 'mangal-morning': ('', 19.3), 'pushpa': ('', 19.3), 'sitara-bazar': ('', 19.3),
+           'mangal-bazar': ('⚠️ WEAK', 16.7), 'milan-morning': ('⚠️ WEAK', 13.3)}
+
+
+def oc_mark_html(slug):
+    m, r = OC_MARK.get(slug, ('', None))
+    if r is None: return ''
+    col = {'⭐ STRONG': '#166534;background:#dcfce7', '⚠️ WEAK': '#9a3412;background:#ffedd5'}.get(m, '#555;background:#f1f1f1')
+    return f' <span style="font:bold 11px Arial;color:{col};padding:1px 6px;border-radius:9px">{m + " · " if m else ""}OC tested {r:.0f}%</span>'
+
+
 def oc_grid(v, nxt_idx, mdl):
     """OC 4x4 for the next result of a mangalgames chart (same scoring as oc44.predict; week cell = row / weekday column)."""
     seq = [(int(x), i // 7, i % 7) for i, x in enumerate(v) if x != '**'] + [(0, nxt_idx // 7, nxt_idx % 7)]
@@ -121,7 +136,7 @@ def build(DAY, dry=False):
             g = oc_grid(v, nidx, mdl); st[slug].update(oc=g, ocm=ocm, pan=pannas(g), pdate=pl[0] if pl else None)
         if not fresh and old and not row: warn.append(f'{name}: no result in the {prev.strftime("%A")} column (closed / not posted)')
         res_rows.append(row or {'name': name, 'none': True, 'fresh': fresh, 'latest': f'{seq[-1]:02d}', 'panel': f'{pl[1]}-{pl[2]}-{pl[3]}' if pl and fresh else ''})
-        cards.append((name, h, st[slug]))
+        cards.append((name, h, st[slug], slug))
     if not dry:
         st.setdefault('log2', []).extend(live_new); json.dump(st, open(STATE, 'w'), indent=0)
     L = st.get('log2', []) if not dry else st.get('log2', []) + live_new
@@ -154,7 +169,7 @@ def build(DAY, dry=False):
     live = (f'<div style="margin:8px 0;padding:8px 10px;background:#fff;border-left:4px solid #ffd166;border-radius:6px;font-size:12px;color:#222">'
             f'<b>LIVE TALLY</b> (from 22 Dec 2026): 40 numbers {pct(*t40)} · OC 4x4 {pct(*toc)} · OPEN panna {pct(*top_)} · CLOSE panna {pct(*tcp)}'
             f'<br><span style="color:#666">Tested on 2,250 held-out results: 40 → 49.7% (chance 40%) · OC 4x4 → 25.2% with the Mangal-trained model from 24 Dec (old 24-set model 19.3%, chance 16%) · OPEN panna 12.0% / CLOSE panna 10.2% (chance 5.45%). Never sure hits.</span></div>')
-    def card(name, h, s):
+    def card(name, h, s, slug=''):
         g = '<br>'.join(' '.join(f'{x:02d}' for x in sorted(s['list'])[i:i + 8]) for i in range(0, 40, 8))
         oc = s.get('oc') or {'open': [], 'close': []}; pn = s.get('pan') or {'open': [], 'close': []}
         jod = ' '.join(sorted(f'{a}{b}' for a in oc['open'] for b in oc['close']))
@@ -164,7 +179,7 @@ def build(DAY, dry=False):
                 f'<tr><td style="background:#eef3fa;padding:7px 12px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:15px">{name}</b> <span style="color:#777;font-size:11px">· 40 tested {h}/150</span></td></tr>'
                 f'<tr><td style="padding:6px 12px 2px"><div style="font-size:11px;color:#777">40 NUMBERS (Team A) – for {nx}</div>'
                 f'<div style="font:bold 14px/1.7 Consolas,Menlo,monospace;letter-spacing:2px;background:#f7f9fc;padding:5px 9px;border-radius:6px">{g}</div></td></tr>'
-                f'<tr><td style="padding:6px 12px 2px;font-size:12px"><div style="font-size:11px;color:#777">🎯 OC 4x4 · {"Mangal-trained model" if s.get("ocm") == "mg" else "24-set model"}</div>'
+                f'<tr><td style="padding:6px 12px 2px;font-size:12px"><div style="font-size:11px;color:#777">🎯 OC 4x4 · {"Mangal-trained model" if s.get("ocm") == "mg" else "24-set model"}{oc_mark_html(slug)}</div>'
                 f'OPEN <b style="font:bold 15px Consolas,monospace;color:#b45309">{" ".join(map(str, sorted(oc["open"])))}</b> × CLOSE <b style="font:bold 15px Consolas,monospace;color:#1d4ed8">{" ".join(map(str, sorted(oc["close"])))}</b>'
                 f'<div style="font:12px/1.6 Consolas,monospace;color:#333">{jod}</div></td></tr>'
                 f'<tr><td style="padding:6px 12px 10px;font-size:12px"><div style="font-size:11px;color:#777">🎴 PANNA 12 + 12</div>'
@@ -177,10 +192,12 @@ def build(DAY, dry=False):
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#fff">'
             f'<div style="max-width:790px;margin:auto;padding:8px;{F}">{head}{table}{live}{wtxt}'
             f'<div style="margin:10px 0 0;font:bold 13px Arial;color:#1f3b63">NEW LISTS – for {nx} (or the chart\'s next open day) &nbsp; {panna.legend()}</div>'
+            + '<div style="font-size:11px;color:#555;margin:3px 0">OC 4x4 mark (150 tested results per chart, jodi pass, chance 16%): '
+               '<b style="color:#166534">⭐ STRONG</b> = 25%+ in both halves of the test · <b style="color:#9a3412">⚠️ WEAK</b> = near chance · no mark = in between. A guide, never sure.</div>'
             + ''.join(card(*c) for c in cards) + '</div></body></html>')
     txt = f'SHUBHODAYAM-MANGALAM – results of {dn}, lists for {nx}\n' + '\n'.join(
-        f'{n:16s} 40: {" ".join(f"{x:02d}" for x in sorted(s["list"]))} | OC {"".join(map(str, sorted(s["oc"]["open"])))}x{"".join(map(str, sorted(s["oc"]["close"])))} | '
-        f'OP {" ".join(sorted(s["pan"]["open"]))} | CP {" ".join(sorted(s["pan"]["close"]))}' for n, h, s in cards)
+        f'{n:16s} {(OC_MARK.get(sl, ("",))[0] or ""):10s} 40: {" ".join(f"{x:02d}" for x in sorted(s["list"]))} | OC {"".join(map(str, sorted(s["oc"]["open"])))}x{"".join(map(str, sorted(s["oc"]["close"])))} | '
+        f'OP {" ".join(sorted(s["pan"]["open"]))} | CP {" ".join(sorted(s["pan"]["close"]))}' for n, h, s, sl in cards)
     subj = (f'🌅 SHUBHODAYAM-MANGALAM – 15 Mangal charts – 40 + OC 4x4 + PANNA – for {nx}'
             + (f' | {dn[:10]}: 40 {n40}/{len(scored)} · OC {noc} · panna {nop}+{ncp}' if scored else ''))
     return subj, html, txt, warn

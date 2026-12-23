@@ -1,5 +1,5 @@
 """Stronger OC 4x4 for the 15 Mangal charts (2026-12-23). Select on VAL (results 300..151 back), report TEST (newest 150) once.
-Stages: val | test f36 rank | loco | panna.  Dates assume the chart files end in the week of Mon 21 Dec 2026 (MON below) - change MON to re-run later."""
+Stages: val | test f36 rank | loco | panna | week | perchart | chart SLUG | boost [val2 | test ...].  Dates assume the chart files end in the week of Mon 21 Dec 2026 (MON below)."""
 import os, sys, json, math, datetime, numpy as np, warnings
 warnings.filterwarnings('ignore')
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path.insert(0, 'tools')
@@ -107,3 +107,73 @@ if stage == 'panna':
             if not r or r[1] != f'{y:02d}': continue
             out[tag][0] += r[0] in [p for x in od for p in PF['open'][str(x)]]; out[tag][1] += r[2] in [p for x in cd for p in PF['close'][str(x)]]; out[tag][2] += 1
     for tag in out: print(tag, 'OPEN panna %.2f%%  CLOSE panna %.2f%%  n=%d' % (100 * out[tag][0] / out[tag][2], 100 * out[tag][1] / out[tag][2], out[tag][2]), '| OC 4x4 16-22 Dec', wk[tag])
+if stage == 'week':
+    pl, pg = fit_pred(SETS['f36'], pos > K, None); S1 = rk(pl) + rk(pg) + 1e-3 * pg
+    m = TEST[P[:, 0]]; T = {}
+    for k in np.where(m)[0]:
+        io, ic = P[k]; c = C[M[io, 4]]; tt = M[io, 2]; d = seqs[c][1][tt]; y = seqs[c][0][tt][0]
+        if d < datetime.date(2026, 12, 16): continue
+        for tag, S in (('NEW', S1), ('OLD', S0)):
+            od = np.argsort(-S[io], kind='stable')[:4]; cd = np.argsort(-S[ic], kind='stable')[:4]
+            r = T.setdefault((tag, d), [0, 0, 0, 0]); a, b = y // 10 in od, y % 10 in cd; r[0] += a; r[1] += b; r[2] += a and b; r[3] += 1
+    for tag in ('NEW', 'OLD'):
+        tot = [0, 0, 0, 0]; print(tag)
+        for d in sorted(x[1] for x in T if x[0] == tag):
+            r = T[(tag, d)]; tot = [p + q for p, q in zip(tot, r)]; print(f'  {d:%a %d}  OPEN {r[0]}/{r[3]}  CLOSE {r[1]}/{r[3]}  JODI {r[2]}')
+        print(f'  TOTAL OPEN {tot[0]}/{tot[3]} ({tot[0]/tot[3]:.0%})  CLOSE {tot[1]}/{tot[3]} ({tot[1]/tot[3]:.0%})  JODI {tot[2]}')
+if stage == 'perchart':
+    pl, pg = fit_pred(SETS['f36'], pos > K, None); S1 = rk(pl) + rk(pg) + 1e-3 * pg
+    m = TEST[P[:, 0]]; out = []
+    for k in np.where(m)[0]:
+        io, ic = P[k]; c = C[M[io, 4]]; tt = M[io, 2]; d = seqs[c][1][tt]; y = seqs[c][0][tt][0]
+        od = np.argsort(-S1[io], kind='stable')[:4]; cd = np.argsort(-S1[ic], kind='stable')[:4]
+        out.append([d.isoformat(), c, int(y), bool(y // 10 in od), bool(y % 10 in cd)])
+    json.dump(out, open('/tmp/claude-1000/s/261987418315/scratchpad/new7.json', 'w')); print(len(out))
+if stage == 'chart':
+    pl, pg = fit_pred(SETS['f36'], pos > K, None); S1 = rk(pl) + rk(pg) + 1e-3 * pg; ci = C.index(sys.argv[2])
+    for k in np.where(TEST[P[:, 0]] & (M[P[:, 0], 4] == ci))[0]:
+        io, ic = P[k]; tt = M[io, 2]; d = seqs[C[ci]][1][tt]; y = seqs[C[ci]][0][tt][0]
+        if d >= datetime.date(2026, 12, 15): print(d, y, sorted(np.argsort(-S1[io], kind='stable')[:4].tolist()), sorted(np.argsort(-S1[ic], kind='stable')[:4].tolist()))
+if stage == 'boost':
+    ORDER = ['subhodaya', 'mangal-morning', 'triveni-morning', 'milan-morning', 'bahubali', 'mahalaxmi', 'pushpa', 'madhyana', 'triveni-day',
+             'pushpa-day', 'mangal-day', 'mangal-night', 'pushpa-night', 'sitara-bazar', 'mangal-bazar']
+    byd = {}
+    for c in C:
+        for (v, _, _), d in zip(*seqs[c]): byd.setdefault(d, {})[c] = v
+    SDF = []
+    for i in range(len(Y)):
+        c = C[M[i, 4]]; side = M[i, 1]; d = seqs[c][1][M[i, 2]]; e = [byd[d][x] for x in ORDER[:ORDER.index(c)] if x in byd.get(d, {})]
+        sm_ = np.bincount([(v // 10 if side == 0 else v % 10) for v in e], minlength=10) / max(1, len(e))
+        ot = np.bincount([(v % 10 if side == 0 else v // 10) for v in e], minlength=10) / max(1, len(e))
+        jd = np.bincount([d_ for v in e for d_ in (v // 10, v % 10)], minlength=10) / max(1, 2 * len(e))
+        SDF.append(np.stack([sm_, ot, jd, np.full(10, len(e) / 14)], 1))
+    X = np.concatenate([X, np.array(SDF)], 2); base = SETS['f36']; sdc = list(range(n54 + 5, n54 + 9))
+    if len(sys.argv) > 2 and sys.argv[2] == 'val2':
+        VAL2 = (pos > 2 * K) & (pos <= 3 * K); tr = pos > 3 * K; c3 = dict(it=100, lr=0.05, leaves=5, msl=1500); c2 = dict(it=300, lr=0.05, leaves=15, msl=400)
+        for tag, cols, cfg in (('B0 baseline', base, oc44.CFG), ('B3 small GB', base, c3), ('B2 big GB', base, c2), ('B1 same-day', base + sdc, oc44.CFG), ('B3+B1', base + sdc, c3)):
+            pl, pg = fit_pred(cols, tr, None, cfg=cfg); report('VAL2 ' + tag, rk(pl) + rk(pg) + 1e-3 * pg, VAL2)
+        sys.exit()
+    if len(sys.argv) > 2 and sys.argv[2] == 'test':
+        c3 = dict(it=100, lr=0.05, leaves=5, msl=1500); tr = pos > K; m = TEST[P[:, 0]]
+        R = {}
+        for tag, cols, cfg in (('BASE (live now)', base, oc44.CFG), (sys.argv[3], eval(sys.argv[4]), eval(sys.argv[5]))):
+            pl, pg = fit_pred(cols, tr, None, cfg=cfg); S = rk(pl) + rk(pg) + 1e-3 * pg; R[tag] = report('TEST ' + tag, S, TEST)
+            ins = (np.argsort(-S, 1, kind='stable')[:, :4] == Y[:, None]).any(1); R[tag + 'h'] = ins[P[:, 0]] & ins[P[:, 1]]
+        a_, b_ = R[sys.argv[3] + 'h'][m], R['BASE (live now)h'][m]; print('new-only', int((a_ & ~b_).sum()), 'base-only', int((b_ & ~a_).sum()))
+        sys.exit()
+    tr = pos > 2 * K
+    def show(tag, pl, pg):
+        report(tag + ' rank-avg', rk(pl) + rk(pg) + 1e-3 * pg, VAL)
+    show('B0 baseline f36', *fit_pred(base, tr, None))
+    show('B1 f36 + SAME-DAY earlier charts', *fit_pred(base + sdc, tr, None))
+    show('B2 f36 GB 300 trees 15 leaves', *fit_pred(base, tr, None, cfg=dict(it=300, lr=0.05, leaves=15, msl=400)))
+    show('B3 f36 GB 100 trees 5 leaves', *fit_pred(base, tr, None, cfg=dict(it=100, lr=0.05, leaves=5, msl=1500)))
+    show('B4 f36 LR C=0.01', *fit_pred(base, tr, None, C_=0.01))
+    show('B5 f36 LR C=0.5', *fit_pred(base, tr, None, C_=0.5))
+    # B6: recent-only training (last 400 results per chart before VAL)
+    show('B6 f36 recent 400 only', *fit_pred(base, tr & (pos <= 2 * K + 400), None))
+    # B7: 3 seeds GB averaged (row subsample via different random 80% of training rows)
+    rng = np.random.default_rng(0); P_ = []; L_ = []
+    for sd in range(3):
+        sub = tr & (rng.random(len(Y)) < 0.8); a, b = fit_pred(base, sub, None); L_.append(a); P_.append(b)
+    show('B7 f36 bagged x3', np.mean(L_, 0), np.mean(P_, 0))

@@ -209,6 +209,8 @@ S += [Spacer(1, 8), Paragraph('16. SHUBHODAYAM-MANGALAM - 15 Mangal charts, 40 n
                'chosen on a validation window, then tested once on the newest 150 results of every chart: 25.20% v 19.38% for the 24-set model, plain digit grids 16.6-17.1%, chance 16%; '
                'charts the model never saw 24.13%; pannas with the new digits open 12.0% / close 10.2%. Live from the 24 Dec mail; refreshed monthly with the KK-OC4x4RGUN retrain. '
                'The result list now finds each result by its date position on the chart, so a late-filled or rewritten old cell cannot shift the scoring.', N),
+     Paragraph('Booster search 23 Dec: same-day earlier charts, smaller / bigger boosting, tuning, recent-only and bagging all failed to hold up, so the model is unchanged. '
+               'Each chart card carries a mark: STRONG (Madhyana, Mangal Day, Triveni Day, Subhodaya, Triveni Morning - 25%+ in both test halves), WEAK (Milan Morning, Mangal Bazar - near chance).', N),
      table([('python3 tools/shubho_mail.py LISTDAY [--dry]', 'Make + send the mail by hand (--dry = preview ~/.cache/shubho_preview.html, nothing saved).'),
             ('python3 tools/mg_panel.py SLUG ...', 'Read mangalgames panel charts (pannas) into spl/charts/mgp_SLUG.json.'),
             ('python3 tools/oc44mg.py train | check', 'Retrain the Mangal OC 4x4 model (tools/oc44mg_model.pkl) / show the next OPEN 4 x CLOSE 4 per chart.'),

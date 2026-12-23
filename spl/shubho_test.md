@@ -120,3 +120,17 @@ Then scored ONCE on the newest 150 (TEST):
 - Last 7 days (16-22 Dec, inside the test window): OC 4x4 19 of 97 with the new model v 9 of 97 with the current one.
 - LIVE from the 1 AM mail of 24 Dec 2026. Monthly retrain added to tools/oc44_monthly.sh (restores the old model on failure).
 Honest: about 3-4 of 15 charts a day on average; any single day can be 0. Never sure hits.
+
+### 🚀 Booster search (2026-12-23 evening, user: "give the booster") - NONE adopted
+Chart files now include 6 results of 23 Dec, so all windows moved by a day (live model on this TEST: 24.36%).
+| idea | VAL (300-151 back) | VAL2 (450-301 back) | TEST |
+|---|---|---|---|
+| live model (baseline) | 24.27% | 19.91% | 24.36% |
+| same-day signal: earlier Mangal charts' digits today (site order Subhodaya → … → Mangal Bazar) | 25.20% | 19.91% | – |
+| small boosting (100 trees, 5 leaves) | 26.00% | 19.73% | – |
+| big boosting (300 trees, 15 leaves) | 25.64% | 21.16% | 24.18% ✗ |
+| LR C 0.01 / 0.5 | 24.27 / 24.58% | – | – |
+| recent 400 results only | 24.44% | – | – |
+| bagged x3 | 24.67% | – | – |
+| (earlier) 54 features / family-yesterday features | lower than baseline | – | – |
+Only the big boosting gained on both validation windows, and it lost on TEST (72 new-only v 76 base-only hits). The live Mangal model stays unchanged.

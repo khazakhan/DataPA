@@ -149,15 +149,15 @@ def build(DAY, dry=False):
     def card(name, h, s):
         g = '<br>'.join(' '.join(f'{x:02d}' for x in sorted(s['list'])[i:i + 8]) for i in range(0, 40, 8))
         oc = s.get('oc') or {'open': [], 'close': []}; pn = s.get('pan') or {'open': [], 'close': []}
-        jod = ' '.join(f'{a}{b}' for a in oc['open'] for b in oc['close'])
-        pr = lambda L: ' '.join(panna.chip(p) for p in L)
+        jod = ' '.join(sorted(f'{a}{b}' for a in oc['open'] for b in oc['close']))
+        pr = lambda L: ' '.join(panna.chip(p) for p in sorted(L))
         return (f'<div style="display:inline-block;vertical-align:top;width:370px;margin:8px 8px 2px 0">'
                 f'<table cellpadding="0" cellspacing="0" style="{F};width:100%;border:1px solid #cdd6e4;border-radius:8px;border-collapse:separate">'
                 f'<tr><td style="background:#eef3fa;padding:7px 12px;border-radius:8px 8px 0 0"><b style="color:#1f3b63;font-size:15px">{name}</b> <span style="color:#777;font-size:11px">· 40 tested {h}/150</span></td></tr>'
                 f'<tr><td style="padding:6px 12px 2px"><div style="font-size:11px;color:#777">40 NUMBERS (Team A) – for {nx}</div>'
                 f'<div style="font:bold 14px/1.7 Consolas,Menlo,monospace;letter-spacing:2px;background:#f7f9fc;padding:5px 9px;border-radius:6px">{g}</div></td></tr>'
                 f'<tr><td style="padding:6px 12px 2px;font-size:12px"><div style="font-size:11px;color:#777">🎯 OC 4x4</div>'
-                f'OPEN <b style="font:bold 15px Consolas,monospace;color:#b45309">{" ".join(map(str, oc["open"]))}</b> × CLOSE <b style="font:bold 15px Consolas,monospace;color:#1d4ed8">{" ".join(map(str, oc["close"]))}</b>'
+                f'OPEN <b style="font:bold 15px Consolas,monospace;color:#b45309">{" ".join(map(str, sorted(oc["open"])))}</b> × CLOSE <b style="font:bold 15px Consolas,monospace;color:#1d4ed8">{" ".join(map(str, sorted(oc["close"])))}</b>'
                 f'<div style="font:12px/1.6 Consolas,monospace;color:#333">{jod}</div></td></tr>'
                 f'<tr><td style="padding:6px 12px 10px;font-size:12px"><div style="font-size:11px;color:#777">🎴 PANNA 12 + 12</div>'
                 f'<div>OPEN: <span style="font:12px Consolas,monospace">{pr(pn["open"])}</span></div><div>CLOSE: <span style="font:12px Consolas,monospace">{pr(pn["close"])}</span></div></td></tr></table></div>')
@@ -171,8 +171,8 @@ def build(DAY, dry=False):
             f'<div style="margin:10px 0 0;font:bold 13px Arial;color:#1f3b63">NEW LISTS – for {nx} (or the chart\'s next open day) &nbsp; {panna.legend()}</div>'
             + ''.join(card(*c) for c in cards) + '</div></body></html>')
     txt = f'SHUBHODAYAM-MANGALAM – results of {dn}, lists for {nx}\n' + '\n'.join(
-        f'{n:16s} 40: {" ".join(f"{x:02d}" for x in sorted(s["list"]))} | OC {"".join(map(str, s["oc"]["open"]))}x{"".join(map(str, s["oc"]["close"]))} | '
-        f'OP {" ".join(s["pan"]["open"])} | CP {" ".join(s["pan"]["close"])}' for n, h, s in cards)
+        f'{n:16s} 40: {" ".join(f"{x:02d}" for x in sorted(s["list"]))} | OC {"".join(map(str, sorted(s["oc"]["open"])))}x{"".join(map(str, sorted(s["oc"]["close"])))} | '
+        f'OP {" ".join(sorted(s["pan"]["open"]))} | CP {" ".join(sorted(s["pan"]["close"]))}' for n, h, s in cards)
     subj = (f'🌅 SHUBHODAYAM-MANGALAM – 15 Mangal charts – 40 + OC 4x4 + PANNA – for {nx}'
             + (f' | {dn[:10]}: 40 {n40}/{len(scored)} · OC {noc} · panna {nop}+{ncp}' if scored else ''))
     return subj, html, txt, warn

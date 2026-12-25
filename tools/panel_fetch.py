@@ -12,7 +12,8 @@ SLUG = {'02': 'sridevi', '04': 'maharani', '05': 'time-bazar', '06': 'madhur-day
         '12': 'kalyan', '13': 'maharani-day', '14': 'sridevi-night', '15': 'madhur-night', '18': 'night-time-bazar', '19': 'milan-night',
         '20': 'rajdhani-night', '21': 'kalyan-night', '23': 'main-bazar', '24': 'maharani-night'}
 CAND = {s: [DP.format(v)] for s, v in SLUG.items()}
-CAND.update({'07': [SK.format('raja-rani-day')], '10': [SK.format('star-day')], '16': [SK.format('star-night')],
+MR = 'https://madhurresult.live/panna/{}-chart-record.php'   # 2026-12-26: sattamatkaji.bet dropped 07/10/16 (404)
+CAND.update({'07': [MR.format('raja-rani-day'), SK.format('raja-rani-day')], '10': [MR.format('star-day'), SK.format('star-day')], '16': [MR.format('star-night'), SK.format('star-night')],
              '01': [SK.format('raja-rani-morning'), DP.format('raja-rani-morning')], '03': [SK.format('star-morning'), DP.format('star-morning')],
              '17': [SK.format('supreme-night'), DP.format('supreme-night')], '22': [SK.format('raja-rani-night'), DP.format('raja-rani-night')]})
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36',

@@ -36,9 +36,9 @@ SITE_SETS = {'02': 'sridevi', '04': 'maharani', '05': 'time-bazar', '06': 'madhu
              # from sattamatkajodi.com (user 2026-12-03, matched by numbers)
              '01': 'https://sattamatkajodi.com/record/raja-rani-morning-chart.php', '03': 'https://sattamatkajodi.com/record/star-morning-chart.php',
              '17': 'https://sattamatkajodi.com/supreme-night-chart.php',
-             # from sattamatkaji.bet panel charts (madhurresult.live moved there 2026-12) (result = the middle cell; user 2026-12-03)
-             '07': 'https://sattamatkaji.bet/panna/raja-rani-day-chart-record.php', '10': 'https://sattamatkaji.bet/panna/star-day-chart-record.php',
-             '16': 'https://sattamatkaji.bet/panna/star-night-chart-record.php',
+             # from madhurresult.live panel charts (sattamatkaji.bet dropped these 3 pages 2026-12-25 -> 404; back on madhurresult, lined up) (result = the middle cell; user 2026-12-03)
+             '07': 'https://madhurresult.live/panna/raja-rani-day-chart-record.php', '10': 'https://madhurresult.live/panna/star-day-chart-record.php',
+             '16': 'https://madhurresult.live/panna/star-night-chart-record.php',
              # from sattamatka.email (user 2026-12-03); one old cell differs (week 4 back: ours 42, site 40), latest 23 identical
              '22': 'https://sattamatka.email/record/rajarani-night-jodi-chart'}
 # Names checked against the sites by numbers (2026-12-03): 19 sets match every result; 01 07 22 match 354-370 of the latest 400

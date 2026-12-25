@@ -25,6 +25,27 @@ def mid_list(rank100, earlier_vals):
     rest = [n for n in rank100 if n // 10 in dig or n % 10 in dig]
     return (keep + rest)[:40]
 
+def panel_today(s, T):
+    """user 2026-12-24: the jodi chart page can lag hours behind (23 + 24 Dec Maharani Day); then read TODAY's row on the dpboss
+    panel chart. Used ONLY if (1) the row's date is DAY, (2) open panna, jodi and close panna are all posted and valid (never a
+    half '367-6'), (3) the 12 results before it on that page = our latest 12 (line-up, like every other read)."""
+    import urllib.request, panel_fetch as pf
+    if s not in pf.SLUG: return None
+    try:
+        h = urllib.request.urlopen(urllib.request.Request(pf.DP.format(pf.SLUG[s]), headers=pf.UA), timeout=60).read().decode('utf-8', 'ignore')
+        rec = pf.parse_html(h)
+    except Exception as e: print(f'Set {s}: panel chart not read ({e})'); return None
+    day = lambda r: (datetime.date.fromisoformat(r[0]) + datetime.timedelta(days=r[1])).isoformat()
+    today = [r for r in rec if day(r) == DAY]
+    if len(today) != 1: return None
+    _, _, op, j, cp = today[0]
+    if not (op and j and cp and d._ank_ok(op, j, cp)): return None
+    before = [r[3] for r in rec if day(r) < DAY and r[3]]
+    mine = d.results(s)[:T[s]['n_results']]
+    if before[-12:] != mine[-12:]: print(f'Set {s}: panel chart does not line up with our history - not taken'); return None
+    print(f'Set {s}: jodi chart not updated yet - panel chart row {DAY} shows {op}-{j}-{cp} (lined up, taken)')
+    return j
+
 def result_of(s, T, st):
     """today's result of set s: saved state, the day's lists file, or the site (only after its close time)."""
     if st.get(s) is not None: return st[s]
@@ -39,6 +60,7 @@ def result_of(s, T, st):
     w = [l for l in buf.getvalue().splitlines() if '⚠️' in l]          # 2026-12-12: site warnings were hidden -> 11 Dec Set 24 mail missed
     if w: print('\n'.join(w)); open('day24/maharani_mid_problem.txt', 'a').write(f'{datetime.datetime.now():%Y-%m-%d %H:%M} ' + ' | '.join(w) + '\n')
     v = got.get(s)
+    if v is None: v = panel_today(s, T)                              # user 2026-12-24: jodi page late -> panel row
     close = next((o['close'] for o in json.load(open('day24/app_order.json')) if o['set'] == s), None)
     if v == '**' and close and datetime.datetime.now() < datetime.datetime.strptime(f'{DAY} {close}', '%Y-%m-%d %I:%M %p'):
         print(f'Set {s}: site shows ** / half result before its close time - treated as not out yet'); return None

@@ -65,7 +65,7 @@ S = [Paragraph('DAY-24 Commands Guide', H1), Paragraph('<b>Updated 2026-12-15 - 
             ('python3 tools/day24.py make DAY', 'Make the 40-number lists (live + Team A + extra charts) for DAY from the charts as they are now. '
                                                 'Normally automatic once all 24 results of the previous day are in.'),
             ('python3 tools/day24.py extra [DAY]', 'Re-read the 7 extra charts from the site and remake their lists for DAY.'),
-            ('python3 tools/day24.py tally', 'Rebuild and print the passes-per-day tracker (day24/tracker.md).'),
+            ('python3 tools/day24.py tally', 'Rebuild and print the passes-per-day tracker (day24/tracker.md). From 26 Dec 2026 it also shows live % of sets scored and the 7-day live % - read those, not the raw count (Sundays have only 14 sets; day-to-day swings are normal luck, tested on 846 days).'),
             ('python3 tools/day24.py status', 'Each set: number of results and its last 3 results; which days have lists.'),
             ('python3 tools/day24.py sync 05 "rows"', 'Catch-up: paste a set\'s last rows; adds only the new results (needs 3+ matching cells).'),
             ('python3 tools/day24.py add 05 12 34', 'Append results to set 05 directly, no checks (rarely needed).'),
@@ -235,6 +235,6 @@ S += [Spacer(1, 8), Paragraph('15. Check before every email + weekly schedule (1
             ('6 days Mon-Sat (7)', '05 08 09 12 15 18 19'),
             ('5 days Mon-Fri (3)', '20 21 23'),
             ('Extra charts', 'Scored every night with Team A; a closed day = "no result (closed)"; record since 3 Dec in the final email.'),
-            ('Maharani mid-day', 'Timer day24-maharani: 14:40-16:40 and 19:50-21:45 about every 30 min; the site is not read again once that set\'s email has gone.')], W)]
+            ('Maharani mid-day', 'Timer day24-maharani: 14:40-16:40 and 19:50-21:45 about every 30 min; the site is not read again once that set\'s email has gone. NEW 24 Dec 2026: if the jodi chart page is late, the check reads TODAY\'s row on the dpboss panel chart (same jodi as the jodi chart) - used only when both pannas + jodi are posted and the 12 results before it line up with ours.')], W)]
 SimpleDocTemplate(OUT, pagesize=A4, leftMargin=36, rightMargin=36, topMargin=36, bottomMargin=36, title='DAY-24 Commands Guide').build(S)
 print(OUT)

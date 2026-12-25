@@ -52,7 +52,7 @@ Each warning is mailed once per distinct problem.
 | `bash day24.sh confirm DAY "set NN: RR, set MM: RR"` | save a live result you read yourself (see 2) |
 | `bash day24.sh score DAY "set 3: 74"` | record a result directly into the chart (non-site sets / corrections) |
 | `bash day24.sh` / `bash day24.sh DAY` | the day's table |
-| `bash day24.sh tally` | passes per day so far |
+| `bash day24.sh tally` | passes per day so far, with live % of sets scored and the 7-day live % (read these, not the raw count: Sundays have 14 sets; daily swings are normal luck, 846-day test 26 Dec 2026) |
 | `bash day24.sh tally-panna` | KK-PANNA live tally (saved panel pages, no site visit) |
 | `bash day24.sh timers` | every DAY-24 timer: next run / last run |
 | `python3 tools/oc44_mail.py DAY --dry` / `python3 tools/panna_mail.py DAY --dry` | build one email without sending (preview in `~/.cache/`) |
@@ -111,7 +111,7 @@ All from `cd ~/DataScinceAnal`. `[DAY]` = 2026-12-20 style; `--dry` = build only
 | `python3 tools/set_marks_study.py` | ⭐ STRONG / ⚠️ WEAK marks for Sets 01-24 (DEEP 40, OC 4x4, PANNA; fair, each set predicted by a model that never saw it, both halves) -> spl/set_marks.json + spl/set_marks.md; shown in MAIN, KK-OC4x4RGUN, KK-PANNA and ALL LISTS (tools/set_marks.py) |
 | `python3 tools/oc44mg.py train` / `check` | 🎯 retrain the Mangal-trained OC 4x4 model for SHUBHODAYAM (tools/oc44mg_model.pkl; monthly with the OC retrain) / show next OPEN 4 x CLOSE 4 per chart |
 | `cat spl/shubho.json` / `spl/shubho_test.md` | its current lists + live PASS/miss log / the fair test report |
-| `python3 tools/maharani_mid.py [DAY] [--dry]` | 👑 Maharani mid-day emails |
+| `python3 tools/maharani_mid.py [DAY] [--dry]` | 👑 Maharani mid-day emails (jodi chart late -> reads today's panel-chart row, same jodi; full result + line-up only, 24 Dec 2026) |
 | `python3 tools/spl_mail.py DAY [--dry]` / `python3 tools/sptd_mail.py DAY` | SPL / TARA DP section |
 | `python3 tools/day24_send.py [DAY] [--dry]` | live table email |
 | `python3 tools/day24_final.py` / `day24_entry.py` / `day24_review.py DAY [--dry]` | older separate final / entry / review emails |

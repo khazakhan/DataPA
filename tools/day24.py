@@ -362,19 +362,23 @@ def addA(day):
         T[s]['listA'] = L[s][1][:40]; T[s]['rank100'] = L[s][0]; T[s]['rankA100'] = L[s][1]
     json.dump(T, open(f'{LI}/{day}.json', 'w'), indent=0); subprocess.run(['git', 'checkout', '--', 'rrr_records'], stderr=subprocess.DEVNULL)
 def tally():
-    rows_ = []
+    rows_ = []; P7 = []
     for f in sorted(glob.glob(f'{LI}/20??-??-??.json')):
         T = json.load(open(f)); day = os.path.basename(f)[:-5]
         sc = [(s, int(T[s]['result']) in T[s]['list'], int(T[s]['result']) in T[s].get('listA', []),
                int(T[s]['result']) in (T[s].get('listF') or freq40(s, T[s]['n_results']))) for s in SETS if T[s].get('result') not in (None, '**')]
         hasA = all('listA' in T[s] for s in SETS)
-        if sc: rows_.append(f"| {day} | **{sum(x[1] for x in sc)}** | {sum(x[2] for x in sc) if hasA else '-'} | {sum(x[3] for x in sc)} | {len(sc)} | {' '.join(x[0] for x in sc if x[1])} |")
+        if sc:
+            P7.append((sum(x[1] for x in sc), len(sc))); w = P7[-7:]                  # user 2026-12-26: judge by % of sets scored + 7-day average
+            rows_.append(f"| {day} | **{sum(x[1] for x in sc)}** | {sum(x[2] for x in sc) if hasA else '-'} | {sum(x[3] for x in sc)} | {len(sc)} | {100*P7[-1][0]/P7[-1][1]:.0f}% | {100*sum(a for a, _ in w)/sum(b for _, b in w):.1f}% | {' '.join(x[0] for x in sc if x[1])} |")
     tot = [sum(int(c.strip('* ')) for c in col if c.strip('* ').isdigit()) for col in zip(*[r.split('|')[2:6] for r in rows_])] if rows_ else []
-    if tot: rows_.append(f"| **all days** | **{tot[0]}** | {tot[1]} | {tot[2]} | {tot[3]} | live {100*tot[0]/tot[3]:.1f}% · Team A {100*tot[1]/tot[3]:.1f}% · most-frequent {100*tot[2]/tot[3]:.1f}% · random 40% |")
+    if tot: rows_.append(f"| **all days** | **{tot[0]}** | {tot[1]} | {tot[2]} | {tot[3]} | **{100*tot[0]/tot[3]:.1f}%** | | live {100*tot[0]/tot[3]:.1f}% · Team A {100*tot[1]/tot[3]:.1f}% · most-frequent {100*tot[2]/tot[3]:.1f}% · random 40% |")
     head = open(f'{D}/tracker.md').read().split('| Day |')[0] if os.path.exists(f'{D}/tracker.md') else ''
     keep = [l for l in (open(f'{D}/tracker.md').read().splitlines() if os.path.exists(f'{D}/tracker.md') else []) if l.startswith('| check')]
     open(f'{D}/tracker.md', 'w').write('# DAY-24 TRACKER: SUPREME-40 passes per day (target 18+ of 24; chance with 40 numbers about 9.6)\n\n'
-        '| Day | live passes | Team A passes | most-frequent-40 passes | of sets scored | live passing sets |\n|---|---|---|---|---|---|\n'
+        '**Read by %, not the count:** Mon-Fri 24 sets, Sat 21, Sun 14 - a Sunday count is always smaller. Day-to-day ups and downs are normal luck '
+        '(846-day test, 2026-12-26: no high-then-low cycle; the day after a 13+ day averages 11.2, the same as any day). Judge by the 7-day % (random 40%).\n\n'
+        '| Day | live passes | Team A passes | most-frequent-40 passes | of sets scored | live % | 7-day live % | live passing sets |\n|---|---|---|---|---|---|---|---|\n'
         + '\n'.join([k.replace('| **16** | 24 |', '| **16** | - | 24 |').replace('| **16** | - | 24 |', '| **16** | - | - | 24 |') for k in keep] + rows_) + '\n')
 def show(day, team=''):
     T = json.load(open(f'{LI}/{day}.json')); key = 'listA' if team == 'A' else 'list'

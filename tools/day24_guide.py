@@ -236,5 +236,16 @@ S += [Spacer(1, 8), Paragraph('15. Check before every email + weekly schedule (1
             ('5 days Mon-Fri (3)', '20 21 23'),
             ('Extra charts', 'Scored every night with Team A; a closed day = "no result (closed)"; record since 3 Dec in the final email.'),
             ('Maharani mid-day', 'Timer day24-maharani: 14:40-16:40 and 19:50-21:45 about every 30 min; the site is not read again once that set\'s email has gone. NEW 24 Dec 2026: if the jodi chart page is late, the check reads TODAY\'s row on the dpboss panel chart (same jodi as the jodi chart) - used only when both pannas + jodi are posted and the 12 results before it line up with ours.')], W)]
+
+S += [Spacer(1, 8), Paragraph('18. 🪔 KUBER-INDRA-MAYA (26 Dec 2026)', H2),
+     Paragraph('9 khatri555.com charts (Kuber, Indra, Maya - Morning, Day, Night), read from the site\'s own result API (the feed khatri555.com/charts shows). '
+               'Fair test (spl/kim_test.md): newest 150 results of each Indra / Maya chart and 45 of each young Kuber chart held out, 1,035 rounds, page run before every round in isolated copies. '
+               '40 numbers = SUPREME-40 from the page: 51.35% v chance 40% (Team A 47.2%, frequency 44.2%); won both halves and 7 of 9 charts. '
+               'OC 4x4 = KK-OC4x4RGUN 24-set model 19.1% v 16% (the Mangal-trained model was only 15.3% here, so not used); PANNA 12+12 = KK-PANNA table, open 7.5% / close 7.1% v 5.45%. '
+               'The mail starts with the PASS / FAIL result list of the day before and a live tally; it goes nightly right after SHUBHODAYAM-MANGALAM. Never sure hits.', N),
+     table([('python3 tools/kim_mail.py LISTDAY [--dry]', 'Make + send the mail by hand (--dry = preview ~/.cache/kim_preview.html, nothing saved).'),
+            ('cat spl/kim.json', 'Current lists of the 9 charts + live PASS / miss log.'),
+            ('spl/kim_test.md', 'The fair test report (per chart, all methods); tools/kim/ = the test scripts.'),
+            ("MAILS_OFF = {'g3', 'kim'}", 'In tools/day24.py: switches this mail off.')], W)]
 SimpleDocTemplate(OUT, pagesize=A4, leftMargin=36, rightMargin=36, topMargin=36, bottomMargin=36, title='DAY-24 Commands Guide').build(S)
 print(OUT)

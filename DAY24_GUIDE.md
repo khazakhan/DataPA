@@ -107,6 +107,7 @@ All from `cd ~/DataScinceAnal`. `[DAY]` = 2026-12-20 style; `--dry` = build only
 | `python3 tools/gaps_mail.py LISTDAY [--dry]` | 🔫 4 GUN BULLETS (GAPS-SUPREME-40) |
 | `python3 tools/mp_seq_mail.py LISTDAY [--dry]` | 🌼 ALL LISTS (MANGALPUSHPA + Sets 01-24) |
 | `python3 tools/shubho_mail.py LISTDAY [--dry]` | 🌅 SHUBHODAYAM-MANGALAM: 15 mangalgames charts – 40 numbers (Team A) + 🎯 OC 4x4 + 🎴 PANNA 12+12, with yesterday's PASS ✅ / FAIL ❌ result list and live tally (nightly after the main mail chain; off: add 'shubho' to MAILS_OFF) |
+| `python3 tools/kim_mail.py LISTDAY [--dry]` | 🪔 KUBER-INDRA-MAYA: 9 khatri555 charts – 40 numbers (SUPREME-40, tested 51.4% v 40%) + 🎯 OC 4x4 (24-set model, 19.1% v 16%) + 🎴 PANNA 12+12 (7.5/7.1% v 5.45%), PASS ✅ / FAIL ❌ result list + live tally; nightly after SHUBHODAYAM (off: add 'kim' to MAILS_OFF); test spl/kim_test.md (26 Dec 2026) |
 | `python3 tools/mg_panel.py SLUG ...` | read mangalgames PANEL charts (pannas) into spl/charts/mgp_SLUG.json |
 | `python3 tools/set_marks_study.py` | ⭐ STRONG / ⚠️ WEAK marks for Sets 01-24 (DEEP 40, OC 4x4, PANNA; fair, each set predicted by a model that never saw it, both halves) -> spl/set_marks.json + spl/set_marks.md; shown in MAIN, KK-OC4x4RGUN, KK-PANNA and ALL LISTS (tools/set_marks.py) |
 | `python3 tools/oc44mg.py train` / `check` | 🎯 retrain the Mangal-trained OC 4x4 model for SHUBHODAYAM (tools/oc44mg_model.pkl; monthly with the OC retrain) / show next OPEN 4 x CLOSE 4 per chart |

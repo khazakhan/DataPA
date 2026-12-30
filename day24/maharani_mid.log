@@ -484,3 +484,140 @@ MAHARANI MID-DAY email sent 24
 ===== 2026-12-26 20:50 maharani_mid 2026-12-26
 ===== 2026-12-26 21:15 maharani_mid 2026-12-26
 ===== 2026-12-26 21:45 maharani_mid 2026-12-26
+===== 2026-12-27 14:40 maharani_mid 2026-12-27
+Set 13: checked - list after 71 = chart latest; earlier result(s) [('04', 95)] read where our history lines up
+ONE MEN ARMY email sent
+MAHARANI MID-DAY email sent 13
+Set 24: waiting for ['13']
+===== 2026-12-27 15:10 maharani_mid 2026-12-27
+Set 24: waiting for ['13']
+===== 2026-12-27 15:40 maharani_mid 2026-12-27
+Set 24: waiting for ['13']
+===== 2026-12-27 16:10 maharani_mid 2026-12-27
+Set 24: waiting for ['13']
+===== 2026-12-27 16:40 maharani_mid 2026-12-27
+Set 24: waiting for ['13']
+===== 2026-12-27 18:34 maharani_mid 2026-12-27
+Set 24: waiting for ['13']
+===== 2026-12-27 19:20 maharani_mid 2026-12-27
+Set 24: waiting for ['13']
+===== 2026-12-27 19:30 maharani_mid 2026-12-27
+Set 24: waiting for ['13']
+===== 2026-12-27 19:40 maharani_mid 2026-12-27
+Set 13: jodi chart not updated yet - panel chart row 2026-12-27 shows 499-21-678 (lined up, taken)
+Set 24: checked - list after 42 = chart latest; earlier result(s) [('13', 21), ('04', 95)] read where our history lines up
+ONE MEN ARMY email sent
+MAHARANI MID-DAY email sent 24
+===== 2026-12-27 19:50 maharani_mid 2026-12-27
+===== 2026-12-27 20:20 maharani_mid 2026-12-27
+===== 2026-12-27 20:50 maharani_mid 2026-12-27
+===== 2026-12-27 21:15 maharani_mid 2026-12-27
+===== 2026-12-27 21:45 maharani_mid 2026-12-27
+===== 2026-12-28 14:38 maharani_mid 2026-12-28
+Set 13: checked - list after 21 = chart latest; earlier result(s) [('04', 43)] read where our history lines up
+ONE MEN ARMY email sent
+MAHARANI MID-DAY email sent 13
+Set 24: waiting for ['13']
+===== 2026-12-28 14:40 maharani_mid 2026-12-28
+Set 24: waiting for ['13']
+===== 2026-12-28 15:10 maharani_mid 2026-12-28
+Set 24: waiting for ['13']
+===== 2026-12-28 15:40 maharani_mid 2026-12-28
+Set 24: waiting for ['13']
+===== 2026-12-28 16:10 maharani_mid 2026-12-28
+Set 24: waiting for ['13']
+===== 2026-12-28 16:40 maharani_mid 2026-12-28
+Set 24: waiting for ['13']
+===== 2026-12-28 19:20 maharani_mid 2026-12-28
+Set 24: waiting for ['13']
+===== 2026-12-28 19:30 maharani_mid 2026-12-28
+Set 24: waiting for ['13']
+===== 2026-12-28 19:40 maharani_mid 2026-12-28
+no internet after 3 minutes - no site visit
+===== 2026-12-28 19:50 maharani_mid 2026-12-28
+Set 13: jodi chart not updated yet - panel chart row 2026-12-28 shows 140-59-225 (lined up, taken)
+Set 24: checked - list after 09 = chart latest; earlier result(s) [('13', 59), ('04', 43)] read where our history lines up
+ONE MEN ARMY email sent
+MAHARANI MID-DAY email sent 24
+===== 2026-12-28 20:20 maharani_mid 2026-12-28
+no internet after 3 minutes - no site visit
+===== 2026-12-28 20:50 maharani_mid 2026-12-28
+===== 2026-12-28 21:15 maharani_mid 2026-12-28
+===== 2026-12-28 21:45 maharani_mid 2026-12-28
+===== 2026-12-29 14:40 maharani_mid 2026-12-29
+Set 13: checked - list after 59 = chart latest; earlier result(s) [('04', 95)] read where our history lines up
+ONE MEN ARMY email sent
+MAHARANI MID-DAY email sent 13
+Set 24: waiting for ['13']
+===== 2026-12-29 15:10 maharani_mid 2026-12-29
+Set 24: waiting for ['13']
+===== 2026-12-29 15:40 maharani_mid 2026-12-29
+Set 24: waiting for ['13']
+===== 2026-12-29 16:10 maharani_mid 2026-12-29
+Set 24: waiting for ['13']
+===== 2026-12-29 16:40 maharani_mid 2026-12-29
+Set 24: waiting for ['13']
+===== 2026-12-29 19:20 maharani_mid 2026-12-29
+Set 24: waiting for ['13']
+===== 2026-12-29 19:30 maharani_mid 2026-12-29
+no internet after 3 minutes - no site visit
+===== 2026-12-29 19:40 maharani_mid 2026-12-29
+no internet after 3 minutes - no site visit
+===== 2026-12-29 19:50 maharani_mid 2026-12-29
+no internet after 3 minutes - no site visit
+===== 2026-12-29 20:20 maharani_mid 2026-12-29
+Set 13: jodi chart not updated yet - panel chart row 2026-12-29 shows 235-06-169 (lined up, taken)
+Set 24: checked - list after 35 = chart latest; earlier result(s) [('13', 6), ('04', 95)] read where our history lines up
+Traceback (most recent call last):
+  File "/usr/lib/python3.10/smtplib.py", line 398, in getreply
+    line = self.file.readline(_MAXLINE + 1)
+  File "/usr/lib/python3.10/socket.py", line 705, in readinto
+    return self._sock.recv_into(b)
+  File "/usr/lib/python3.10/ssl.py", line 1316, in recv_into
+    return self.read(nbytes, buffer)
+  File "/usr/lib/python3.10/ssl.py", line 1172, in read
+    return self._sslobj.read(len, buffer)
+TimeoutError: The read operation timed out
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/khazakhan/DataScinceAnal/tools/maharani_mid.py", line 190, in <module>
+    print(f'===== {datetime.datetime.now():%Y-%m-%d %H:%M} maharani_mid {DAY}'); main()
+  File "/home/khazakhan/DataScinceAnal/tools/maharani_mid.py", line 182, in main
+    if mail(s, new, T[s]['list'], vals, T) and not DRY:
+  File "/home/khazakhan/DataScinceAnal/tools/maharani_mid.py", line 138, in mail
+    import oma_mail; oma_mail.send(subj, html, text); print('MAHARANI MID-DAY email sent', s); return True
+  File "/home/khazakhan/DataScinceAnal/tools/oma_mail.py", line 91, in send
+    with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=30) as s: s.login(cfg['MAIL_USER'], cfg['MAIL_APP_PASSWORD']); s.send_message(__import__('mailtime').stamp(m))
+  File "/usr/lib/python3.10/smtplib.py", line 986, in send_message
+    return self.sendmail(from_addr, to_addrs, flatmsg, mail_options,
+  File "/usr/lib/python3.10/smtplib.py", line 902, in sendmail
+    (code, resp) = self.data(msg)
+  File "/usr/lib/python3.10/smtplib.py", line 580, in data
+    (code, msg) = self.getreply()
+  File "/usr/lib/python3.10/smtplib.py", line 401, in getreply
+    raise SMTPServerDisconnected("Connection unexpectedly closed: "
+smtplib.SMTPServerDisconnected: Connection unexpectedly closed: The read operation timed out
+===== 2026-12-29 20:50 maharani_mid 2026-12-29
+Set 13: jodi chart not updated yet - panel chart row 2026-12-29 shows 235-06-169 (lined up, taken)
+Set 24: checked - list after 35 = chart latest; earlier result(s) [('13', 6), ('04', 95)] read where our history lines up
+ONE MEN ARMY email sent
+MAHARANI MID-DAY email sent 24
+===== 2026-12-29 21:15 maharani_mid 2026-12-29
+===== 2026-12-29 21:45 maharani_mid 2026-12-29
+===== 2026-12-30 14:40 maharani_mid 2026-12-30
+set 04: ⚠️ site not read / not lined up - not taken (maharani-chart-record.php: HTTP Error 404: Not Found; maharani: latest results found 0 times)
+Set 13: waiting for ['04']
+set 13: ⚠️ site not read / not lined up - not taken (maharani-day: latest results found 0 times)
+Set 24: waiting for ['13', '04']
+===== 2026-12-30 15:10 maharani_mid 2026-12-30
+set 04: ⚠️ site not read / not lined up - not taken (maharani-chart-record.php: HTTP Error 404: Not Found; maharani: latest results found 0 times)
+Set 13: waiting for ['04']
+set 13: ⚠️ site not read / not lined up - not taken (maharani-day: latest results found 0 times)
+Set 24: waiting for ['13', '04']
+===== 2026-12-30 15:16 maharani_mid 2026-12-30
+Set 13: checked - list after 06 = chart latest; earlier result(s) [('04', 21)] read where our history lines up
+ONE MEN ARMY email sent
+MAHARANI MID-DAY email sent 13
+Set 24: waiting for ['13']

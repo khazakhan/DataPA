@@ -49,7 +49,8 @@ NAMES = {'01': 'Raja Rani Morning', '02': 'Sridevi', '03': 'Star Morning', '04':
          '18': 'Night Time Bazar', '19': 'Milan Night', '20': 'Rajdhani Night', '21': 'Kalyan Night', '22': 'Raja Rani Night',
          '23': 'Main Bazar', '24': 'Maharani Night'}
 # BACKUP pages (2026-12-03, latest results checked identical): tried when the main site refuses / sends a wrong page / does not line up
-BACKUP = {'02': 'https://sattamatkajodi.com/record/sridevi-satta-jodi-chart.php', '04': 'https://sattamatkaji.bet/panna/maharani-chart-record.php',
+BACKUP = {'02': 'https://sattamatkajodi.com/record/sridevi-satta-jodi-chart.php', '04': 'https://madhurresult.live/panna/maharani-chart-record.php',   # 2026-12-30: sattamatkaji 404 + dpboss Maharani pages stale -> madhurresult (lined up)
+          '13': 'https://madhurresult.live/panna/maharani-day-chart-record.php', '24': 'https://madhurresult.live/panna/maharani-night-chart-record.php',
           '05': 'https://sattamatkajodi.com/record/time-bazar-chart.php', '06': 'https://sattamatkajodi.com/madhur-day-chart.php',
           '08': 'https://sattamatkajodi.com/record/milan-day-chart.php', '09': 'https://sattamatkajodi.com/record/rajdhani-day-chart.php',
           '11': 'https://sattamatkajodi.com/supreme-day-chart.php', '12': 'https://sattamatkajodi.com/record/kalyan-chart.php',

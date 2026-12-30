@@ -1,1 +1,5 @@
 2026-12-12 22:53 set 13: ⚠️ site not read / not lined up - not taken (maharani-day: <urlopen error [Errno -3] Temporary failure in name resolution>)
+2026-12-30 14:40 set 04: ⚠️ site not read / not lined up - not taken (maharani-chart-record.php: HTTP Error 404: Not Found; maharani: latest results found 0 times)
+2026-12-30 14:40 set 13: ⚠️ site not read / not lined up - not taken (maharani-day: latest results found 0 times)
+2026-12-30 15:10 set 04: ⚠️ site not read / not lined up - not taken (maharani-chart-record.php: HTTP Error 404: Not Found; maharani: latest results found 0 times)
+2026-12-30 15:10 set 13: ⚠️ site not read / not lined up - not taken (maharani-day: latest results found 0 times)

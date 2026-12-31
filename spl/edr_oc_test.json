@@ -1,0 +1,126 @@
+{
+"method": "MG (tools/oc44mg_model.pkl)",
+"note": "newest 150 results per chart held out, 2026-12-31",
+"charts": {
+"star-tara-night": [
+85,
+72,
+41,
+150
+],
+"money-bazar": [
+67,
+65,
+31,
+150
+],
+"mangal-day": [
+79,
+86,
+45,
+150
+],
+"country-bazar": [
+71,
+79,
+37,
+150
+],
+"main-mumbai-night": [
+56,
+65,
+26,
+150
+],
+"milan-bazar-day": [
+83,
+61,
+31,
+150
+],
+"sitara-bazar": [
+63,
+70,
+24,
+150
+],
+"radha-mumbai-day": [
+73,
+68,
+31,
+150
+],
+"mahadevi": [
+70,
+67,
+32,
+150
+],
+"andhra-night": [
+67,
+49,
+23,
+150
+],
+"sridevi": [
+61,
+57,
+28,
+150
+],
+"bombay-day": [
+69,
+65,
+33,
+150
+],
+"worli-morning": [
+67,
+64,
+28,
+150
+],
+"jay-shree-day": [
+51,
+52,
+14,
+150
+],
+"worli-mumbai-day": [
+91,
+64,
+39,
+150
+],
+"night-janta": [
+92,
+83,
+52,
+150
+],
+"durga-night": [
+72,
+61,
+30,
+150
+],
+"diamond-night": [
+59,
+75,
+28,
+150
+],
+"kaali": [
+65,
+71,
+26,
+150
+],
+"central-mumbai": [
+96,
+71,
+48,
+150
+]
+}
+}

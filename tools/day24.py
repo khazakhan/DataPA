@@ -464,6 +464,16 @@ def final_mail(day):
                     done['edroc'] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1); return
             except Exception as e: print('EDRPASS OC4x4 email failed:', e)
             time.sleep(30)
+    def sagunmail():                          # user 2027-01-01: 🌟 SAGUN - OPEN 4 x CLOSE 4 + STRONG + SHOOTER for 20 dpboss charts (tools/sagun_mail.py, test spl/sagun_test.md)
+        if 'sagun' in MAILS_OFF: return
+        if 'all' not in done and 'final' not in done or 'sagun' in done: return
+        for t in range(3):
+            try:
+                r = subprocess.run([sys.executable, 'tools/sagun_mail.py', nxt], capture_output=True, text=True, timeout=900); print(r.stdout.strip().split(chr(10))[0][:300], r.stderr.strip()[-300:])
+                if 'SAGUN email sent' in r.stdout:
+                    done['sagun'] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1); return
+            except Exception as e: print('SAGUN email failed:', e)
+            time.sleep(30)
     def ocmail():                                # user 2026-12-20: KK-OC4x4RGUN - own email IMMEDIATELY after the main email
         if 'oc44' in MAILS_OFF: return             # switched off by the user 2026-12-20 (grid still made: KK-PANNA + Maharani mid-day use it)
         if 'all' not in done and 'final' not in done or 'oc44' in done: return
@@ -506,7 +516,7 @@ def final_mail(day):
     def sidecheck():                             # user 2026-12-20: any extra email still not sent after its 3 tries -> warning email at once
         miss = [n for k, n in (('oc44', '🎯 KK-OC4x4RGUN'), ('panna', '🎴 KK-PANNA'), ('g3', '🛡️ KK-G1G2G3'), ('gaps', '🔫 4 GUN BULLETS'), ('mpseq', '🌼 ALL LISTS'), ('shubho', '🌅 SHUBHODAYAM-MANGALAM'), ('kim', '🪔 KUBER-INDRA-MAYA')) if k not in done and k not in MAILS_OFF]
         if miss and ('all' in done or 'final' in done): alert([f'{nxt} lists: these emails did NOT go after 3 tries (tried again next hourly run): ' + ', '.join(miss)], day)
-    if 'final' in done or 'all' in done: ocmail(); pannamail(); g3mail(); gapsmail(); mpseq(); shubho(); kim(); edroc(); sidecheck(); return                        # this day's email already went (old 7-email days included)
+    if 'final' in done or 'all' in done: ocmail(); pannamail(); g3mail(); gapsmail(); mpseq(); shubho(); kim(); edroc(); sagunmail(); sidecheck(); return                        # this day's email already went (old 7-email days included)
     steps = [('all', ['tools/day24_allmail.py', day])]
     if not os.path.exists(f'{LI}/{nxt}.json'): make(nxt)
     if 'spl_read' not in done:                  # SPL: read all charts once, score + new picks, shown in the final email
@@ -528,7 +538,7 @@ def final_mail(day):
             done[k] = datetime.datetime.now().isoformat(); json.dump(done, open(sf, 'w'), indent=1)
             open(f'{D}/mailed_final_{day}', 'w').write(done[k]); open(f'{D}/mailed_entry_{nxt}', 'w').write(done[k])
         else: failed.append(k)
-    ocmail(); pannamail(); g3mail(); gapsmail(); mpseq(); shubho(); kim(); edroc(); sidecheck()   # user 2026-12-20: KK-OC4x4RGUN right after the main email, then KK-PANNA, then 4 GUN BULLETS
+    ocmail(); pannamail(); g3mail(); gapsmail(); mpseq(); shubho(); kim(); edroc(); sagunmail(); sidecheck()   # user 2026-12-20: KK-OC4x4RGUN right after the main email, then KK-PANNA, then 4 GUN BULLETS
     if failed: alert([f'{day} emails not sent yet (will be tried again every 5 minutes): {" ".join(failed)}'], day)
 USER_OK = json.load(open(f'{D}/user_confirmed.json')) if os.path.exists(f'{D}/user_confirmed.json') else {}
 def _ank_ok(op, j, cp):
@@ -757,7 +767,8 @@ def sendnow(day=None):
                           ('4 GUN BULLETS', ['tools/gaps_mail.py', nxt], 'GAPS-SUPREME-40 email sent'),
                           ('ALL LISTS', ['tools/mp_seq_mail.py', nxt], 'MANGALPUSHPA + 1-24 email sent'),
                           ('SHUBHODAYAM-MANGALAM', ['tools/shubho_mail.py', nxt], 'SHUBHODAYAM-MANGALAM email sent'),
-                          ('EDRPASS OC4x4 ALL 20 SETS', ['tools/edroc_mail.py', nxt], 'EDRPASS OC4x4 email sent')):
+                          ('EDRPASS OC4x4 ALL 20 SETS', ['tools/edroc_mail.py', nxt], 'EDRPASS OC4x4 email sent'),
+                          ('SAGUN', ['tools/sagun_mail.py', nxt], 'SAGUN email sent')):
         for t in range(3):
             try:
                 r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True, timeout=900)

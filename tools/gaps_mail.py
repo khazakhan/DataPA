@@ -182,6 +182,9 @@ def opensec(T, DATE, prev):
             f'<tr style="background:#e6f4ea"><th>Set</th><th>💪 OPEN</th><th>Next 2</th><th>CLOSE 4</th><th>Weakest</th></tr>{rows}</table>')
 
 COMBO_FROM = '2026-12-21'   # 🤝 COMBO live tally starts with the 21 Dec lists (user 2026-12-20 'combine with GET16 and SUPREME-40')
+STRONG_OC6 = ('01', '04', '07', '13', '16', '24')
+
+
 def oc44sec(T, DATE, prev):
     """🎯 KK-OC4x4RGUN (user 2026-12-19/20, tools/oc44.py): OPEN 4 x CLOSE 4 = 16 numbers per set from the final formula
     (logistic formula + gradient boosting, 36 history features).  Frozen test on the newest 10% (never touched): 19.2%
@@ -233,7 +236,9 @@ def oc44sec(T, DATE, prev):
                   f'<b>✅ Yesterday {len(yhits)} of {yn} passed</b>' + (f'<div>{items}</div>' if items else ' – no set passed yesterday.')
                   + (f'<div style="margin-top:4px">🤝 COMBO also caught: ' + ' '.join(f'<b>Set {s} · {v:02d}</b>' for s, v in ycombo) + '</div>' if ycombo else '') + '</div>')
     run = [s for s in d.SETS if (T.get(s) or {}).get('oc44') and s not in off and 'conf' in T[s]['oc44']]
-    star = set()   # ⭐ surest 5 switched OFF 2026-12-20: fair 3-19 Dec check, gold 15/85 (17.6%) v others 73/289 (25.3%) - not shown until live data proves it (conf still saved)
+    _SMJ = json.load(open('spl/set_marks.json'))['sets']
+    star = set(STRONG_OC6)   # ⭐ STRONG OC (user 2027-01-01, heavy test tools/oc24_strong_test.py): gold card + heavy-test line
+    _old_star = set()   # ⭐ surest 5 switched OFF 2026-12-20: fair 3-19 Dec check, gold 15/85 (17.6%) v others 73/289 (25.3%) - not shown until live data proves it (conf still saved)
     def card(s, g):
         dim = s in off
         oo, cc = sorted(g['open']), sorted(g['close'])
@@ -250,6 +255,10 @@ def oc44sec(T, DATE, prev):
             crown += (f'<div style="margin-top:6px;padding:4px 6px;background:#e8f1fb;border-radius:6px;font:bold 10px Arial,sans-serif;color:#1f3b63">'
                       f'🌙 yesterday\'s {d.NAMES.get(src, src)} {wv} – digits {wv[0]} {wv[1]} left out</div>')
         tag = ''
+        if s in star and not dim:
+            hv = _SMJ.get(s, {}).get('oc_heavy') or [0, 0]
+            crown = (f'<div style="margin-top:6px;padding:4px 6px;background:#fff4d6;border:1px solid {GOLD};border-radius:6px;font:bold 10px Arial,sans-serif;color:#7a4b00">'
+                     f'⭐ STRONG OC · heavy test {hv[0]:.1f}% (newest 900) · {hv[1]:.1f}% (hidden 300)</div>') + crown
         dm = ' style="opacity:.45"' if dim else (f' style="border-color:{GOLD};box-shadow:0 0 0 1px {GOLD};background:#fffdf5"' if s in star else '')
         import set_marks as _sm
         return (f'<div class="cd"{dm}><div style="margin-bottom:6px">{tag}<span class="n">{s}</span> <span class="nm">{"⭐ " if s in star else ""}{d.NAMES.get(s, "")}</span><br>{_sm.badge(s, "oc")}</div>'
@@ -265,7 +274,8 @@ def oc44sec(T, DATE, prev):
               f'each grid = the 16 numbers for that set<br>'
               f'🤝 <b>COMBO = grid + the green “+ GET16” numbers</b> (about 28 numbers)<br>'
               f'<span style="display:inline-block;border:2px solid #2e9e4f;border-radius:4px;padding:0 3px;background:#e7f6ec">green edge</span> = that grid number is in GET16 too'
-              + (f'<br>⭐ <b>gold card = one of today\'s surest 5</b> (the formula is most sure about these; tested: its surest 20% passed 21.9% v 17.2% for its least sure – a small edge)' if star else '') + '</div>')
+              + (f'<br>⭐ <b>gold card = STRONG OC set</b> (Sets 01 04 07 13 16 24): heavy test 1 Jan 2027 – the same 4+4 digits passed 20–24% on these sets v about 19% for all 24 '
+                 f'(chance 16%); bulk test over 5 older windows: strongest sets 20.7% v 19.0%. Stronger, but still about 4 misses in 5 – never a sure pass.' if star else '') + '</div>')
     foot = (f'<div style="margin-top:8px;padding:10px 14px;background:#f7f8fb;border-radius:8px;font:11px/1.5 Arial,sans-serif;color:{MUTE}">'
             f'How it was tested: every past result of the 24 charts predicted from its own past only; the newest 10% was kept aside and judged once – 19.2% passed '
             f'(always-same-digits 16.9%, chance 16%) ≈ 4 sets a day; 23 of 24 sets above chance. Sets 13 and 24 get an updated grid in the 👑 MAHARANI MID-DAY email '
@@ -291,7 +301,7 @@ def oc44_send(DATE, dry=False):
     prev = (datetime.date.fromisoformat(DATE) - datetime.timedelta(days=1)).isoformat()
     sec = oc44sec(T, DATE, prev); css, body = sec.split('</style>', 1)
     html = f'<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">{css}</style></head><body style="margin:0;background:#eef1f6"><div style="{F};background:#eef1f6;padding:8px">{body}</div></body></html>'
-    text = '\n'.join(f'Set {s} {d.NAMES.get(s, "")}: OPEN 4 {" ".join(map(str, T[s]["oc44"]["open"]))} x CLOSE 4 {" ".join(map(str, T[s]["oc44"]["close"]))}'
+    text = '\n'.join(f'{"⭐ " if s in STRONG_OC6 else ""}Set {s} {d.NAMES.get(s, "")}: OPEN 4 {" ".join(map(str, T[s]["oc44"]["open"]))} x CLOSE 4 {" ".join(map(str, T[s]["oc44"]["close"]))}'
                      for s in d.SETS if (T.get(s) or {}).get('oc44'))
     subj = f'🎯 KK-OC4x4RGUN – OPEN 4 x CLOSE 4 – 24 sets – for {nice(DATE)}'
     print(subj, len(html.encode()), 'bytes')

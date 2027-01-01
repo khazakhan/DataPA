@@ -26,3 +26,33 @@ set 24: 2104 side-rows 1.0s
 saved spl/oc44_feats.npz
 saved tools/oc44_model.pkl trained on 112348 side-rows
 retrain OK - model saved, previous kept as tools/oc44_model_2026-12.pkl
+===== 2027-01-01 11:00:00 monthly OC 4x4 retrain start
+set 01: 2806 side-rows 0.7s
+set 02: 6188 side-rows 1.8s
+set 03: 2812 side-rows 0.7s
+set 04: 3988 side-rows 1.0s
+set 05: 5820 side-rows 2.0s
+set 06: 6164 side-rows 3.9s
+set 07: 1830 side-rows 0.9s
+set 08: 4894 side-rows 3.3s
+set 09: 8122 side-rows 2.6s
+set 10: 2710 side-rows 0.7s
+set 11: 6692 side-rows 2.3s
+set 12: 8246 side-rows 2.9s
+set 13: 3996 side-rows 1.1s
+set 14: 5536 side-rows 1.6s
+set 15: 5248 side-rows 1.6s
+set 16: 2656 side-rows 0.7s
+set 17: 6674 side-rows 2.4s
+set 18: 4862 side-rows 1.3s
+set 19: 4610 side-rows 1.3s
+set 20: 5174 side-rows 1.5s
+set 21: 3830 side-rows 1.1s
+set 22: 2624 side-rows 0.6s
+set 23: 5268 side-rows 1.6s
+set 24: 2128 side-rows 0.6s
+saved spl/oc44_feats.npz
+saved tools/oc44_model.pkl trained on 112878 side-rows
+retrain OK - model saved, previous kept as tools/oc44_model_2027-01.pkl
+saved tools/oc44mg_model.pkl trained on 14816 Mangal results
+Mangal OC retrain OK - previous kept as tools/oc44mg_model_2027-01.pkl

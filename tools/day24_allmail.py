@@ -111,7 +111,41 @@ def _deep_box():                                                           # 202
 try: _dh, _ds = _deep_box()
 except Exception as e: _dh, _ds = '', ''
 if _ds: subject = subject.replace(' | lists + sheets', _ds + ' | lists + sheets', 1)
-html = box + _dh + html
+def _strong4_box():                                                        # user 2027-01-01: ⭐ STRONG-4 -> STRONG-10 same day (user: 'grow size') - Sets 18 + 02, top 10 of the DEEP ranking (display + live tally)
+    Z = 10
+    import json as _js, glob as _gl, os as _os
+    S4 = [('18', 'tested 14.15% of 2,367'), ('02', 'tested 14.06% of 3,015')]; live = {s: [0, 0] for s, _ in S4}; dec = {s: [0, 0] for s, _ in S4}; today = {}
+    for _f in sorted(_gl.glob('day24/lists/20??-??-??.json')):
+        _d = _os.path.basename(_f)[:10]
+        if _d > DAY: continue
+        _T = _js.load(open(_f))
+        for s, _ in S4:
+            _r = _T.get(s) or {}; _v = _r.get('result')
+            if _v is None or not str(_v).isdigit() or 'rank100' not in _r: continue
+            ok = int(_v) in _r['rank100'][:Z]; t = live if _d >= '2027-01-01' else dec
+            t[s][0] += ok; t[s][1] += 1
+            if _d == DAY: today[s] = (int(_v), ok, _r['rank100'][:Z], _r['rank100'].index(int(_v)) + 1)
+    N = _js.load(open(f'day24/lists/{NXT}.json')) if _os.path.exists(f'day24/lists/{NXT}.json') else {}
+    strip = lambda L: f'<span style="display:inline-block;margin-bottom:3px;background:#fff;border:2px solid #b45309;border-radius:6px;padding:2px 6px;font:bold 17px Consolas,monospace;color:#7c2d12;letter-spacing:1px">{" ".join(f"{x:02d}" for x in L)}</span>'
+    rows = ''
+    for s, tst in S4:
+        nx = sorted((N.get(s) or {}).get('rank100', [])[:Z]); td = today.get(s)
+        tdt = (f'{nice(DAY)[:-5]}: result <b>{td[0]:02d}</b> {"✅ PASS" if td[1] else "❌ miss"} (rank {td[3]})' if td else f'{nice(DAY)[:-5]}: closed / no result')
+        rows += (f'<tr><td style="padding:6px 10px;vertical-align:top"><b style="font-size:15px">Set {s}</b><br><span style="font-size:11px;color:#777">{tst} · chance 10%</span></td>'
+                 f'<td style="padding:6px 10px">{strip(nx) if len(nx) == Z else "<i>list not made</i>"}<br><span style="font-size:11px;color:#555">{tdt}</span></td>'
+                 f'<td style="padding:6px 10px;font-size:12px;text-align:center">live {live[s][0]}/{live[s][1]}<br><span style="color:#777">Dec {dec[s][0]}/{dec[s][1]}</span></td></tr>')
+    L = [sum(live[s][i] for s, _ in S4) for i in (0, 1)]
+    h = ('<div style="font-family:Arial,sans-serif;background:#fff7ed;border-left:5px solid #ea580c;padding:8px 12px;margin:6px 0;font-size:13px">'
+         f'⭐ <b>STRONG-10 – Sets 18 + 02 – 10 numbers each for {nice(NXT)}</b> (top 10 of the DEEP ranking). Held-out test at size 10: the two strongest of the 24 sets, '
+         f'about 1 pass in 7 days each (chance 1 in 10). Never a must-pass.'
+         f'<table cellpadding="0" cellspacing="0" style="margin-top:6px;border-collapse:collapse;background:#fffdf9;border:1px solid #fed7aa">{rows}</table></div>')
+    t = [sum(1 for s in today if today[s][1]), len(today)]
+    return h, (f' | STRONG-10 {t[0]}/{t[1]}' if t[1] else '')
+try: _sh, _ss = _strong4_box()
+except Exception as e: _sh, _ss = f'<p>STRONG-10 not made: {e}</p>', ''
+if _ss: subject = subject.replace(' | lists + sheets', _ss + ' | lists + sheets', 1)
+html = box + _dh + _sh + html
+if len(html.encode()) >= 97000: print('⚠️ email over 97,000 bytes after the DEEP / STRONG-10 boxes:', len(html.encode()))
 text = ('COMPLETENESS CHECK: ' + ('everything is included' if not bad else f'{len(bad)} item(s) missing') + '\n' + '\n'.join(f'{"OK " if ok else "MISSING "} {nm} {info}' for nm, ok, info in CHK) + '\n\n') + text
 if bad: subject = '⚠️ INCOMPLETE ' + subject
 print('completeness:', 'ALL OK' if not bad else 'MISSING: ' + '; '.join(c[0] for c in bad))
